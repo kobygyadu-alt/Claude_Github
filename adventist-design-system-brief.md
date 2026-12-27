@@ -10,7 +10,7 @@ Ghana is outside the North American Division, so the order of authority is:
 
 1. **World Church:** the global identity system (identity.adventist.org and the video).
 2. **Ghana bodies:** any rules from the Accra City Conference, the Southern Ghana Union Conference or the West-Central Africa Division.
-3. **NAD guidelines:** our chosen reference for detail the global system leaves open, such as exact color values.
+3. **NAD guidelines:** our chosen reference for detail the global system leaves open, such as logo sizes.
 4. **Our own additions:** labeled as such.
 
 The system has two layers:
@@ -41,27 +41,27 @@ The symbol carries the Church's beliefs, so treat it as a statement of faith and
 - Preferred: white logo on denim blue. Otherwise: denim blue logo on white.
 - Minimum width: 57 mm (2.25") for the wide version, 41 mm (1.625") for the centered version.
 - Clear space: at least twice the height of the lowercase letters, on all four sides.
-- The symbol and logotype must carry the ® mark.
+- The symbol and logotype must carry their ® or ™ mark. The official files come with either.
 - Never stretch, rotate, flip, recolor with gradients, add effects or attach other elements.
 - Never place it on a busy photo, across several colors or on a low-contrast background.
 - Always use official artwork. Never redraw, trace or generate the logo.
 
-### Color (p. 24)
+### Color (world Church)
 
-Denim blue is the core identifying color. The other seven support it.
+Legon uses the colors in the world Church's official logo files, in place of the NAD palette. Denim leads; five everyday colors support it.
 
-| Name | HTML | RGB | CMYK | PMS |
-|---|---|---|---|---|
-| NAD Denim | `#003B5C` | 0, 59, 92 | 100, 48, 12, 58 | 302 C |
-| Nile | `#007681` | 0, 118, 129 | 96, 9, 32, 29 | 7474 C |
-| Amethyst | `#582C83` | 88, 44, 131 | 82, 98, 0, 12 | 268 C |
-| Spark | `#D86018` | 216, 96, 24 | 0, 71, 100, 3 | 1595 C |
-| Miracle | `#7D2248` | 125, 34, 72 | 13, 96, 26, 52 | 216 C |
-| Branch | `#4E3629` | 78, 54, 41 | 30, 71, 75, 81 | 476 C |
-| Vine | `#4A7729` | 74, 119, 41 | 71, 4, 100, 45 | 364 C |
-| Cherubim | `#F0B323` | 240, 179, 35 | 0, 31, 100, 0 | 7409 C |
+| Everyday color | HTML |
+|---|---|
+| Denim | `#2F557F` |
+| Ming | `#007F98` |
+| Campfire | `#CD4900` |
+| Forest | `#355724` |
+| Grapevine | `#712551` |
+| Earth | `#5E3929` |
 
-Enter these values directly. Do not let software convert between color modes.
+For occasional use: Bluejay `#2E6DE7`, Cave `#255760`, Emperor `#4B207F`, Iris `#9013FE`, Lily `#D41583`, Night `#4A4A4A`, Scarlett `#D0021B`, Treefrog `#2B8500`, Velvet `#782832`, Winter `#717171`.
+
+White text passes WCAG AA on all of these. The files supply screen values only, so print colors need a printer's proof.
 
 ### Typography (pp. 25-27)
 
@@ -88,6 +88,7 @@ The video intends the grid for the majority of projects; the NAD accepts that it
 | Logo color | White on denim, or denim on white, preferred | Any single solid color that suits the layout | Denim or white by default; another solid palette color is allowed when contrast is strong |
 | Symbol used alone | Marked with a caution (p. 15) | Allowed; the knocked-out circular version is preferred outside the Sabbath column and lockups | Follow the world Church |
 | Creation Grid | Not practical for many projects | For the majority of projects | Default, with recorded exceptions |
+| Palette | Denim `#003B5C` and seven others | Denim `#2F557F` and the other logo colors | World Church |
 | Church name typeface | Advent Sans for logos and signage | Only Advent Sans in lockup with the symbol | Advent Sans, always |
 
 ### Made for Ghana
@@ -139,10 +140,12 @@ A designer new to the project can produce an on-brand piece using only this syst
 
 1. **Logo permission.** The logo is a trademark of the General Conference. Its policy, as quoted in search results from identity.adventist.org/legal, lets local churches use it in their names and ministries once the local conference has approved their status, and restricts commercial use. Confirm with the Accra City Conference, especially before selling branded items.
 2. **Local rules.** Ask the conference whether it, the union or the division has its own brand guidelines.
-3. **Official artwork.** Download the logo, symbol and Advent Sans from the toolkit at identity.adventist.org/downloads. We never recreate them.
-4. **Global logo sizes.** The world Church site has its own clear-space section, which we could not open. The NAD figures stand in until someone checks it.
+3. **Remaining artwork.** We have the official logo and symbol files. Still needed: the Advent Sans font, to set LEGON under the church name, and the circular symbol.
+4. **® or ™.** Ask the conference which mark applies in Ghana.
+5. **Global logo sizes.** The world Church site has its own clear-space section, which we could not open. The NAD figures stand in until someone checks it.
 
 ## Built so far
 
 - `design-system/foundations.html`: the illustrated foundations guide.
 - `design-system/tokens.css` and `design-system/tokens.json`: color, type, spacing and grid values.
+- `design-system/logos/`: official artwork, kept out of this public repository. Download it from identity.adventist.org/downloads.

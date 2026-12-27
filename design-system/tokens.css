@@ -1,13 +1,22 @@
 /* Legon Seventh-day Adventist Church design tokens. Mirrors tokens.json. */
 :root {
-  --denim: #003B5C;
-  --nile: #007681;
-  --amethyst: #582C83;
-  --spark: #D86018;
-  --miracle: #7D2248;
-  --branch: #4E3629;
-  --vine: #4A7729;
-  --cherubim: #F0B323;
+  --denim: #2F557F;
+  --ming: #007F98;
+  --campfire: #CD4900;
+  --forest: #355724;
+  --grapevine: #712551;
+  --earth: #5E3929;
+  --bluejay: #2E6DE7;
+  --cave: #255760;
+  --emperor: #4B207F;
+  --iris: #9013FE;
+  --lily: #D41583;
+  --night: #4A4A4A;
+  --scarlett: #D0021B;
+  --treefrog: #2B8500;
+  --velvet: #782832;
+  --winter: #717171;
+  --black: #000000;
   --white: #FFFFFF;
   --ink: #1F2326;
   --font-primary: "Noto Sans", sans-serif;
