@@ -150,4 +150,5 @@ A designer new to the project can produce an on-brand piece using only this syst
 - `design-system/tools/build_logo.py`: builds every logo file, and can add new ministries.
 - `design-system/tools/build_guide.py`: rebuilds the design system page from `src/guide.html`.
 - `design-system/templates/`: editable PowerPoint templates (five WhatsApp posts, two A5 flyers), built by `tools/build_templates.js`. Kept out of the repository because they contain the logo files.
+- `design-system/posters/`: finished posters, starting with 31st Night 2026. Kept out of the repository because they contain the logo files.
 - `design-system/logos/`: official artwork and the Legon logo pack, kept out of this public repository.
