@@ -1,0 +1,33 @@
+// Usage: node build.mjs            renders every file in content/
+//        node build.mjs my-week    renders content/my-week.json only
+import { createRequire } from 'module'; import fs from 'fs'; import path from 'path'; import { pathToFileURL } from 'url';
+import { templates } from './templates.mjs';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const root = import.meta.dirname, only = process.argv.slice(2);
+const files = fs.readdirSync(path.join(root, 'content')).filter(f => f.endsWith('.json') && (!only.length || only.includes(f.slice(0, -5))));
+const browser = await chromium.launch();
+await Promise.all(files.map(async f => {
+  const c = JSON.parse(fs.readFileSync(path.join(root, 'content', f)));
+  const name = f.slice(0, -5); c.photo ||= 'assets/speaker-placeholder.svg';
+  const tmp = path.join(root, `.tmp-${name}.html`);
+  fs.writeFileSync(tmp, `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="style.css"><body>${templates[c.template](c)}`);
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 2 });
+  await page.goto(pathToFileURL(tmp).href); 
+  await page.evaluate(({ photo, photoX = 0, photoY = 0, photoZoom = 1 }) => document.querySelectorAll(`img[src="${photo}"]`).forEach(i => { i.style.translate = `${photoX}px ${photoY}px`; i.style.scale = photoZoom; i.style.transformOrigin = '50% 100%'; }), c);
+  const warn = await page.evaluate(async () => {
+    await document.fonts.ready; const out = [];
+    for (const e of document.querySelectorAll('[data-w]')) { const r = document.createRange(); r.selectNodeContents(e); e.style.fontSize = 200 * e.dataset.w / e.offsetWidth + 'px'; }
+    // shrink wording until it fits its box, so long themes and names still work
+    for (const e of document.querySelectorAll('[data-fit]')) { const k = [...e.querySelectorAll('h2,p')]; let n = 0;
+      while ((e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) && n++ < 60) k.forEach(x => x.style.fontSize = Math.max(18, parseFloat(getComputedStyle(x).fontSize) * .97) + 'px');
+      if (n >= 60) out.push('text too long: ' + e.innerText.slice(0, 40)); }
+    const shrink = (e, bad) => { const k = [...e.querySelectorAll('b,span')]; let n = 0; while (bad() && n++ < 24) k.forEach(x => x.style.fontSize = Math.max(17, parseFloat(getComputedStyle(x).fontSize) * .97) + 'px'); if (bad()) out.push('details too long: ' + e.innerText.slice(0, 40)); };
+    for (const e of document.querySelectorAll('.bar')) shrink(e, () => e.scrollWidth > e.clientWidth + 1);
+    for (const e of document.querySelectorAll('.trio')) shrink(e, () => e.scrollWidth > e.clientWidth + 1 || e.offsetHeight > 112);
+    for (const e of document.querySelectorAll('.tape')) shrink(e, () => e.offsetHeight > 124);
+    for (const i of document.images) if (!i.naturalWidth) out.push('missing image: ' + i.src);
+    return out; });
+  await page.screenshot({ path: path.join(root, 'output', name + '.jpg'), type: 'jpeg', quality: 93 });
+  fs.unlinkSync(tmp); await page.close(); console.log(name, warn.length ? '⚠ ' + warn.join('; ') : 'ok');
+}));
+await browser.close();

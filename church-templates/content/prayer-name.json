@@ -1,0 +1,18 @@
+{
+  "template": "prayer-name",
+  "speaker": "Speaker’s Name",
+  "photo": "",
+  "logo": "",
+  "date": "00 Month",
+  "time": "0:00 PM",
+  "venue": "Venue name",
+  "venueNote": "Address or landmark",
+  "handle": "@yourhandle",
+  "phone": "000 000 0000",
+  "invite": "Come as you are",
+  "theme": "Your prayer theme goes here",
+  "scripture": "Scripture 0:00",
+  "repeat": "Every",
+  "day": "Weekday",
+  "timeNote": "Join us"
+}

@@ -1,0 +1,58 @@
+@font-face{font-family:Anton;src:url(fonts/Anton.ttf)}
+@font-face{font-family:Shoulders;src:url(fonts/BigShoulders.ttf);font-weight:100 900}
+@font-face{font-family:Brush;src:url(fonts/ProtestRevolution.ttf)}
+@font-face{font-family:Onest;src:url(fonts/Onest.ttf);font-weight:100 900}
+@font-face{font-family:QuoteSerif;src:url(fonts/InstrumentSerif.ttf)}
+@font-face{font-family:Garamond;src:url(fonts/EBGaramond.ttf);font-weight:400 800}
+@font-face{font-family:Script;src:url(fonts/MsMadi.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Onest;isolation:isolate}
+body>*{position:absolute}
+s{text-decoration:none;display:inline-block;width:7px;height:7px;border-radius:9px;background:currentColor;margin:0 14px;vertical-align:middle;opacity:.7}
+.full{inset:0}
+.logo{left:60px;top:58px;display:flex;gap:16px;align-items:center;font-size:21px;line-height:1.12;font-weight:500}
+.logo b{font-weight:800}
+.logo i{width:78px;height:78px;border:2px dashed currentColor;border-radius:50%;display:grid;place-items:center;font:700 16px Onest}
+.logo img{height:82px}
+.tr{right:60px;top:66px;text-align:right;font-size:25px;font-weight:600;line-height:1.25;max-width:420px}
+.anton,.shoulders,.brush{white-space:nowrap;transform-origin:0 0;transform:scaleY(var(--sy,1));font-size:200px}
+.anton{font-family:Anton;line-height:1;letter-spacing:-.012em}
+.shoulders{font-family:Shoulders,Anton;font-weight:900;line-height:.86;letter-spacing:-.02em}
+.brush{font-family:Brush,Anton;line-height:.8}
+.ghost{font-family:Anton;line-height:.92;white-space:nowrap}
+.spaced{font-weight:800;font-size:54px;letter-spacing:.2em;margin-right:-.2em}
+.cut{display:block}
+.box small{display:block;font-weight:700;font-size:23px;margin-bottom:8px;opacity:.92}
+.box h2{font-weight:800;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.box p{font-weight:500;font-size:24px;line-height:1.3;margin-top:10px}
+.right{text-align:right}
+.glass{padding:18px 28px;border-radius:26px 26px 26px 0;background:#eafff3d9;color:#034029;backdrop-filter:blur(16px)}
+.side{writing-mode:vertical-rl;transform:rotate(180deg);font-size:44px;text-align:right;white-space:nowrap;line-height:1.2}
+.side b{font-weight:800}
+.round{width:192px;height:192px;border-radius:50%;display:grid;place-items:center;font:900 62px/.86 Shoulders;text-align:center;white-space:pre-line}
+.bar{display:flex;align-items:center;height:132px;border-radius:22px;padding:0 34px;gap:40px}
+.bar div{white-space:nowrap}
+.bar b{display:block;font-weight:800;font-size:38px;letter-spacing:-.02em;line-height:1.1}
+.bar b.sm{font-size:30px}
+.bar span{font-size:21px;font-weight:500;opacity:.85}
+.bar .grow{margin-left:auto;text-align:right}
+.trio{left:60px;right:60px;bottom:110px;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:46px;align-items:start}
+.trio b{display:block;font-weight:800;font-size:38px;letter-spacing:-.02em;line-height:1.1}
+.trio span{font-size:22px;opacity:.85}
+.trio div:last-child{text-align:right}
+.fade{mask:linear-gradient(#000 78%,transparent 90%),linear-gradient(90deg,transparent,#000 14%);mask-composite:intersect}
+.foot{left:60px;right:60px;bottom:88px;font-size:29px;font-weight:500}
+.foot b{font-weight:800}
+.contact{display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600}
+.tape{padding:16px 40px 18px 34px;background:var(--t);font-size:34px;line-height:1.12;max-width:500px;text-wrap:balance;text-align:center;transform:rotate(-4deg);filter:drop-shadow(0 8px 10px #0005);
+ clip-path:polygon(0 8%,1.2% 24%,0 40%,1.6% 58%,.3% 76%,1.4% 100%,99% 97%,100% 80%,98.7% 62%,100% 44%,98.8% 26%,99.8% 0)}
+.tape b{font-weight:800;letter-spacing:-.02em}
+.tape em{font:400 58px/.5 Script;margin-right:8px}
+.arch svg{position:absolute;inset:0;width:100%;height:100%}
+.archclip{position:absolute;inset:0;clip-path:inset(-300px 0 0 0)}
+.archclip img{position:absolute;bottom:0;left:50%;transform:translateX(-50%)}
+.quote{display:flex;flex-direction:column;justify-content:flex-start}
+.quote p{font-family:QuoteSerif,Garamond;line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+.light{background-size:cover;background-position:center;mix-blend-mode:multiply}
+.dots{background:radial-gradient(circle,var(--d) 1.7px,transparent 2.1px) 0 0/11px 11px}
+.grain{inset:0;background:url(assets/grain.png);background-size:540px;mix-blend-mode:overlay}

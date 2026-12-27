@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100">
+<defs>
+<linearGradient id="s" x1="0" x2="1" y1="0" y2=".6"><stop offset="0" stop-color="#5a5a5e"/><stop offset=".45" stop-color="#323236"/><stop offset="1" stop-color="#17171a"/></linearGradient>
+<linearGradient id="s2" x1="0" x2="1"><stop offset="0" stop-color="#6b6b70"/><stop offset="1" stop-color="#2a2a2e"/></linearGradient>
+<radialGradient id="h" cx=".34" cy=".36" r=".8"><stop offset="0" stop-color="#b9b9bd"/><stop offset=".55" stop-color="#85858a"/><stop offset="1" stop-color="#4a4a4e"/></radialGradient>
+<linearGradient id="n" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3f3f43"/><stop offset="1" stop-color="#77777b"/></linearGradient>
+<linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bcbcc2"/></linearGradient>
+<filter id="b"><feGaussianBlur stdDeviation="14"/></filter></defs>
+<path d="M352 420h196v170l-98 90-98-90z" fill="url(#n)"/>
+<path d="M0 1100V830c0-120 60-168 170-206l176-70 104 150 104-150 176 70c110 38 170 86 170 206v270z" fill="url(#s)"/>
+<path d="M346 548l104 552 104-552-34 32-70 66-70-66z" fill="url(#w)"/>
+<path d="M418 650l32-22 32 22-14 40 30 410h-96l30-410z" fill="#232327"/>
+<path d="M340 546l-14-6-34 40 158 130-46-66z" fill="#fff" transform="translate(22 -8) scale(.95 1)"/>
+<path d="M560 546l14-6 34 40-158 130 46-66z" fill="#d4d4d9" transform="translate(22 -8) scale(.95 1)"/>
+<path d="M322 562l-68 30-28 120 62 14-30 40 172 334h20z" fill="url(#s2)"/>
+<path d="M578 562l68 30 28 120-62 14 30 40-172 334h-20z" fill="#2b2b2f"/>
+<path d="M0 1100V830c0-60 15-102 42-132 30 90 60 220 66 402z" fill="#000" opacity=".22"/>
+<path d="M900 1100V830c0-60-15-102-42-132-30 90-60 220-66 402z" fill="#000" opacity=".3"/>
+<ellipse cx="294" cy="318" rx="26" ry="48" fill="#8f8f94"/><ellipse cx="606" cy="318" rx="26" ry="48" fill="#4d4d51"/>
+<path d="M450 90c106 0 158 74 158 190 0 132-64 252-158 252S292 412 292 280c0-116 52-190 158-190z" fill="url(#h)"/>
+<path d="M286 290C270 140 340 58 450 58s180 82 164 232c-10-60-26-96-50-112-60-22-168-22-228 0-24 16-40 52-50 112z" fill="#1d1d20"/>
+<path d="M600 700c60 60 80 240 60 400h-60z" fill="#000" opacity=".25" filter="url(#b)"/>
+<g font-family="Arial,Liberation Sans,sans-serif" font-weight="700" font-size="34" text-anchor="middle" fill="#fff"><text x="450" y="312">SPEAKER</text><text x="450" y="352">PHOTO</text></g></svg>

@@ -1,0 +1,28 @@
+# Church design templates
+
+Eight ready-to-fill designs for Legon Seventh-day Adventist Church, 1080 × 1350 (exported at double size, 2160 × 2700).
+
+| | With speaker photo | Name only |
+|---|---|---|
+| Sabbath Service | `sabbath-speaker` | `sabbath-name` |
+| Bible Study | `bible-study-speaker` | `bible-study-name` |
+| Prayer Meeting | `prayer-speaker` | `prayer-name` |
+| Sermon Quote | `quote-speaker` | `quote-name` |
+
+## Make a new design
+1. Copy a file in `content/`, for example `sabbath-speaker.json` to `2027-01-02.json`, and change the words.
+2. For a speaker photo, run `python cutout.py photo.jpg`, then set `"photo": "photos/photo.png"`.
+   If the person sits too far to one side or too small, adjust `"photoX"`, `"photoY"` (pixels) and `"photoZoom"` (1 = normal, 1.2 = larger).
+3. Run `node build.mjs 2027-01-02`. The finished image appears in `output/`.
+
+Wording shrinks to fit its space. If something is still too long, the build prints a warning.
+
+Set `"logo"` to an image path (for example `assets/logo.png`) to replace the LOGO circle.
+
+## Needs
+Node.js with Playwright (`npm i -g playwright`), and Python with `rembg[cpu]` for photo cut-outs.
+
+## Credits
+- Fonts: Anton, Big Shoulders, Protest Revolution, Onest, Instrument Serif, EB Garamond, Ms Madi (Google Fonts, SIL Open Font License)
+- Bibles, window light, paper and grain: made for this project. The open Bible shows John 1–2 (KJV).
+- `praying-woman.png`: cut from a supplied photo. **Confirm its licence before publishing.**

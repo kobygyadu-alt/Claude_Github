@@ -1,0 +1,17 @@
+{
+  "template": "bible-study-name",
+  "speaker": "Speaker’s Name",
+  "photo": "",
+  "logo": "",
+  "date": "00 Month",
+  "time": "0:00\nPM",
+  "venue": "Venue name",
+  "venueNote": "Address or landmark",
+  "handle": "@yourhandle",
+  "phone": "000 000 0000",
+  "invite": "Bring your Bible\nand a friend",
+  "theme": "Your study topic goes here",
+  "scripture": "Scripture 0:00",
+  "repeat": "Every",
+  "day": "Weekday"
+}
