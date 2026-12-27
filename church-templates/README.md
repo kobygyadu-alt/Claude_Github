@@ -41,6 +41,9 @@ Alternative looks, each with its own colour and typeface:
 
 The lettering is drawn by `lettering.py`. For online meetings, make a QR code with `pip install segno`, then `segno "https://your-link" -o photos/qr.svg --border 1 --scale 10`, and set `"qr": "photos/qr.svg"`. Name these files `private-...` so meeting links stay out of this public repository.
 
+### Prayer extras
+In a prayer content file, `"event": "service"` changes the lettering to PRAYER SERVICE, `"subtitle"` adds a line under the theme, and `"social": "@yourhandle"` adds the Facebook, Instagram and TikTok row. `status-prayer-surrender` is the status size of `prayer-surrender`.
+
 ### Colours
 Add `"colour": "amethyst"`, `"nile"` or `"miracle"` to a denim design's content file to recolour it. Gold, white and the logo do not change.
 

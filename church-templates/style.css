@@ -1,3 +1,4 @@
+@font-face{font-family:QuoteItalic;src:url(fonts/InstrumentSerif-Italic.ttf)}
 @font-face{font-family:Oswald;src:url(fonts/Oswald.ttf);font-weight:200 700}
 @font-face{font-family:Noto;src:url(fonts/NotoSans.ttf);font-weight:100 900;font-stretch:62.5% 100%}
 @font-face{font-family:Anton;src:url(fonts/Anton.ttf)}
@@ -85,7 +86,7 @@ s{text-decoration:none;display:inline-block;width:7px;height:7px;border-radius:9
 .topic.huge{text-align:center;color:#fff;display:flex;flex-direction:column;justify-content:center}
 .topic.huge h2{line-height:1.02;filter:drop-shadow(0 6px 26px #10233a88)}
 .topic.huge .hook{font-size:42px;color:#d9ebfb;margin-bottom:14px}
-.refbar{left:60px;right:60px;bottom:192px;text-align:center;color:#fff;font-size:33px;font-weight:700;white-space:nowrap}
+.refbar{left:60px;right:60px;bottom:calc(192px + var(--lift,0px));text-align:center;color:#fff;font-size:33px;font-weight:700;white-space:nowrap}
 .facts{display:flex;align-items:center;gap:44px;color:#fff;font-family:Noto,Onest}
 .facts div{white-space:nowrap}
 .facts b{display:block;font-weight:800;font-size:44px;line-height:1.12;letter-spacing:-.02em}
@@ -146,3 +147,13 @@ s{text-decoration:none;display:inline-block;width:7px;height:7px;border-radius:9
 .whitecard{left:60px;right:60px;bottom:44px;height:112px;background:#fffffff2;border-radius:26px;box-shadow:0 14px 40px #10233a3d;padding:18px 34px;color:#12263c}
 .whitecard b{display:block;font-weight:800;font-size:40px;line-height:1.15;letter-spacing:-.02em}
 .whitecard span{font-size:27px;font-weight:500}
+.topic .sub,.aside .sub{font:400 92px/1 QuoteItalic,QuoteSerif;color:#ffe2a0;letter-spacing:-.02em;margin-top:10px}
+.social{position:absolute;left:0;right:0;bottom:38px;display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;white-space:nowrap}
+.social svg{width:42px;height:42px}
+.social b,.whitecard .social b{display:inline;font-weight:800;font-size:33px;margin-left:6px;letter-spacing:-.01em}
+.aside{color:#fff}.aside .sub{margin:0 0 26px}
+.aside b{display:block;font-size:38px;font-weight:800;line-height:1.2}.aside span{display:block;font-size:28px;font-weight:600;margin-top:30px;opacity:.85}
+.pair{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:34px}
+.pair .sub{margin:0}
+.tallstatus .sub{font-size:120px;margin-top:4px}
+.statusfacts .social b{font-size:44px;color:#fff}.statusfacts .social svg{width:54px;height:54px}

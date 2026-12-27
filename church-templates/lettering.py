@@ -84,15 +84,17 @@ def candle():
     side = [(w * (.5 + .62 * math.sin(a) * math.sin(a / 2) ** 1.5), cap * (.52 + .54 * (1 + math.cos(a)) / 2)) for a in ring]
     return stick, Polygon(side).buffer(0)
 stick, flame = candle()
-def meeting():
+def meeting(word):
     out, x, lit = [], 0, None
-    for ch in "MEETING":
+    for ch in word:
         g = stick if ch == "I" else letter(ch)
         if ch == "I": lit = translate(flame, x, 0)
         out.append(translate(g, x, 0)); x += (outline("I").bounds[2] + 16 if ch == "I" else g.bounds[2] + (16 if ch == "T" else 0)) + 34
     return out + [lit]
-pr, me = fit(line("PRAYER", 24), 1000, H), meeting()
+pr, me = fit(line("PRAYER", 24), 1000, H), meeting("MEETING")
 me = fit(me, 1000, H, y=H + G, only=me[:-1])
 prayer = dict(ribbon=path(me[-1]), main=path(unary_union(pr + me[:-1])), w=1000, h=2 * H + G)
-json.dump(dict(prayer=prayer, block=block, split=dict(left, right=right, w=max(b2[4].bounds[2], s2[4].bounds[2]), h=2 * H + G, seam=seam[1])), open(here / "assets/lettering.json", "w"))
+sv = meeting("SERVICE"); sv = fit(sv, 1000, H, y=H + G, only=sv[:-1])
+service = dict(ribbon=path(sv[-1]), main=path(unary_union(pr + sv[:-1])), w=1000, h=2 * H + G)
+json.dump(dict(service=service, prayer=prayer, block=block, split=dict(left, right=right, w=max(b2[4].bounds[2], s2[4].bounds[2]), h=2 * H + G, seam=seam[1])), open(here / "assets/lettering.json", "w"))
 print("seams", seam, "clearance", b2[4].bounds[0] - b2[3].bounds[2], s2[4].bounds[0] - s2[3].bounds[2], "w", b2[4].bounds[2], s2[4].bounds[2])

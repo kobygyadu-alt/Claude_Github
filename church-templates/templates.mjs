@@ -65,10 +65,16 @@ const facts = (c, style, side = true) => `<div class="facts" style="${style}"><d
 const floor = (from, to) => `<div class="full" style="background:linear-gradient(transparent ${from}%,#152c47 ${to}%)"></div>`;
 const top = c => `${logo(c, '#fff')}<div class="tr noto" style="color:#fff">${esc(c.label)}</div>`;
 
+// "event": "service" switches the lettering from PRAYER MEETING to PRAYER SERVICE
+const praying = c => L[c.event] || L.prayer;
+const sub = c => when(c.subtitle, `<p class="sub">${esc(c.subtitle)}</p>`);
+const refs = c => [c.scripture, c.speaker && `${c.speakerLabel}: ${c.speaker}`].filter(Boolean).map(esc).join('<s></s>');
+const ICON = { facebook: 'M13.4 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.700v3h2.600V21z', tiktok: 'M12.600 3.500h2.800c.2 2.100 1.600 3.600 3.800 3.800v2.800c-1.400 0-2.700-.4-3.800-1.200v6.100c0 3.300-2.400 5.500-5.300 5.500S4.900 18.200 4.900 15.400c0-3.100 2.600-5.400 5.900-5v2.900c-1.700-.4-3 .6-3 2.100 0 1.300 1 2.300 2.300 2.300 1.500 0 2.500-1 2.500-2.700z' };
+const social = (c, style = '') => when(c.social, `<div class="social noto" style="${style}"><svg viewBox="0 0 24 24"><path d="${ICON.facebook}" fill="currentColor"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4.600"/><circle cx="12" cy="12" r="3.700"/><circle cx="16.400" cy="7.600" r=".5" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="${ICON.tiktok}" fill="currentColor"/></svg><b>${esc(c.social)}</b></div>`);
 const status = (c, scene, look, rib, tint, size, mark = L.block) => `<style>body{height:1920px}</style>${scene}
   <div class="cut" style="left:0;top:176px;width:1080px;height:150px">${logo(c, '#fff')}${lockup('right:70px;top:12px;position:absolute;width:156px', '#fff', rib, mark)}</div>
-  <div class="topic ${look} tallstatus" data-fit style="left:60px;top:400px;width:960px;height:700px"><p class="hook" style="color:${tint}">${esc(c.hook)}</p><h2 style="font-size:${size}px">${esc(c.theme)}</h2>${when(c.scripture, `<p class="ref">${esc(c.scripture)}</p>`)}</div>
-  <div class="statusfacts" style="--t:${tint}"><b>${esc(c.day)} ${esc(c.date)}</b><b class="t">${esc(c.time)} <i>${esc(c.timeNote)}</i></b><span>${esc(c.venue)} · ${esc(c.venueNote)}</span>${when(c.speaker, `<span>${esc(c.speakerLabel)}: ${esc(c.speaker)}</span>`)}</div>${grain(.08)}`;
+  <div class="topic ${look} tallstatus" data-fit style="left:60px;top:400px;width:960px;height:700px"><p class="hook" style="color:${tint}">${esc(c.hook)}</p><h2 style="font-size:${size}px">${esc(c.theme)}</h2>${sub(c)}${when(c.scripture, `<p class="ref">${esc(c.scripture)}</p>`)}</div>
+  <div class="statusfacts" style="--t:${tint}"><b>${esc(c.day)} ${esc(c.date)}</b><b class="t">${esc(c.time)} <i>${esc(c.timeNote)}</i></b><span>${esc(c.venue)} · ${esc(c.venueNote)}</span>${when(c.speaker, `<span>${esc(c.speakerLabel)}: ${esc(c.speaker)}</span>`)}${social(c, 'position:relative;bottom:auto;margin-top:22px')}</div>${grain(.08)}`;
 
 const night = h => `<div class="full" style="background:linear-gradient(#10233a 0,#2F557F ${h > 1400 ? 46 : 40}%)"></div>${dots('#16304d', 'inset:0;opacity:.5;background-size:15px 15px;mask:linear-gradient(transparent 12%,#000 38%)')}${grain(.3)}`;
 
@@ -79,30 +85,31 @@ export const templates = {
   <img class="cut" src="assets/stock/prayer-crowd.jpg" style="left:330px;top:-50px;width:840px;filter:url(#pale);mask:radial-gradient(56% 60% at 58% 42%,#000 30%,transparent 98%)">
   <svg class="cut" style="left:0;top:0" width="1080" height="1350"><defs><linearGradient id="pg" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#4a7bb0"/><stop offset=".5" stop-color="#2F557F"/><stop offset="1" stop-color="#132a44"/></linearGradient></defs>
     <path d="M132 222L950 340Q1020 352 1020 424V1010Q1020 1066 962 1058L122 946Q60 936 60 872V288Q60 212 132 222Z" fill="url(#pg)"/></svg>
-  ${logo(c, '#0a4a30')}${lockup('right:60px;top:52px;width:150px', '#1d3a5a', '#d08a1c', L.prayer)}
-  <div class="topic panelled" data-fit style="left:112px;top:326px;width:660px;height:386px"><p class="hook">${esc(c.hook)}</p><h2 style="font-size:150px">${esc(c.theme)}</h2>${when(c.scripture, `<p class="ref">${esc(c.scripture)}</p>`)}</div>
+  ${logo(c, '#0a4a30')}${lockup('right:60px;top:52px;width:150px', '#1d3a5a', '#d08a1c', praying(c))}
+  <div class="topic panelled" data-fit style="left:112px;top:326px;width:660px;height:386px"><p class="hook">${esc(c.hook)}</p><h2 style="font-size:150px">${esc(c.theme)}</h2>${sub(c)}${when(c.scripture, `<p class="ref">${esc(c.scripture)}</p>`)}</div>
   <img class="cut" src="${c.photo}" style="left:790px;transform:translateX(-50%);top:560px;height:800px;filter:url(#ink) drop-shadow(-12px 16px 26px #0c1c2e88)">
   <div class="box noto" data-fit style="left:112px;top:742px;width:390px;height:150px;color:#fff"><small style="color:#c3daf0">${esc(c.speakerLabel)}</small><h2 style="font-size:42px">${esc(c.speaker)}</h2></div>
   <div class="stack noto tall" style="left:60px;top:990px;width:480px;color:#1d3a5a"><b style="font-size:60px">${esc(c.day)}</b><b style="font-size:60px;color:#2F557F">${esc(c.time)} <i style="font-style:normal;font-size:.42em;letter-spacing:0">${esc(c.timeNote)}</i></b><span>${esc(c.date)}</span></div>
-  <div class="whitecard noto"><b>${esc(c.venue)}</b><span>${esc(c.venueNote)}</span></div>${qr(c, 'position:absolute;right:76px;bottom:52px')}${grain(.12)}`,
+  <div class="whitecard noto"><b>${esc(c.venue)}</b><span>${esc(c.venueNote)}</span>${social(c, 'position:absolute;right:34px;left:auto;bottom:36px;color:#2F557F')}</div>${qr(c, 'position:absolute;right:76px;bottom:52px')}${grain(.12)}`,
 
   // Option B. Surrender: one face, light from above
-  'prayer-surrender': c => `${ink()}${night(1350)}
+  'prayer-surrender': c => { const wide = !/\s/.test(c.theme.trim()); return `${ink()}${night(1350)}
   <div class="full" style="background:radial-gradient(70% 52% at 78% 22%,#a9cbecbb 0,#6f9cc866 40%,transparent 78%)"></div>
-  <img class="cut" src="assets/stock/prayer-woman.png" style="left:-70px;top:176px;width:860px;filter:url(#ink) contrast(1.08) brightness(1.12) drop-shadow(14px 8px 40px #10233a88)">
+  <img class="cut" src="assets/stock/prayer-woman.png" style="left:${wide ? -40 : -70}px;top:${wide ? 396 : 176}px;width:${wide ? 740 : 860}px;filter:url(#ink) contrast(1.08) brightness(1.12) drop-shadow(14px 8px 40px #10233a88)">
   <div class="full" style="background:linear-gradient(transparent 64%,#152c4766 74%,#152c47e6 84%,#152c47 88%)"></div>
-  ${logo(c, '#fff')}${lockup('right:60px;top:52px;width:150px', '#fff', '#ffe2a0', L.prayer)}
-  <div class="topic column" data-fit style="left:590px;top:226px;width:440px;height:530px"><p class="hook">${esc(c.hook)}</p><h2 style="font-size:172px">${esc(c.theme)}</h2>${when(c.scripture, `<p class="ref">${esc(c.scripture)}</p>`)}</div>
-  ${facts(c, 'left:60px;right:60px;bottom:44px')}${grain(.16)}`,
+  ${logo(c, '#fff')}${lockup('right:60px;top:52px;width:150px', '#fff', '#ffe2a0', praying(c))}
+  ${wide ? `<div class="topic column" data-fit style="left:60px;top:182px;width:980px;height:360px"><p class="hook">${esc(c.hook)}</p><h2 style="font-size:284px">${esc(c.theme)}</h2></div>
+  <div class="aside noto" style="left:620px;top:592px;width:410px">${sub(c)}<b>${esc(c.scripture)}</b>${when(c.speaker, `<span>${esc(c.speakerLabel)}</span><b>${esc(c.speaker)}</b>`)}</div>` : `<div class="topic column" data-fit style="left:590px;top:226px;width:440px;height:530px"><p class="hook">${esc(c.hook)}</p><h2 style="font-size:172px">${esc(c.theme)}</h2>${sub(c)}${when(c.scripture, `<p class="ref">${esc(c.scripture)}</p>`)}</div>`}
+  ${facts(c, 'left:60px;right:60px;bottom:calc(44px + var(--lift,0px))')}${social(c)}${grain(.16)}`; },
 
   // Option C. Quiet: a full photograph with few words
   'prayer-quiet': c => `${duo('dn', '#081626', '#1e3f63', '#6f9cc8', '#eaf3fc')}
   <div class="full" style="background:#081626"></div>
   <img class="cut" src="assets/stock/prayer-man.jpg" style="left:0;top:-196px;width:1080px;filter:url(#dn) contrast(1.12) brightness(1.25)">
   <div class="full" style="background:linear-gradient(#081626cc 0,transparent 20%),linear-gradient(transparent 58%,#081626aa 72%,#081626 87%)"></div>${grain(.42)}
-  ${logo(c, '#fff')}${lockup('right:60px;top:52px;width:150px', '#fff', '#ffe2a0', L.prayer)}
-  <div class="topic column" data-fit style="left:60px;top:926px;width:960px;height:236px"><p class="hook">${esc(c.hook)}<span>${esc(c.scripture)}</span></p><h2 style="font-size:158px">${esc(c.theme)}</h2></div>
-  ${facts(c, 'left:60px;right:60px;bottom:44px')}${grain(.08)}`,
+  ${logo(c, '#fff')}${lockup('right:60px;top:52px;width:150px', '#fff', '#ffe2a0', praying(c))}
+  <div class="topic column" data-fit style="left:60px;top:926px;width:960px;height:236px"><p class="hook">${esc(c.hook)}<span>${refs(c)}</span></p><div class="pair"><h2 style="font-size:158px">${esc(c.theme)}</h2>${sub(c)}</div></div>
+  ${facts(c, 'left:60px;right:60px;bottom:calc(44px + var(--lift,0px))')}${social(c)}${grain(.08)}`,
 
   // Option D. At the cross: our praying hands before a cross in soft light
   'prayer-cross': c => `${ink()}${night(1350)}
@@ -110,10 +117,10 @@ export const templates = {
   <svg class="cut" style="left:0;top:0;filter:blur(11px)" width="1080" height="1350"><path d="M298 560h64v130h140v62H362v470h-64V752H158v-62h140z" fill="#2F557F" opacity=".78"/></svg>
   <img class="cut" src="assets/stock/praying-hands.png" style="left:310px;top:580px;width:800px;filter:url(#ink) contrast(1.06) drop-shadow(-10px 6px 34px #ffffff55)">
   <div class="full" style="background:linear-gradient(transparent 70%,#152c4755 77%,#152c47e6 85%,#152c47 89%)"></div>
-  ${logo(c, '#fff')}${lockup('right:60px;top:52px;width:150px', '#fff', '#ffe2a0', L.prayer)}
-  <div class="topic huge" data-fit style="left:50px;top:186px;width:980px;height:370px"><p class="hook">${esc(c.hook)}</p><h2 style="font-size:156px">${esc(c.theme)}</h2></div>
-  <div class="noto refbar" style="text-align:left">${esc(c.scripture)}</div>
-  ${facts(c, 'left:60px;right:60px;bottom:44px')}${grain(.08)}`,
+  ${logo(c, '#fff')}${lockup('right:60px;top:52px;width:150px', '#fff', '#ffe2a0', praying(c))}
+  <div class="topic huge" data-fit style="left:50px;top:186px;width:980px;height:370px"><p class="hook">${esc(c.hook)}</p><h2 style="font-size:156px">${esc(c.theme)}</h2>${sub(c)}</div>
+  <div class="noto refbar" style="text-align:left;line-height:1.35">${refs(c).replace(/<s><\/s>/g, '<br>')}</div>
+  ${facts(c, 'left:60px;right:60px;bottom:calc(44px + var(--lift,0px))')}${social(c)}${grain(.08)}`,
   // ───────────── PRAYER MEETING, denim system ─────────────
   'prayer-theme': c => `${ink()}${night(1350)}
   <div class="full" style="background:radial-gradient(50% 36% at 50% 66%,#fff 0,#d9ebfbcc 16%,#8fb8de77 46%,transparent 76%)"></div><div class="full rays" style="--y:64%;opacity:.8"></div>
@@ -135,10 +142,14 @@ export const templates = {
   <div class="noto refbar" style="text-align:left;bottom:186px">${esc(c.scripture)}</div>
   ${facts(c, 'left:60px;right:60px;bottom:44px')}${grain(.08)}`,
 
+  'status-prayer-surrender': c => status(c, `${ink()}${night(1920)}
+  <div class="full" style="background:radial-gradient(70% 40% at 74% 40%,#a9cbecbb 0,#6f9cc866 40%,transparent 78%)"></div>
+  <img class="cut" src="assets/stock/prayer-woman.png" style="left:60px;top:800px;width:900px;filter:url(#ink) contrast(1.08) brightness(1.12) drop-shadow(14px 8px 40px #10233a88)">
+  <div class="full" style="background:linear-gradient(transparent 60%,#152c4766 67%,#152c47f2 74%,#152c47 77%)"></div>`, 'huge up', '#ffe2a0', '#c3daf0', 250, praying(c)),
   'status-prayer-theme': c => status(c, `${ink()}${night(1920)}
   <div class="full" style="background:radial-gradient(60% 30% at 50% 63%,#fff 0,#d9ebfbcc 16%,#8fb8de77 46%,transparent 76%)"></div><div class="full rays" style="--y:62%;opacity:.8"></div>
   <img class="cut" src="assets/stock/praying-hands.png" style="left:180px;top:930px;width:720px;filter:url(#ink) contrast(1.06) drop-shadow(0 0 26px #ffffff66)">
-  <div class="full" style="background:linear-gradient(transparent 62%,#152c4755 67%,#152c47e6 73%,#152c47 77%)"></div>`, 'huge up', '#ffe2a0', '#c3daf0', 214, L.prayer),
+  <div class="full" style="background:linear-gradient(transparent 62%,#152c4755 67%,#152c47e6 73%,#152c47 77%)"></div>`, 'huge up', '#ffe2a0', '#c3daf0', 214, praying(c)),
   // ── WhatsApp and Instagram status, 1080 x 1920. Key content stays clear of the app's buttons at top and bottom ──
   'status-study-dawn': c => status(c, `${duo('bk', '#1a0a1c', '#7D2248', '#F0B323', '#fffbea')}
   <div class="full" style="background:linear-gradient(#04182b 0,#003B5C 22%,#4a2b7c 41%,#7D2248 53%,#D86018 62%,#F0B323 68%)"></div>
