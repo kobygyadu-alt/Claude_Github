@@ -26,7 +26,7 @@ await Promise.all(files.map(async f => {
     for (const e of document.querySelectorAll('.refbar')) { let z = 33; while (e.scrollWidth > e.clientWidth + 1 && z > 22) e.style.fontSize = --z + 'px'; }
     for (const e of document.querySelectorAll('.bar')) shrink(e, () => e.lastElementChild.getBoundingClientRect().right > e.getBoundingClientRect().right - 32);
     for (const e of document.querySelectorAll('.trio')) shrink(e, () => e.scrollWidth > e.clientWidth + 1 || e.offsetHeight > 112);
-    for (const e of document.querySelectorAll('.stack')) shrink(e, () => e.scrollWidth > e.clientWidth + 1 || e.offsetHeight > (e.offsetWidth > 450 ? 142 : 200));
+    for (const e of document.querySelectorAll('.stack')) shrink(e, () => e.scrollWidth > e.clientWidth + 1 || e.offsetHeight > (e.matches('.tall') ? 370 : e.offsetWidth > 450 ? 142 : 200));
     for (const e of document.querySelectorAll('.tape')) shrink(e, () => e.offsetHeight > 124);
     for (const i of document.images) if (!i.naturalWidth) out.push('missing image: ' + i.src);
     return out; });

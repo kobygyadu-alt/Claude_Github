@@ -57,6 +57,62 @@ const floor = (from, to) => `<div class="full" style="background:linear-gradient
 const top = c => `${logo(c, '#fff')}<div class="tr noto" style="color:#fff">${esc(c.label)}</div>`;
 
 export const templates = {
+  // Same poster, any palette and typeface: for comparing colours and fonts fairly
+  'study-topic-x': c => { const p = c.pal, f = c.face; return `${duo('bk', p.deep, p.bg, p.glow, '#ffffff')}
+  <div class="full" style="background:${p.bg}"></div><div class="full" style="background:linear-gradient(${p.deep} 0,transparent 40%)"></div>
+  ${dots(p.deep, 'inset:0;opacity:.35;background-size:15px 15px;mask:linear-gradient(transparent 12%,#000 34%)')}${grain(.3)}
+  <div class="full rays"></div><div class="full" style="background:radial-gradient(46% 30% at 50% 74%,#fff 0,${p.glow} 24%,${p.glow}66 50%,transparent 76%)"></div>
+  <img class="cut" src="assets/bible-open-front.png" style="left:-40px;top:872px;width:1160px;filter:url(#bk) contrast(1.05)">
+  <div class="full" style="background:radial-gradient(34% 15% at 50% 68%,#fff 10%,#ffffff99 45%,transparent 100%)"></div>
+  <div class="full" style="background:linear-gradient(transparent 62%,${p.deep}26 68%,${p.deep}80 74%,${p.deep}e0 80%,${p.deep} 86%)"></div>
+  ${logo(c, '#fff')}${lockup('right:60px;top:52px;width:138px', '#fff', p.glow)}
+  <div class="topic huge" data-fit style="left:50px;top:206px;width:980px;height:640px"><p class="hook" style="color:${p.glow}">${esc(c.hook)}</p><h2 style="${f}">${esc(c.theme)}</h2></div>
+  <div class="noto refbar">${esc(c.scripture)}</div>${facts(c, 'left:60px;right:60px;bottom:44px')}${grain(.07)}`; },
+
+  // Challenger 1. First Light: the new year dawns over the Bible
+  'study-dawn': c => `${duo('bk', '#1a0a1c', '#7D2248', '#F0B323', '#fffbea')}
+  <div class="full" style="background:linear-gradient(#04182b 0,#003B5C 20%,#4a2b7c 40%,#7D2248 53%,#D86018 63%,#F0B323 70%)"></div>
+  <div class="full" style="background:radial-gradient(62% 34% at 50% 69.5%,#fff6d8 0,#F0B323cc 24%,#D8601866 55%,transparent 80%)"></div>
+  <div class="full rays dawnrays"></div><div class="full" style="background:radial-gradient(34% 13% at 50% 69%,#fffdf2 0,#fff1c4 34%,#ffdf8a88 62%,transparent)"></div>${grain(.42)}
+  <img class="cut" src="assets/bible-open-front.png" style="left:-60px;top:884px;width:1200px;filter:url(#bk) contrast(1.1) brightness(.92)">
+  <div class="full" style="background:radial-gradient(36% 9% at 50% 68.5%,#fff8dcdd,transparent)"></div>
+  <div class="full" style="background:linear-gradient(transparent 68%,#1a0a1c55 74%,#1a0a1ce6 82%,#1a0a1c 87%)"></div>
+  ${logo(c, '#fff')}${lockup('right:60px;top:52px;width:138px', '#fff', '#F0B323')}
+  <div class="topic dawn" data-fit style="left:60px;top:196px;width:960px;height:560px"><p class="hook">${esc(c.hook)}</p><h2 style="font-size:236px">${esc(c.theme)}</h2></div>
+  <div class="noto refbar">${esc(c.scripture)}</div>${facts(c, 'left:60px;right:60px;bottom:44px')}${grain(.1)}`,
+
+  // Challenger 2. Underlined: the verse itself, marked by hand
+  'study-marked': c => `
+  <div class="full" style="background:#F0B323"></div><div class="full" style="background:radial-gradient(70% 50% at 30% 16%,#ffd057,transparent)"></div>${grain(.26)}
+  <div class="sheet"><div class="sheettext"><i>1</i>${esc(c.verse).replace(/\*(.+?)\*/g, '<mark>$1</mark>')}</div></div>
+  <div class="full" style="background:linear-gradient(#fbf6e900 66%,#fbf6e9 79.9%,#0a2136 80%)"></div>
+  <img class="logo" src="assets/logo/legon-sda-primary--black.svg">${lockup('right:60px;top:52px;width:138px', '#0a2136', '#a3261c')}
+  <div class="topic marked" data-fit style="left:60px;top:186px;width:990px;height:470px"><p class="hook">${esc(c.hook)}</p><h2 style="font-size:206px">${esc(c.theme)}</h2></div>
+  <div class="reftag noto">${esc(c.scripture)}</div>${facts(c, 'left:60px;right:60px;bottom:58px')}${grain(.1)}`,
+
+  // Challenger 3. Spark: bold and energetic, for young adults
+  'study-spark': c => `${duo('ink', '#0d0705', '#4a3a33', '#b9a89e', '#ffffff')}${duo('sh', '#7c2c05', '#b84a0e', '#D86018', '#ee8a4a')}
+  <div class="full" style="background:#D86018"></div><div class="full" style="background:radial-gradient(60% 44% at 62% 58%,#f58a45,transparent)"></div>
+  ${dots('#8f370a', 'inset:0;opacity:.4;background-size:15px 15px;mask:linear-gradient(transparent 12%,#000 40%)')}${grain(.34)}
+  <img class="cut" src="assets/stock/bible-body.png" style="left:120px;top:452px;width:1047px;filter:url(#sh);opacity:.9;mask:linear-gradient(transparent 14%,#000 46%)">
+  <div class="topic spark" data-fit style="left:56px;top:178px;width:968px;height:640px"><p class="hook">${esc(c.hook)}</p><h2 style="font-size:152px">${esc(c.theme)}</h2></div>
+  <img class="cut" src="assets/stock/bible-hands.png" style="left:120px;top:452px;width:1047px;filter:url(#ink) drop-shadow(-8px 14px 22px #5a1f0099)">
+  <div class="full" style="background:linear-gradient(transparent 72%,#1d0c05cc 82%,#1d0c05 87%)"></div>
+  ${logo(c, '#fff')}${lockup('right:60px;top:52px;width:138px', '#fff', '#ffd9a0')}
+  <div class="noto refbar" style="text-align:left">${esc(c.scripture)}</div>${facts(c, 'left:60px;right:60px;bottom:44px')}${grain(.1)}`,
+
+  // Challenger 4. Woven: strip-cloth rhythm in the church palette
+  'study-woven': c => { const C = ['#F0B323', '#7D2248', '#4A7729', '#D86018', '#003B5C', '#f7ead0']; let w = '';
+    for (let y = 0, r = 0; y < 1350; r++) { const h = [54, 18, 54, 30][r % 4]; for (let i = 0; i < 6; i++) { const a = C[(r * 2 + i * 3) % 5], b = C[(r * 2 + i * 3 + 2) % 6]; w += h < 40 ? `<rect x="${i * 25}" y="${y}" width="25" height="${h}" fill="${(i + r) % 2 ? a : b}"/>` : `<rect x="${i * 25}" y="${y}" width="25" height="${h}" fill="${a}"/>` + ((i + r) % 2 ? `<path d="M${i * 25} ${y + h}l12.5-${h}l12.5 ${h}z" fill="${b}"/>` : `<path d="M${i * 25 + 5} ${y}h5v${h}h-5zM${i * 25 + 15} ${y}h5v${h}h-5z" fill="${b}"/>`); } y += h; }
+    return `${duo('bk', '#1b060d', '#6d2a2a', '#e0a93f', '#fff6dc')}
+  <div class="full" style="background:radial-gradient(70% 55% at 68% 62%,#a03560,#7D2248 45%,#3c0d20 100%)"></div>${grain(.34)}
+  <svg class="cut" style="left:0;top:0" width="150" height="1350" viewBox="0 0 150 1350">${w}</svg>
+  <div class="cut threads" style="left:0;top:0;width:150px;height:1350px"></div>
+  <img class="cut" src="assets/bible-closed.png" style="left:600px;top:650px;height:560px;filter:contrast(1.08) brightness(1.2) saturate(1.2) drop-shadow(-6px 10px 9px #1b060dcc) drop-shadow(-30px 46px 44px #1b060dbb)">
+  <img class="logo" style="left:174px" src="assets/logo/legon-sda-primary--white.svg">${lockup('right:60px;top:52px;width:138px', '#fff', '#F0B323')}
+  <div class="topic woven" data-fit style="left:200px;top:196px;width:830px;height:530px"><p class="hook">${esc(c.hook)}</p><h2 style="font-size:192px">${esc(c.theme)}</h2></div>
+  <div class="stack noto big tall" style="left:200px;top:772px;width:400px;color:#fff"><b style="color:#F0B323">${esc(c.day)}, ${esc(c.time)}</b><span>${esc(c.date)}</span><span>${esc(c.timeNote)}</span><span style="margin-top:18px"><strong>${esc(c.venue)}</strong></span><span>${esc(c.venueNote)}</span><span>${esc(c.scripture)}</span></div>
+  ${qr(c, 'position:absolute;left:200px;top:1152px')}${grain(.1)}`; },
   'study': c => `${INK}${denimWall}${top(c)}
   <img class="cut" src="assets/stock/bible-body.png" style="left:83px;top:398px;width:1047px;filter:url(#shirt);opacity:.8;mask:linear-gradient(transparent 12%,#000 48%)">
   ${lockup('left:170px;top:170px;width:740px')}

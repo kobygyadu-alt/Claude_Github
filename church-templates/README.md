@@ -25,6 +25,14 @@ Custom lettering, a larger topic with a hook question, and bigger details.
 - `study`: hands and Bible, no speaker
 - `study-a`, `study-b`, `study-c`: with a speaker photo
 
+Alternative looks, each with its own colour and typeface:
+- `study-dawn`: dawn light, Instrument Serif
+- `study-marked`: gold, with the verse highlighted, Bricolage Grotesque
+- `study-spark`: orange, hands and Bible, Archivo Expanded
+- `study-woven`: burgundy with a woven strip, Fraunces
+
+`study-topic-x` is the topic-led design with its own `pal` (deep, bg, glow) and `face` (CSS) settings, for comparing colours and fonts.
+
 The lettering is drawn by `lettering.py`. For online meetings, make a QR code with `pip install segno`, then `segno "https://your-link" -o photos/qr.svg --border 1 --scale 10`, and set `"qr": "photos/qr.svg"`. Name these files `private-...` so meeting links stay out of this public repository.
 
 ## Make a new design
@@ -47,6 +55,6 @@ Speaker photos in `photos/`, and files whose names start with `private-`, stay o
 Node.js with Playwright (`npm i -g playwright`), and Python with `rembg[cpu]` for photo cut-outs.
 
 ## Credits
-- Fonts: Anton, Big Shoulders, Protest Revolution, Onest, Instrument Serif, Oswald, Noto Sans, EB Garamond, Ms Madi (Google Fonts, SIL Open Font License)
+- Fonts: Anton, Big Shoulders, Protest Revolution, Onest, Instrument Serif, Oswald, Noto Sans, EB Garamond, Ms Madi, Fraunces, Archivo, Bricolage Grotesque, Bodoni Moda, Alfa Slab One (Google Fonts, SIL Open Font License)
 - Bibles, window light, paper and grain: made for this project. The open Bible shows John 1–2 (KJV).
 - `praying-woman.png`: cut from a supplied photo. **Confirm its licence before publishing.**

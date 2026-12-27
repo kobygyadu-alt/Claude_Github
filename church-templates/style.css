@@ -104,3 +104,29 @@ s{text-decoration:none;display:inline-block;width:7px;height:7px;border-radius:9
 .topic .hook{display:flex;justify-content:space-between;gap:30px}
 .topic.huge .hook{justify-content:center}
 .topic .hook span{white-space:nowrap}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces.ttf);font-weight:100 900}
+@font-face{font-family:Archivo;src:url(fonts/Archivo.ttf);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Bricolage;src:url(fonts/Bricolage.ttf);font-weight:200 800;font-stretch:75% 100%}
+@font-face{font-family:Bodoni;src:url(fonts/Bodoni.ttf);font-weight:400 900}
+@font-face{font-family:AlfaSlab;src:url(fonts/AlfaSlab.ttf)}
+.topic.dawn{color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.topic.dawn h2{font:400 1em/.9 QuoteSerif,Garamond;letter-spacing:-.03em;text-transform:none}
+.topic.dawn .hook{font-size:38px;justify-content:center;margin-bottom:20px;color:#ffe2a6}
+.topic.marked{color:#0a2136}
+.topic.marked h2{font:800 1em/.92 Bricolage;letter-spacing:-.045em;text-transform:none}
+.topic.marked .hook{font-size:36px;margin-bottom:14px}
+.topic.spark{color:#fff}
+.topic.spark h2{font:900 1em/.96 Archivo;font-stretch:125%;letter-spacing:-.045em}
+.topic.spark .hook{font-size:40px;margin-bottom:14px;color:#1d0c05}
+.topic.woven{color:#fff6dc}
+.topic.woven h2{font:900 1em/.94 Fraunces,Garamond;letter-spacing:-.035em;text-transform:none}
+.topic.woven .hook{font-size:36px;margin-bottom:16px;color:#f6c95a}
+.threads{background:repeating-linear-gradient(90deg,#0002 0 1px,transparent 1px 4px),repeating-linear-gradient(#fff2 0 1px,transparent 1px 3px);box-shadow:16px 0 34px #1b060d99}
+.sheet{left:-60px;top:640px;width:1240px;height:700px;background:#fbf6e9 url(assets/paper.jpg);background-blend-mode:multiply;transform:rotate(-4deg);box-shadow:0 -14px 50px #6b4a0066}
+.sheettext{position:absolute;left:126px;right:84px;top:92px;font:500 75px/1.3 Garamond;color:#1d1712;filter:blur(.35px)}
+.sheettext i{float:left;font:700 188px/.78 Garamond;color:#a3261c;margin:10px 20px 0 0}
+.sheettext mark{color:inherit;background:linear-gradient(177deg,transparent 14%,#ffd21fd9 17%,#ffdb3fe6 84%,transparent 88%);padding:0 10px;margin:0 -10px;border-radius:12px 30px 10px 26px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.reftag{left:60px;top:640px;z-index:4;background:#0a2136;color:#fff;font-weight:800;font-size:33px;padding:12px 24px;transform:rotate(-4deg)}
+.stack strong{font-weight:800;font-size:36px}
+.dawnrays{opacity:.75;mask:radial-gradient(90% 50% at 50% 78%,#000 10%,transparent 85%)}
+.stack.tall b{font-size:48px}.stack.tall span{font-size:31px}.stack.tall strong{font-size:44px}
