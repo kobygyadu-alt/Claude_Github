@@ -95,7 +95,7 @@ export const templates = {
   <div class="full" style="background:#D86018"></div><div class="full" style="background:radial-gradient(60% 44% at 62% 58%,#f58a45,transparent)"></div>
   ${dots('#8f370a', 'inset:0;opacity:.4;background-size:15px 15px;mask:linear-gradient(transparent 12%,#000 40%)')}${grain(.34)}
   <img class="cut" src="assets/stock/bible-body.png" style="left:120px;top:452px;width:1047px;filter:url(#sh);opacity:.9;mask:linear-gradient(transparent 14%,#000 46%)">
-  <div class="topic spark" data-fit style="left:56px;top:178px;width:968px;height:640px"><p class="hook">${esc(c.hook)}</p><h2 style="font-size:152px">${esc(c.theme)}</h2></div>
+  <div class="topic spark" data-fit style="left:56px;top:178px;width:968px;height:514px"><p class="hook">${esc(c.hook)}</p><h2 style="font-size:152px">${esc(c.theme)}</h2></div>
   <img class="cut" src="assets/stock/bible-hands.png" style="left:120px;top:452px;width:1047px;filter:url(#ink) drop-shadow(-8px 14px 22px #5a1f0099)">
   <div class="full" style="background:linear-gradient(transparent 72%,#1d0c05cc 82%,#1d0c05 87%)"></div>
   ${logo(c, '#fff')}${lockup('right:60px;top:52px;width:138px', '#fff', '#ffd9a0')}
