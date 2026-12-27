@@ -40,7 +40,53 @@ const denim = (c, a, b, hero) => `${duo('ink', '#05080d', '#3f4a57', '#aab5c1', 
   <div class="trio noto" style="color:#fff;bottom:58px"><div><b>${esc(c.date)}</b><span>${esc(c.day)}</span></div><div><b>${esc(c.venue)}</b><span>${esc(c.venueNote)}</span></div><div><b>${esc(c.speaker || c.phone)}</b><span>${esc(c.speaker ? c.speakerLabel || 'Leading' : 'For enquiries')}</span></div></div>
   ${grain(.13)}`;
 
+// Shared pieces for the denim Bible Study layouts that carry a speaker
+const INK = duo('ink', '#05080d', '#3f4a57', '#aab5c1', '#ffffff') + duo('shirt', '#132539', '#2F557F', '#6f94bb', '#a9c2dc');
+const denimWall = `<div class="full" style="background:#2F557F"></div><div class="full" style="background:radial-gradient(60% 46% at 52% 56%,#4f7dafcc,transparent 100%),linear-gradient(transparent 60%,#1c3654 100%)"></div>${dots('#16304d', 'inset:0;opacity:.55;background-size:15px 15px;mask:linear-gradient(transparent 12%,#000 34%)')}${grain(.3)}`;
+const panel = (label, text, style, size = 42) => `<div class="panel noto" style="${style}"><small>${esc(label)}</small><div data-fit><h2 style="font-size:${size}px">${esc(text)}</h2></div></div>`;
+const badge = (c, style) => `<div class="round noto" style="${style};background:#d5e2ef;color:#1d3a5a">${esc(c.time)}</div>`;
+
 export const templates = {
+  // A: the speaker stands in front of the headline
+  'denim-bible-study-speaker-a': c => `${INK}${denimWall}
+  ${logo(c, '#fff')}<div class="tr noto" style="color:#fff">${esc(c.handle)}</div>
+  <div class="noto kicker">${esc(c.kicker)}</div>
+  <div class="oswald" style="top:196px;font-size:300px;--sy:1.16">BIBLE</div>
+  <div class="oswald" style="top:500px;font-size:300px;--sy:1.16">STUDY</div>
+  <img class="cut" src="${c.photo}" style="left:50%;transform:translateX(-50%);top:690px;height:740px;filter:url(#ink) drop-shadow(-8px 14px 22px #0c1c2ebb)">
+  <div class="full" style="background:linear-gradient(transparent 76%,#1b3553 92%)"></div>
+  ${badge(c, 'left:856px;top:440px;box-shadow:0 0 0 13px #3a648f')}
+  ${panel(c.themeLabel, c.theme, 'top:1022px')}
+  ${panel(c.speakerLabel, c.speaker, 'top:1022px;left:auto;right:60px;max-width:420px', 34).replace('panel noto', 'panel noto dark')}
+  <div class="trio noto one" style="color:#fff;bottom:58px"><div><b>${esc(c.date)}</b><span>${esc(c.day)}</span></div><div><b>${esc(c.venue)}</b><span>${esc(c.venueNote)}</span></div><div><b>${esc(c.phone)}</b><span>For enquiries</span></div></div>
+  ${grain(.13)}`,
+
+  // B: the hands and Bible stay, and the speaker has a frame
+  'denim-bible-study-speaker-b': c => `${INK}${denimWall}
+  ${logo(c, '#fff')}<div class="tr noto" style="color:#fff">${esc(c.handle)}</div>
+  <img class="cut" src="assets/stock/bible-body.png" style="left:-96px;top:560px;width:900px;filter:url(#shirt);opacity:.8;mask:linear-gradient(transparent 12%,#000 48%,#000 82%,transparent 99%)">
+  <div class="oswald left" style="left:60px;top:196px;font-size:222px;--sy:1.52">BIBLE</div>
+  <div class="oswald left" style="left:60px;top:494px;font-size:222px;--sy:1.52">STUDY</div>
+  <img class="cut" src="assets/stock/bible-hands.png" style="left:-96px;top:560px;width:900px;filter:url(#ink) drop-shadow(-8px 14px 20px #0c1c2ebb)">
+  <div class="full" style="background:linear-gradient(transparent 80%,#1b3553 93%)"></div>
+  <div class="frame" style="right:60px;top:246px;width:346px;height:470px"><img src="${c.photo}" style="height:510px;filter:url(#ink)"></div>
+  ${panel(c.speakerLabel, c.speaker, 'top:664px;left:auto;right:36px;width:394px', 34).replace('panel noto', 'panel noto dark')}
+  <div class="box noto" data-fit style="right:60px;top:862px;width:346px;height:230px;color:#fff"><small style="color:#bcd2e8">${esc(c.themeLabel)}</small><h2 style="font-size:46px">${esc(c.theme)}</h2></div>
+  <div class="trio noto" style="color:#fff;bottom:58px"><div><b>${esc(c.date)}</b><span>${esc(c.day)}</span></div><div><b>${esc(c.time).replace('<br>', ' ')}</b><span>${esc(c.kicker)}</span></div><div><b>${esc(c.venue)}</b><span>${esc(c.venueNote)}</span></div></div>
+  ${grain(.13)}`,
+
+  // C: white and denim halves; the headline changes colour where they meet
+  'denim-bible-study-speaker-c': c => { const words = col => `<div class="oswald left" style="left:60px;top:186px;font-size:306px;--sy:1.1;color:${col}">BIBLE</div><div class="oswald left" style="left:60px;top:484px;font-size:306px;--sy:1.1;color:${col}">STUDY</div>`;
+    return `${INK}
+  <div class="full" style="background:#fff url(assets/paper.jpg) center/cover;background-blend-mode:multiply"></div>
+  <div class="full" style="clip-path:inset(0 0 0 620px)">${denimWall}</div>
+  <div class="full words">${words('#2F557F')}</div><div class="full words" style="clip-path:inset(0 0 0 620px)">${words('#fff')}</div>
+  <img class="cut" src="${c.photo}" style="left:862px;transform:translateX(-50%);bottom:-10px;height:700px;filter:url(#ink) drop-shadow(-10px 14px 24px #0c1c2e99)">
+  ${logo(c, '#0a4a30')}<div class="tr noto" style="color:#fff">${esc(c.handle)}</div>
+  <div class="box noto" data-fit style="left:60px;top:868px;width:440px;height:196px;color:#1d3a5a"><small style="color:#2F557F">${esc(c.themeLabel)}</small><h2 style="font-size:52px">${esc(c.theme)}</h2></div>
+  <div class="stack noto" style="left:60px;top:1100px;width:460px;color:#1d3a5a"><b>${esc(c.day)}, ${esc(c.time).replace('<br>', ' ')}</b><span>${esc(c.date)}</span><span>${esc(c.venue)}, ${esc(c.venueNote)}</span><span>${esc(c.phone)}</span></div>
+  ${panel(c.speakerLabel, c.speaker, 'top:1132px;left:auto;right:60px;max-width:420px', 34).replace('panel noto', 'panel noto dark')}
+  ${grain(.12)}`; },
   'denim-bible-study': c => denim(c, 'BIBLE', 'STUDY', { t1: 196, f1: 300, s1: 1.16, t2: 500, f2: 300, s2: 1.16, panel: 1022, badge: 'left:856px;top:440px',
     back: `<img class="cut" src="assets/stock/bible-body.png" style="left:83px;top:462px;width:1047px;filter:url(#shirt);opacity:.8;mask:linear-gradient(transparent 12%,#000 48%)">`,
     front: `<img class="cut" src="assets/stock/bible-hands.png" style="left:83px;top:462px;width:1047px;filter:url(#ink) drop-shadow(-8px 14px 20px #0c1c2ebb)">` }),

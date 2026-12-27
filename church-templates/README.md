@@ -12,7 +12,12 @@ Eight ready-to-fill designs for Legon Seventh-day Adventist Church, 1080 × 1350
 ### Denim set
 `denim-bible-study` and `denim-prayer` use only the church's denim blue (`#2F557F`), white and black, with Oswald and Noto Sans from the Adventist brand guidelines.
 
-Their photos are licensed from Adobe Stock (free collection: 627739903 and 295013385). Licensed photos can't be shared as loose files, so `assets/stock/` stays out of Git. Without that folder these two designs build with a missing-image warning; the finished images are in `output/`.
+Bible Study also comes in three layouts with a speaker photo:
+- `denim-bible-study-speaker-a`: speaker in front of the headline
+- `denim-bible-study-speaker-b`: hands and Bible, with the speaker in a frame
+- `denim-bible-study-speaker-c`: white and denim halves
+
+Their stock photos are licensed from Adobe Stock (free collection: 627739903 and 295013385). Licensed photos can't be shared as loose files, so `assets/stock/` stays out of Git. Without that folder these two designs build with a missing-image warning; the finished images are in `output/`.
 
 ## Make a new design
 1. Copy a file in `content/`, for example `sabbath-speaker.json` to `2027-01-02.json`, and change the words.

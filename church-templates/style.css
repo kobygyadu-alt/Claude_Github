@@ -68,3 +68,12 @@ s{text-decoration:none;display:inline-block;width:7px;height:7px;border-radius:9
 .panel small{display:inline-block;background:#12263c;color:#fff;font-weight:700;font-size:23px;padding:9px 26px 10px;border-radius:14px 14px 0 0}
 .panel>div{height:112px;display:flex;align-items:center;padding:6px 28px;background:#e4edf6e0;color:#12263c;border-radius:0 26px 26px 26px;backdrop-filter:blur(14px)}
 .panel h2{font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.oswald.left{right:auto;text-align:left;transform-origin:0 0}
+.words>*{position:absolute}
+.full>*{position:absolute}
+.panel.dark small{background:#d5e2ef;color:#12263c}
+.panel.dark>div{background:#12263ce8;color:#fff}
+.frame{background:linear-gradient(#e4edf6,#a9c2dc);border-radius:28px}
+.frame img{position:absolute;bottom:0;left:50%;transform:translateX(-50%)}
+.frame{clip-path:inset(-200px 0 0 0 round 0 0 28px 28px)}
+.trio.one b{white-space:nowrap}
