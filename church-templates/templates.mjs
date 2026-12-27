@@ -49,19 +49,46 @@ const panel = (label, text, style, size = 42) => `<div class="panel noto" style=
 const badge = (c, style) => `<div class="round noto" style="${style};background:#d5e2ef;color:#1d3a5a">${esc(c.time)}</div>`;
 
 // ───────────── BIBLE STUDY, SECOND EDITION: custom lettering, topic first, larger details ─────────────
-const lockup = (style, col = '#fff', rib = '#c6dff6') => `<svg class="lock" viewBox="0 0 ${L.block.w} ${L.block.h}" style="${style}"><path d="${L.block.main}" fill="${col}"/><path d="${L.block.ribbon}" fill="${rib}"/></svg>`;
+const lockup = (style, col = '#fff', rib = '#c6dff6', m = L.block) => `<svg class="lock" viewBox="0 0 ${m.w} ${m.h}" style="${style}"><path d="${m.main}" fill="${col}"/><path d="${m.ribbon}" fill="${rib}"/></svg>`;
 const topic = (c, style, size, col = '#fff', hook = '#c3daf0') => `<div class="topic" data-fit style="${style};color:${col}"><p class="hook" style="color:${hook}">${esc(c.hook)}${when(c.scripture && style.includes('960'), `<span>${esc(c.scripture)}</span>`)}</p><h2 style="font-size:${size}px">${esc(c.theme)}</h2>${when(c.scripture && !style.includes('960'), `<p class="ref" style="color:${hook}">${esc(c.scripture)}</p>`)}</div>`;
 const qr = (c, style = '') => when(c.qr, `<div class="qr" style="${style}"><img src="${c.qr}"></div>`);
 const facts = (c, style, side = true) => `<div class="facts" style="${style}"><div><b>${esc(c.day)}</b><span>${esc(c.date)}</span></div><div><b>${esc(c.time)}</b><span>${esc(c.timeNote)}</span></div><div class="last"><b>${esc(c.venue)}</b><span>${esc(c.venueNote)}</span></div>${side ? qr(c) : ''}</div>`;
 const floor = (from, to) => `<div class="full" style="background:linear-gradient(transparent ${from}%,#152c47 ${to}%)"></div>`;
 const top = c => `${logo(c, '#fff')}<div class="tr noto" style="color:#fff">${esc(c.label)}</div>`;
 
-const status = (c, scene, look, rib, tint, size) => `<style>body{height:1920px}</style>${scene}
-  <div class="cut" style="left:0;top:176px;width:1080px;height:150px">${logo(c, '#fff')}${lockup('right:70px;top:12px;position:absolute;width:156px', '#fff', rib)}</div>
+const status = (c, scene, look, rib, tint, size, mark = L.block) => `<style>body{height:1920px}</style>${scene}
+  <div class="cut" style="left:0;top:176px;width:1080px;height:150px">${logo(c, '#fff')}${lockup('right:70px;top:12px;position:absolute;width:156px', '#fff', rib, mark)}</div>
   <div class="topic ${look} tallstatus" data-fit style="left:60px;top:400px;width:960px;height:700px"><p class="hook" style="color:${tint}">${esc(c.hook)}</p><h2 style="font-size:${size}px">${esc(c.theme)}</h2>${when(c.scripture, `<p class="ref">${esc(c.scripture)}</p>`)}</div>
   <div class="statusfacts" style="--t:${tint}"><b>${esc(c.day)} ${esc(c.date)}</b><b class="t">${esc(c.time)} <i>${esc(c.timeNote)}</i></b><span>${esc(c.venue)} · ${esc(c.venueNote)}</span>${when(c.speaker, `<span>${esc(c.speakerLabel)}: ${esc(c.speaker)}</span>`)}</div>${grain(.08)}`;
 
+const night = h => `<div class="full" style="background:linear-gradient(#10233a 0,#2F557F ${h > 1400 ? 46 : 40}%)"></div>${dots('#16304d', 'inset:0;opacity:.5;background-size:15px 15px;mask:linear-gradient(transparent 12%,#000 38%)')}${grain(.3)}`;
+
 export const templates = {
+  // ───────────── PRAYER MEETING, denim system ─────────────
+  'prayer-theme': c => `${INK}${night(1350)}
+  <div class="full" style="background:radial-gradient(50% 36% at 50% 66%,#fff 0,#d9ebfbcc 16%,#8fb8de77 46%,transparent 76%)"></div><div class="full rays" style="--y:64%;opacity:.8"></div>
+  <img class="cut" src="assets/stock/praying-hands.png" style="left:190px;top:640px;width:700px;filter:url(#ink) contrast(1.06) drop-shadow(0 0 26px #ffffff66)">
+  <div class="full" style="background:linear-gradient(transparent 70%,#152c4755 76%,#152c47e6 84%,#152c47 88%)"></div>
+  ${logo(c, '#fff')}${lockup('right:60px;top:52px;width:150px', '#fff', '#ffe2a0', L.prayer)}
+  <div class="topic huge" data-fit style="left:50px;top:190px;width:980px;height:470px"><p class="hook">${esc(c.hook)}</p><h2 style="font-size:182px">${esc(c.theme)}</h2></div>
+  <div class="noto refbar">${esc(c.scripture)}</div>
+  ${facts(c, 'left:60px;right:60px;bottom:44px')}${grain(.08)}`,
+
+  'prayer-theme-speaker': c => `${INK}${night(1350)}
+  <div class="full" style="background:radial-gradient(52% 40% at 70% 66%,#e8f3fd 0,#a9cbecaa 30%,transparent 76%)"></div><div class="full rays" style="--y:64%;opacity:.45;left:200px"></div>
+  <img class="cut" src="assets/stock/praying-hands.png" style="left:-170px;top:610px;width:760px;filter:url(#shirt) contrast(1.1);opacity:.85">
+  <img class="cut" src="${c.photo}" style="left:730px;transform:translateX(-50%);top:612px;height:780px;filter:url(#ink) drop-shadow(-10px 14px 26px #0c1c2e99)">
+  <div class="full" style="background:linear-gradient(transparent 70%,#152c4755 76%,#152c47e6 85%,#152c47 89%)"></div>
+  ${logo(c, '#fff')}${lockup('right:60px;top:52px;width:150px', '#fff', '#ffe2a0', L.prayer)}
+  <div class="topic huge" data-fit style="left:50px;top:190px;width:980px;height:440px"><p class="hook">${esc(c.hook)}</p><h2 style="font-size:170px">${esc(c.theme)}</h2></div>
+  ${panel(c.speakerLabel, c.speaker, 'top:938px;left:60px;max-width:440px', 38).replace('panel noto', 'panel noto dark')}
+  <div class="noto refbar" style="text-align:left;bottom:186px">${esc(c.scripture)}</div>
+  ${facts(c, 'left:60px;right:60px;bottom:44px')}${grain(.08)}`,
+
+  'status-prayer-theme': c => status(c, `${INK}${night(1920)}
+  <div class="full" style="background:radial-gradient(60% 30% at 50% 63%,#fff 0,#d9ebfbcc 16%,#8fb8de77 46%,transparent 76%)"></div><div class="full rays" style="--y:62%;opacity:.8"></div>
+  <img class="cut" src="assets/stock/praying-hands.png" style="left:180px;top:930px;width:720px;filter:url(#ink) contrast(1.06) drop-shadow(0 0 26px #ffffff66)">
+  <div class="full" style="background:linear-gradient(transparent 62%,#152c4755 67%,#152c47e6 73%,#152c47 77%)"></div>`, 'huge up', '#ffe2a0', '#c3daf0', 214, L.prayer),
   // ── WhatsApp and Instagram status, 1080 x 1920. Key content stays clear of the app's buttons at top and bottom ──
   'status-study-dawn': c => status(c, `${duo('bk', '#1a0a1c', '#7D2248', '#F0B323', '#fffbea')}
   <div class="full" style="background:linear-gradient(#04182b 0,#003B5C 22%,#4a2b7c 41%,#7D2248 53%,#D86018 62%,#F0B323 68%)"></div>

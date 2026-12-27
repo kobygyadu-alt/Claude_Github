@@ -138,3 +138,4 @@ s{text-decoration:none;display:inline-block;width:7px;height:7px;border-radius:9
 .statusfacts .t{color:var(--t);font-size:calc(74px*var(--z,1));line-height:1.12}
 .statusfacts i{font-style:normal;font-weight:600;font-size:.52em;letter-spacing:0}
 .statusfacts span{display:block;font-size:calc(38px*var(--z,1));font-weight:600;line-height:1.38}
+.topic.up{height:560px!important;top:380px!important}

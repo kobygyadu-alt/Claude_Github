@@ -1,4 +1,4 @@
-"""Draws the custom BIBLE STUDY lettering from Oswald Bold outlines -> assets/lettering.json
+"""Draws the custom BIBLE STUDY and PRAYER MEETING lettering from Oswald Bold outlines -> assets/lettering.json
 Needs: pip install fonttools shapely"""
 import json
 from pathlib import Path
@@ -75,5 +75,24 @@ b, s = line("BIBLE", 44), line("STUDY", 30); half = 22
 b2 = fit(b, 760, H, only=b[:4]); s2 = fit(s, 760, H, y=H + G, only=s[:4])
 left = pack(b2[:4], s2[:4]); right = path(unary_union([b2[4], s2[4]]))
 seam = [(b2[3].bounds[2] + b2[4].bounds[0]) / 2, (s2[3].bounds[2] + s2[4].bounds[0]) / 2]
-json.dump(dict(block=block, split=dict(left, right=right, w=max(b2[4].bounds[2], s2[4].bounds[2]), h=2 * H + G, seam=seam[1])), open(here / "assets/lettering.json", "w"))
+# PRAYER MEETING: the I in MEETING is a lit candle
+def candle():
+    w = outline("I").bounds[2]; stick = box(0, 0, w, cap * .47)
+    # teardrop: round at the base, drawn up to a point
+    import math
+    ring = [math.pi * q / 40 for q in range(81)]
+    side = [(w * (.5 + .62 * math.sin(a) * math.sin(a / 2) ** 1.5), cap * (.52 + .54 * (1 + math.cos(a)) / 2)) for a in ring]
+    return stick, Polygon(side).buffer(0)
+stick, flame = candle()
+def meeting():
+    out, x, lit = [], 0, None
+    for ch in "MEETING":
+        g = stick if ch == "I" else letter(ch)
+        if ch == "I": lit = translate(flame, x, 0)
+        out.append(translate(g, x, 0)); x += (outline("I").bounds[2] + 16 if ch == "I" else g.bounds[2] + (16 if ch == "T" else 0)) + 34
+    return out + [lit]
+pr, me = fit(line("PRAYER", 24), 1000, H), meeting()
+me = fit(me, 1000, H, y=H + G, only=me[:-1])
+prayer = dict(ribbon=path(me[-1]), main=path(unary_union(pr + me[:-1])), w=1000, h=2 * H + G)
+json.dump(dict(prayer=prayer, block=block, split=dict(left, right=right, w=max(b2[4].bounds[2], s2[4].bounds[2]), h=2 * H + G, seam=seam[1])), open(here / "assets/lettering.json", "w"))
 print("seams", seam, "clearance", b2[4].bounds[0] - b2[3].bounds[2], s2[4].bounds[0] - s2[3].bounds[2], "w", b2[4].bounds[2], s2[4].bounds[2])
