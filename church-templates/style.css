@@ -84,7 +84,7 @@ s{text-decoration:none;display:inline-block;width:7px;height:7px;border-radius:9
 .topic .ref{font-size:28px;font-weight:600;margin-top:8px}
 .topic.huge{text-align:center;color:#fff;display:flex;flex-direction:column;justify-content:center}
 .topic.huge h2{line-height:1.02;filter:drop-shadow(0 6px 26px #10233a88)}
-.topic.huge .hook{font-size:40px;color:#d9ebfb;margin-bottom:14px}
+.topic.huge .hook{font-size:42px;color:#d9ebfb;margin-bottom:14px}
 .refbar{left:60px;right:60px;bottom:192px;text-align:center;color:#fff;font-size:33px;font-weight:700;white-space:nowrap}
 .facts{display:flex;align-items:center;gap:44px;color:#fff;font-family:Noto,Onest}
 .facts div{white-space:nowrap}
@@ -100,7 +100,7 @@ s{text-decoration:none;display:inline-block;width:7px;height:7px;border-radius:9
 .who small{font-weight:700;font-size:28px;color:#2F557F}
 .who h2{font-weight:800;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
 .stack.big b{font-size:44px}.stack.big span{font-size:28px}
-.rays{background:repeating-conic-gradient(from 2deg at 50% 78%,#fff0 0 4deg,#ffffff30 6deg 8deg,#fff0 11deg 15deg);mask:radial-gradient(80% 66% at 50% 78%,#000 10%,transparent 90%);filter:blur(5px)}
+.rays{background:repeating-conic-gradient(from 2deg at 50% var(--y,78%),#fff0 0 4deg,#ffffff30 6deg 8deg,#fff0 11deg 15deg);mask:radial-gradient(80% 66% at 50% var(--y,78%),#000 10%,transparent 90%);filter:blur(5px)}
 .topic .hook{display:flex;justify-content:space-between;gap:30px}
 .topic.huge .hook{justify-content:center}
 .topic .hook span{white-space:nowrap}
@@ -130,3 +130,11 @@ s{text-decoration:none;display:inline-block;width:7px;height:7px;border-radius:9
 .stack strong{font-weight:800;font-size:36px}
 .dawnrays{opacity:.75;mask:radial-gradient(90% 50% at 50% 78%,#000 10%,transparent 85%)}
 .stack.tall b{font-size:48px}.stack.tall span{font-size:31px}.stack.tall strong{font-size:44px}
+.cut>.logo{left:44px;top:0;width:470px;position:absolute}
+.tallstatus .hook{font-size:44px!important;margin-bottom:22px}
+.tallstatus .ref{font-size:42px!important;font-weight:700;margin-top:26px}
+.statusfacts{left:60px;right:60px;top:1448px;text-align:center;color:#fff;font-family:Noto,Onest;white-space:nowrap;z-index:6}
+.statusfacts b{display:block;font-weight:800;font-size:calc(58px*var(--z,1));line-height:1.2;letter-spacing:-.02em}
+.statusfacts .t{color:var(--t);font-size:calc(74px*var(--z,1));line-height:1.12}
+.statusfacts i{font-style:normal;font-weight:600;font-size:.52em;letter-spacing:0}
+.statusfacts span{display:block;font-size:calc(38px*var(--z,1));font-weight:600;line-height:1.38}

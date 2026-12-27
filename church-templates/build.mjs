@@ -11,7 +11,7 @@ await Promise.all(files.map(async f => {
   const name = f.slice(0, -5); c.photo ||= 'assets/speaker-placeholder.svg';
   const tmp = path.join(root, `.tmp-${name}.html`);
   fs.writeFileSync(tmp, `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="style.css"><body>${templates[c.template](c)}`);
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ viewport: { width: 1080, height: c.template.startsWith('status-') ? 1920 : 1350 }, deviceScaleFactor: 2 });
   await page.goto(pathToFileURL(tmp).href); 
   await page.evaluate(({ photo, photoX = 0, photoY = 0, photoZoom = 1, photoTone }) => document.querySelectorAll(`img[src="${photo}"]`).forEach(i => { i.style.translate = `${photoX}px ${photoY}px`; i.style.scale = photoZoom; if (photoTone === 'natural') i.style.filter = i.style.filter.replace(/url\([^)]*\)/, 'contrast(1.07) saturate(1.06)'); i.style.transformOrigin = '50% 100%'; }), c);
   const warn = await page.evaluate(async () => {
@@ -23,6 +23,7 @@ await Promise.all(files.map(async f => {
       if (n >= 60) out.push('text too long: ' + e.innerText.slice(0, 40)); }
     const shrink = (e, bad) => { const k = [...e.querySelectorAll('b,span')]; let n = 0; while (bad() && n++ < 24) k.forEach(x => x.style.fontSize = Math.max(17, parseFloat(getComputedStyle(x).fontSize) * .97) + 'px'); if (bad()) out.push('details too long: ' + e.innerText.slice(0, 40)); };
     for (const e of document.querySelectorAll('.facts')) shrink(e, () => e.scrollWidth > e.clientWidth + 1);
+    for (const e of document.querySelectorAll('.statusfacts')) { let z = 1; while (e.scrollWidth > e.clientWidth + 1 && z > .5) e.style.setProperty('--z', z -= .03); }
     for (const e of document.querySelectorAll('.refbar')) { let z = 33; while (e.scrollWidth > e.clientWidth + 1 && z > 22) e.style.fontSize = --z + 'px'; }
     for (const e of document.querySelectorAll('.bar')) shrink(e, () => e.lastElementChild.getBoundingClientRect().right > e.getBoundingClientRect().right - 32);
     for (const e of document.querySelectorAll('.trio')) shrink(e, () => e.scrollWidth > e.clientWidth + 1 || e.offsetHeight > 112);

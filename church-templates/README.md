@@ -25,6 +25,8 @@ Custom lettering, a larger topic with a hook question, and bigger details.
 - `study`: hands and Bible, no speaker
 - `study-a`, `study-b`, `study-c`: with a speaker photo
 
+**Chosen designs:** `study-dawn` (special seasons) and `study-topic` (denim, every week). Their 1080 × 1920 status versions are `status-study-dawn` and `status-study-denim`.
+
 Alternative looks, each with its own colour and typeface:
 - `study-dawn`: dawn light, Instrument Serif
 - `study-marked`: gold, with the verse highlighted, Bricolage Grotesque

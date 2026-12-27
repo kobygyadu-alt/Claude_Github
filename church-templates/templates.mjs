@@ -56,7 +56,29 @@ const facts = (c, style, side = true) => `<div class="facts" style="${style}"><d
 const floor = (from, to) => `<div class="full" style="background:linear-gradient(transparent ${from}%,#152c47 ${to}%)"></div>`;
 const top = c => `${logo(c, '#fff')}<div class="tr noto" style="color:#fff">${esc(c.label)}</div>`;
 
+const status = (c, scene, look, rib, tint, size) => `<style>body{height:1920px}</style>${scene}
+  <div class="cut" style="left:0;top:176px;width:1080px;height:150px">${logo(c, '#fff')}${lockup('right:70px;top:12px;position:absolute;width:156px', '#fff', rib)}</div>
+  <div class="topic ${look} tallstatus" data-fit style="left:60px;top:400px;width:960px;height:700px"><p class="hook" style="color:${tint}">${esc(c.hook)}</p><h2 style="font-size:${size}px">${esc(c.theme)}</h2>${when(c.scripture, `<p class="ref">${esc(c.scripture)}</p>`)}</div>
+  <div class="statusfacts" style="--t:${tint}"><b>${esc(c.day)} ${esc(c.date)}</b><b class="t">${esc(c.time)} <i>${esc(c.timeNote)}</i></b><span>${esc(c.venue)} · ${esc(c.venueNote)}</span>${when(c.speaker, `<span>${esc(c.speakerLabel)}: ${esc(c.speaker)}</span>`)}</div>${grain(.08)}`;
+
 export const templates = {
+  // ── WhatsApp and Instagram status, 1080 x 1920. Key content stays clear of the app's buttons at top and bottom ──
+  'status-study-dawn': c => status(c, `${duo('bk', '#1a0a1c', '#7D2248', '#F0B323', '#fffbea')}
+  <div class="full" style="background:linear-gradient(#04182b 0,#003B5C 22%,#4a2b7c 41%,#7D2248 53%,#D86018 62%,#F0B323 68%)"></div>
+  <div class="full" style="background:radial-gradient(74% 27% at 50% 66.5%,#fff6d8 0,#F0B323cc 24%,#D8601866 55%,transparent 80%)"></div>
+  <div class="full rays" style="background-position:0 0;--y:68%;opacity:.75"></div>
+  <div class="full" style="background:radial-gradient(38% 10% at 50% 66.3%,#fffdf2 0,#fff1c4 34%,#ffdf8a88 62%,transparent)"></div>${grain(.42)}
+  <img class="cut" src="assets/bible-open-front.png" style="left:-90px;top:1226px;width:1260px;filter:url(#bk) contrast(1.1) brightness(.92)">
+  <div class="full" style="background:radial-gradient(40% 7% at 50% 66%,#fff8dcdd,transparent)"></div>
+  <div class="full" style="background:linear-gradient(transparent 65%,#1a0a1c55 69%,#1a0a1ce6 74%,#1a0a1c 78%)"></div>`, 'dawn', '#F0B323', '#ffd57a', 236),
+  'status-study-denim': c => status(c, `${duo('bk', '#10233a', '#2F557F', '#c3daf0', '#ffffff')}
+  <div class="full" style="background:linear-gradient(#10233a 0,#2F557F 46%)"></div>
+  ${dots('#16304d', 'inset:0;opacity:.5;background-size:15px 15px;mask:linear-gradient(transparent 14%,#000 40%)')}${grain(.3)}
+  <div class="full rays" style="--y:68%"></div>
+  <div class="full" style="background:radial-gradient(56% 24% at 50% 68%,#fff 0,#d9ebfbdd 22%,#8fb8de77 52%,transparent 78%)"></div>
+  <img class="cut" src="assets/bible-open-front.png" style="left:-90px;top:1226px;width:1260px;filter:grayscale(1) contrast(1.12) brightness(1.12)">
+  <div class="full" style="background:radial-gradient(40% 11% at 50% 65.5%,#fff 10%,#ffffff99 45%,transparent)"></div>
+  <div class="full" style="background:linear-gradient(transparent 64%,#152c4755 69%,#152c47e6 74%,#152c47 78%)"></div>`, 'huge', '#c6dff6', '#c3daf0', 290),
   // Same poster, any palette and typeface: for comparing colours and fonts fairly
   'study-topic-x': c => { const p = c.pal, f = c.face; return `${duo('bk', p.deep, p.bg, p.glow, '#ffffff')}
   <div class="full" style="background:${p.bg}"></div><div class="full" style="background:linear-gradient(${p.deep} 0,transparent 40%)"></div>
@@ -162,7 +184,7 @@ export const templates = {
   <div class="full" style="background:radial-gradient(34% 15% at 50% 68%,#fff 10%,#ffffff99 45%,transparent 100%)"></div>
   <div class="full" style="background:linear-gradient(#152c4700 62%,#152c4726 68%,#152c4780 74%,#152c47e0 80%,#152c47 86%)"></div>
   ${logo(c, '#fff')}${lockup('right:60px;top:52px;width:138px')}
-  <div class="topic huge" data-fit style="left:50px;top:206px;width:980px;height:640px"><p class="hook">${esc(c.hook)}</p><h2 style="font-size:290px">${esc(c.theme)}</h2></div>
+  <div class="topic huge" data-fit style="left:50px;top:206px;width:980px;height:640px"><p class="hook">${esc(c.hook)}</p><h2 style="font-size:228px">${esc(c.theme)}</h2></div>
   <div class="noto refbar">${[c.scripture, c.speaker && `${c.speakerLabel}: ${c.speaker}`].filter(Boolean).map(esc).join('<s></s>')}</div>
   ${facts(c, 'left:60px;right:60px;bottom:44px')}${grain(.07)}`,
   // A: the speaker stands in front of the headline
