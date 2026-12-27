@@ -1,6 +1,15 @@
 // Layouts for Legon Seventh-day Adventist Church. Each function returns the layers of one 1080 x 1350 design.
 import fs from 'fs';
 const L = JSON.parse(fs.readFileSync(new URL('./assets/lettering.json', import.meta.url)));
+// Any denim design can be recoloured with "colour": every blue moves to the new hue, while gold, white and the logo stay as they are
+export const COLOURS = { amethyst: [271, 1.08, 1], nile: [186, 1.8, .74], miracle: [335, 1.24, .93] };
+let active = null;
+export const setColour = name => { active = COLOURS[name] || null; };
+export const tint = hex => { if (!active) return hex;
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255), hi = Math.max(r, g, b), lo = Math.min(r, g, b), d = hi - lo, l0 = (hi + lo) / 2;
+  if (!d) return hex; const h = 60 * (hi === r ? ((g - b) / d + 6) % 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4); if (h < 190 || h > 230) return hex;
+  const s = Math.min(1, d / (1 - Math.abs(2 * l0 - 1)) * active[1]) * (1 - Math.max(0, l0 - .38) * .85), l = l0 * (active[2] + (1 - active[2]) * l0), k = s * Math.min(l, 1 - l);
+  return '#' + [0, 8, 4].map(n => { const q = (n + active[0] / 30) % 12; return Math.round(255 * (l - k * Math.max(-1, Math.min(q - 3, 9 - q, 1)))).toString(16).padStart(2, '0'); }).join('') + hex.slice(7); };
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>');
 const when = (v, html) => (v ? html : '');
 const ARCH = 'M50 0C78 18 100 44 100 78V150H0V78C0 44 22 18 50 0Z'; // the church-window shape used across the set
@@ -19,7 +28,7 @@ const ghost = (t, col, style) => `<div class="ghost" style="color:${col};${style
 const grain = (o = .32) => `<div class="grain" style="opacity:${o}"></div>`;
 const dots = (col, style) => `<div class="dots" style="--d:${col};${style}"></div>`;
 // Gradient map: turns any photo into shades running from `a` (shadows) through `b` to `c` (highlights)
-const duo = (id, ...cols) => { const p = cols.map(h => [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255).toFixed(3)));
+const duo = (id, ...cols) => { const p = cols.map(tint).map(h => [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255).toFixed(3)));
   return `<svg width="0" height="0" style="position:absolute"><filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>${['R', 'G', 'B'].map((k, i) => `<feFunc${k} type="table" tableValues="${p.map(x => x[i]).join(' ')}"/>`).join('')}</feComponentTransfer></filter></svg>`; };
 const archPhoto = (c, id, bg, style, flt = '') => `<div class="arch" style="${style}">
   <svg viewBox="0 0 100 150" preserveAspectRatio="none"><path d="${ARCH}" fill="${bg}"/></svg>
@@ -43,7 +52,7 @@ const denim = (c, a, b, hero) => `${duo('ink', '#05080d', '#3f4a57', '#aab5c1', 
   ${grain(.13)}`;
 
 // Shared pieces for the denim Bible Study layouts that carry a speaker
-const INK = duo('ink', '#05080d', '#3f4a57', '#aab5c1', '#ffffff') + duo('shirt', '#132539', '#2F557F', '#6f94bb', '#a9c2dc');
+const ink = () => duo('ink', '#05080d', '#3f4a57', '#aab5c1', '#ffffff') + duo('shirt', '#132539', '#2F557F', '#6f94bb', '#a9c2dc');
 const denimWall = `<div class="full" style="background:#2F557F"></div><div class="full" style="background:radial-gradient(60% 46% at 52% 56%,#4f7dafcc,transparent 100%),linear-gradient(transparent 60%,#1c3654 100%)"></div>${dots('#16304d', 'inset:0;opacity:.55;background-size:15px 15px;mask:linear-gradient(transparent 12%,#000 34%)')}${grain(.3)}`;
 const panel = (label, text, style, size = 42) => `<div class="panel noto" style="${style}"><small>${esc(label)}</small><div data-fit><h2 style="font-size:${size}px">${esc(text)}</h2></div></div>`;
 const badge = (c, style) => `<div class="round noto" style="${style};background:#d5e2ef;color:#1d3a5a">${esc(c.time)}</div>`;
@@ -65,7 +74,7 @@ const night = h => `<div class="full" style="background:linear-gradient(#10233a 
 
 export const templates = {
   // Option A. Panel: white page, angled denim panel, the speaker stepping out of it
-  'prayer-panel': c => `${INK}${duo('pale', '#5f87b3', '#a9c2dc', '#dfe9f3', '#ffffff')}
+  'prayer-panel': c => `${ink()}${duo('pale', '#5f87b3', '#a9c2dc', '#dfe9f3', '#ffffff')}
   <div class="full" style="background:#fff url(assets/paper.jpg) center/cover;background-blend-mode:multiply"></div>
   <img class="cut" src="assets/stock/prayer-crowd.jpg" style="left:330px;top:-50px;width:840px;filter:url(#pale);mask:radial-gradient(56% 60% at 58% 42%,#000 30%,transparent 98%)">
   <svg class="cut" style="left:0;top:0" width="1080" height="1350"><defs><linearGradient id="pg" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#4a7bb0"/><stop offset=".5" stop-color="#2F557F"/><stop offset="1" stop-color="#132a44"/></linearGradient></defs>
@@ -78,7 +87,7 @@ export const templates = {
   <div class="whitecard noto"><b>${esc(c.venue)}</b><span>${esc(c.venueNote)}</span></div>${qr(c, 'position:absolute;right:76px;bottom:52px')}${grain(.12)}`,
 
   // Option B. Surrender: one face, light from above
-  'prayer-surrender': c => `${INK}${night(1350)}
+  'prayer-surrender': c => `${ink()}${night(1350)}
   <div class="full" style="background:radial-gradient(70% 52% at 78% 22%,#a9cbecbb 0,#6f9cc866 40%,transparent 78%)"></div>
   <img class="cut" src="assets/stock/prayer-woman.png" style="left:-70px;top:176px;width:860px;filter:url(#ink) contrast(1.08) brightness(1.12) drop-shadow(14px 8px 40px #10233a88)">
   <div class="full" style="background:linear-gradient(transparent 64%,#152c4766 74%,#152c47e6 84%,#152c47 88%)"></div>
@@ -96,7 +105,7 @@ export const templates = {
   ${facts(c, 'left:60px;right:60px;bottom:44px')}${grain(.08)}`,
 
   // Option D. At the cross: our praying hands before a cross in soft light
-  'prayer-cross': c => `${INK}${night(1350)}
+  'prayer-cross': c => `${ink()}${night(1350)}
   <div class="full" style="background:radial-gradient(58% 44% at 36% 58%,#fff 0,#d9ebfbdd 20%,#8fb8de88 50%,transparent 80%)"></div>
   <svg class="cut" style="left:0;top:0;filter:blur(11px)" width="1080" height="1350"><path d="M298 560h64v130h140v62H362v470h-64V752H158v-62h140z" fill="#2F557F" opacity=".78"/></svg>
   <img class="cut" src="assets/stock/praying-hands.png" style="left:310px;top:580px;width:800px;filter:url(#ink) contrast(1.06) drop-shadow(-10px 6px 34px #ffffff55)">
@@ -106,7 +115,7 @@ export const templates = {
   <div class="noto refbar" style="text-align:left">${esc(c.scripture)}</div>
   ${facts(c, 'left:60px;right:60px;bottom:44px')}${grain(.08)}`,
   // ───────────── PRAYER MEETING, denim system ─────────────
-  'prayer-theme': c => `${INK}${night(1350)}
+  'prayer-theme': c => `${ink()}${night(1350)}
   <div class="full" style="background:radial-gradient(50% 36% at 50% 66%,#fff 0,#d9ebfbcc 16%,#8fb8de77 46%,transparent 76%)"></div><div class="full rays" style="--y:64%;opacity:.8"></div>
   <img class="cut" src="assets/stock/praying-hands.png" style="left:190px;top:640px;width:700px;filter:url(#ink) contrast(1.06) drop-shadow(0 0 26px #ffffff66)">
   <div class="full" style="background:linear-gradient(transparent 70%,#152c4755 76%,#152c47e6 84%,#152c47 88%)"></div>
@@ -115,7 +124,7 @@ export const templates = {
   <div class="noto refbar">${esc(c.scripture)}</div>
   ${facts(c, 'left:60px;right:60px;bottom:44px')}${grain(.08)}`,
 
-  'prayer-theme-speaker': c => `${INK}${night(1350)}
+  'prayer-theme-speaker': c => `${ink()}${night(1350)}
   <div class="full" style="background:radial-gradient(52% 40% at 70% 66%,#e8f3fd 0,#a9cbecaa 30%,transparent 76%)"></div><div class="full rays" style="--y:64%;opacity:.45;left:200px"></div>
   <img class="cut" src="assets/stock/praying-hands.png" style="left:-170px;top:610px;width:760px;filter:url(#shirt) contrast(1.1);opacity:.85">
   <img class="cut" src="${c.photo}" style="left:730px;transform:translateX(-50%);top:612px;height:780px;filter:url(#ink) drop-shadow(-10px 14px 26px #0c1c2e99)">
@@ -126,7 +135,7 @@ export const templates = {
   <div class="noto refbar" style="text-align:left;bottom:186px">${esc(c.scripture)}</div>
   ${facts(c, 'left:60px;right:60px;bottom:44px')}${grain(.08)}`,
 
-  'status-prayer-theme': c => status(c, `${INK}${night(1920)}
+  'status-prayer-theme': c => status(c, `${ink()}${night(1920)}
   <div class="full" style="background:radial-gradient(60% 30% at 50% 63%,#fff 0,#d9ebfbcc 16%,#8fb8de77 46%,transparent 76%)"></div><div class="full rays" style="--y:62%;opacity:.8"></div>
   <img class="cut" src="assets/stock/praying-hands.png" style="left:180px;top:930px;width:720px;filter:url(#ink) contrast(1.06) drop-shadow(0 0 26px #ffffff66)">
   <div class="full" style="background:linear-gradient(transparent 62%,#152c4755 67%,#152c47e6 73%,#152c47 77%)"></div>`, 'huge up', '#ffe2a0', '#c3daf0', 214, L.prayer),
@@ -203,7 +212,7 @@ export const templates = {
   <div class="topic woven" data-fit style="left:200px;top:196px;width:830px;height:530px"><p class="hook">${esc(c.hook)}</p><h2 style="font-size:192px">${esc(c.theme)}</h2></div>
   <div class="stack noto big tall" style="left:200px;top:772px;width:400px;color:#fff"><b style="color:#F0B323">${esc(c.day)}, ${esc(c.time)}</b><span>${esc(c.date)}</span><span>${esc(c.timeNote)}</span><span style="margin-top:18px"><strong>${esc(c.venue)}</strong></span><span>${esc(c.venueNote)}</span><span>${esc(c.scripture)}</span></div>
   ${qr(c, 'position:absolute;left:200px;top:1152px')}${grain(.1)}`; },
-  'study': c => `${INK}${denimWall}${top(c)}
+  'study': c => `${ink()}${denimWall}${top(c)}
   <img class="cut" src="assets/stock/bible-body.png" style="left:83px;top:398px;width:1047px;filter:url(#shirt);opacity:.8;mask:linear-gradient(transparent 12%,#000 48%)">
   ${lockup('left:170px;top:170px;width:740px')}
   <img class="cut" src="assets/stock/bible-hands.png" style="left:83px;top:398px;width:1047px;filter:url(#ink) drop-shadow(-8px 14px 20px #0c1c2ebb)">
@@ -211,7 +220,7 @@ export const templates = {
   ${topic(c, 'left:60px;top:990px;width:960px;height:176px', 112)}
   ${facts(c, 'left:60px;right:60px;bottom:44px')}${grain(.13)}`,
 
-  'study-a': c => `${INK}${denimWall}${top(c)}
+  'study-a': c => `${ink()}${denimWall}${top(c)}
   ${lockup('left:185px;top:160px;width:710px')}
   <img class="cut" src="assets/bible-open-front.png" style="left:-70px;top:796px;width:1220px;filter:url(#shirt) drop-shadow(0 -6px 30px #0c1c2e77) contrast(1.15)">
   <img class="cut" src="${c.photo}" style="left:50%;transform:translateX(-50%);top:606px;height:700px;filter:url(#ink) drop-shadow(-8px 14px 22px #0c1c2ebb)">
@@ -219,7 +228,7 @@ export const templates = {
   <div class="card noto" style="left:60px;right:60px;top:942px">${topic(c, 'position:relative;width:560px;height:176px', 74, '#12263c', '#2F557F')}<div class="who" data-fit><small>${esc(c.speakerLabel)}</small><h2 style="font-size:36px">${esc(c.speaker)}</h2></div></div>
   ${facts(c, 'left:60px;right:60px;bottom:32px')}${grain(.13)}`,
 
-  'study-b': c => `${INK}${denimWall}${top(c)}
+  'study-b': c => `${ink()}${denimWall}${top(c)}
   <img class="cut" src="assets/stock/bible-body.png" style="left:-110px;top:420px;width:900px;filter:url(#shirt);opacity:.8;mask:linear-gradient(transparent 12%,#000 48%)">
   ${lockup('left:60px;top:180px;width:560px')}
   <img class="cut" src="assets/stock/bible-hands.png" style="left:-110px;top:420px;width:900px;filter:url(#ink) drop-shadow(-8px 14px 20px #0c1c2ebb)">
@@ -230,7 +239,7 @@ export const templates = {
   ${facts(c, 'left:60px;right:60px;bottom:44px')}${grain(.13)}`,
 
   'study-c': c => { const k = 700 / L.split.w, seam = 60 + L.split.seam * k, cut = `clip-path:inset(0 0 0 ${seam}px)`, bible = `left:${seam - 640}px;top:176px;width:1280px;mask:linear-gradient(#000 48%,transparent 64%)`;
-    return `${INK}
+    return `${ink()}
   <div class="full" style="background:#fff url(assets/paper.jpg) center/cover;background-blend-mode:multiply"></div>
   <div class="full" style="${cut}">${denimWall}</div>
   <div class="full" style="clip-path:inset(0 ${1080 - seam}px 0 0)"><img src="assets/bible-open-flat.png" style="${bible};filter:grayscale(1) contrast(1.15);opacity:.34"></div>
@@ -245,7 +254,7 @@ export const templates = {
   ${grain(.12)}`; },
 
   // Topic first: the week's topic is the headline, rising in light from the open Bible
-  'study-topic': c => `${INK}${denimWall}
+  'study-topic': c => `${ink()}${denimWall}
   <div class="full" style="background:linear-gradient(#10233a 0,#10233a00 34%)"></div>
   <div class="full rays"></div><div class="full" style="background:radial-gradient(46% 30% at 50% 74%,#fff 0,#d9ebfbdd 22%,#8fb8de77 52%,transparent 76%)"></div>
   <img class="cut" src="assets/bible-open-front.png" style="left:-40px;top:872px;width:1160px;filter:grayscale(1) contrast(1.12) brightness(1.12) drop-shadow(0 24px 30px #0c1c2e)">
@@ -256,7 +265,7 @@ export const templates = {
   <div class="noto refbar">${[c.scripture, c.speaker && `${c.speakerLabel}: ${c.speaker}`].filter(Boolean).map(esc).join('<s></s>')}</div>
   ${facts(c, 'left:60px;right:60px;bottom:44px')}${grain(.07)}`,
   // A: the speaker stands in front of the headline
-  'denim-bible-study-speaker-a': c => `${INK}${denimWall}
+  'denim-bible-study-speaker-a': c => `${ink()}${denimWall}
   ${logo(c, '#fff')}<div class="tr noto" style="color:#fff">${esc(c.handle)}</div>
   <div class="noto kicker">${esc(c.kicker)}</div>
   <div class="oswald" style="top:196px;font-size:300px;--sy:1.16">BIBLE</div>
@@ -271,7 +280,7 @@ export const templates = {
   ${grain(.13)}`,
 
   // B: the hands and Bible stay, and the speaker has a frame
-  'denim-bible-study-speaker-b': c => `${INK}${denimWall}
+  'denim-bible-study-speaker-b': c => `${ink()}${denimWall}
   ${logo(c, '#fff')}<div class="tr noto" style="color:#fff">${esc(c.handle)}</div>
   <img class="cut" src="assets/stock/bible-body.png" style="left:-96px;top:560px;width:900px;filter:url(#shirt);opacity:.8;mask:linear-gradient(transparent 12%,#000 48%,#000 82%,transparent 99%)">
   <div class="oswald left" style="left:60px;top:196px;font-size:222px;--sy:1.52">BIBLE</div>
@@ -286,7 +295,7 @@ export const templates = {
 
   // C: white and denim halves; the headline changes colour where they meet
   'denim-bible-study-speaker-c': c => { const bible = 'left:-20px;top:176px;width:1280px;mask:linear-gradient(#000 50%,transparent 66%)'; const words = col => `<div class="oswald left" style="left:60px;top:186px;font-size:306px;--sy:1.1;color:${col}">BIBLE</div><div class="oswald left" style="left:60px;top:484px;font-size:306px;--sy:1.1;color:${col}">STUDY</div>`;
-    return `${INK}
+    return `${ink()}
   <div class="full" style="background:#fff url(assets/paper.jpg) center/cover;background-blend-mode:multiply"></div>
   <div class="full" style="clip-path:inset(0 0 0 620px)">${denimWall}</div>
   <div class="full" style="clip-path:inset(0 460px 0 0)"><img src="assets/bible-open-flat.png" style="${bible};filter:grayscale(1) contrast(1.15);opacity:.36"></div>

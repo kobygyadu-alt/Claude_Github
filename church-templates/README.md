@@ -41,6 +41,9 @@ Alternative looks, each with its own colour and typeface:
 
 The lettering is drawn by `lettering.py`. For online meetings, make a QR code with `pip install segno`, then `segno "https://your-link" -o photos/qr.svg --border 1 --scale 10`, and set `"qr": "photos/qr.svg"`. Name these files `private-...` so meeting links stay out of this public repository.
 
+### Colours
+Add `"colour": "amethyst"`, `"nile"` or `"miracle"` to a denim design's content file to recolour it. Gold, white and the logo do not change.
+
 ## Make a new design
 1. Copy a file in `content/`, for example `sabbath-speaker.json` to `2027-01-02.json`, and change the words.
 2. For a speaker photo, run `python cutout.py photo.jpg`, then set `"photo": "photos/photo.png"`.

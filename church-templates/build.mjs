@@ -1,7 +1,7 @@
 // Usage: node build.mjs            renders every file in content/
 //        node build.mjs my-week    renders content/my-week.json only
 import { createRequire } from 'module'; import fs from 'fs'; import path from 'path'; import { pathToFileURL } from 'url';
-import { templates } from './templates.mjs';
+import { templates, setColour, tint } from './templates.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = import.meta.dirname, only = process.argv.slice(2);
 const files = fs.readdirSync(path.join(root, 'content')).filter(f => f.endsWith('.json') && (!only.length || only.includes(f.slice(0, -5))));
@@ -9,8 +9,9 @@ const browser = await chromium.launch();
 await Promise.all(files.map(async f => {
   const c = JSON.parse(fs.readFileSync(path.join(root, 'content', f)));
   const name = f.slice(0, -5); c.photo ||= 'assets/speaker-placeholder.svg';
+  setColour(c.colour); const shade = t => t.replace(/#[0-9a-f]{6}(?:[0-9a-f]{2})?\b/gi, tint), css = shade(fs.readFileSync(path.join(root, 'style.css'), 'utf8')), html = shade(templates[c.template](c));
   const tmp = path.join(root, `.tmp-${name}.html`);
-  fs.writeFileSync(tmp, `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="style.css"><body>${templates[c.template](c)}`);
+  fs.writeFileSync(tmp, `<!doctype html><meta charset="utf-8"><style>${css}</style><body>${html}`);
   const page = await browser.newPage({ viewport: { width: 1080, height: c.template.startsWith('status-') ? 1920 : 1350 }, deviceScaleFactor: 2 });
   await page.goto(pathToFileURL(tmp).href); 
   await page.evaluate(({ photo, photoX = 0, photoY = 0, photoZoom = 1, photoTone }) => document.querySelectorAll(`img[src="${photo}"]`).forEach(i => { i.style.translate = `${photoX}px ${photoY}px`; i.style.scale = photoZoom; if (photoTone === 'natural') i.style.filter = i.style.filter.replace(/url\([^)]*\)/, 'contrast(1.07) saturate(1.06)'); i.style.transformOrigin = '50% 100%'; }), c);
