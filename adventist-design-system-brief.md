@@ -1,8 +1,17 @@
-# Project brief: Seventh-day Adventist Church brand design system
+# Project brief: Legon Seventh-day Adventist Church brand design system
 
 ## The brief
 
-Develop a complete brand design system for the Seventh-day Adventist Church, using two sources: the attached North American Division (NAD) Brand Guidelines, version 1.1 (June 25, 2018), for detailed specifications, and the world Church's video "Adventist Identity Guideline System" for the global principles behind them. Every design we make from now on, whether print, digital, social, presentation or signage, will start from this system.
+Develop a complete brand design system for the Legon Seventh-day Adventist Church in Accra, built so that other Adventist churches in Ghana can use it too. It draws on two sources: the attached North American Division (NAD) Brand Guidelines, version 1.1 (June 25, 2018), for detailed specifications, and the world Church's video "Adventist Identity Guideline System" for the global principles behind them. Every design we make from now on, whether print, digital, social, presentation or signage, will start from this system.
+
+### Which rules lead
+
+Ghana is outside the North American Division, so the order of authority is:
+
+1. **World Church:** the global identity system (identity.adventist.org and the video).
+2. **Ghana bodies:** any rules from the Accra City Conference, the Southern Ghana Union Conference or the West-Central Africa Division.
+3. **NAD guidelines:** our chosen reference for detail the global system leaves open, such as exact color values.
+4. **Our own additions:** labeled as such.
 
 The system has two layers:
 
@@ -28,9 +37,9 @@ The symbol carries the Church's beliefs, so treat it as a statement of faith and
 
 ### Logo (pp. 7-23)
 
-- The full logo has three parts: church symbol, logotype and entity identifier. The identifier can name a local church, conference or union. Departments have their own lockups (pp. 19-23).
+- The full logo has three parts: church symbol, logotype and entity identifier. For us the identifier is LEGON, set beneath the church name. Departments have their own lockups (pp. 19-23).
 - Preferred: white logo on denim blue. Otherwise: denim blue logo on white.
-- Minimum width: 2.25" for the wide version, 1.625" for the centered version.
+- Minimum width: 57 mm (2.25") for the wide version, 41 mm (1.625") for the centered version.
 - Clear space: at least twice the height of the lowercase letters, on all four sides.
 - The symbol and logotype must carry the ® mark.
 - Never stretch, rotate, flip, recolor with gradients, add effects or attach other elements.
@@ -74,11 +83,20 @@ The video intends the grid for the majority of projects; the NAD accepts that it
 
 ### Where the two sources differ
 
-| Topic | NAD guidelines | World Church video | Proposed rule for us |
+| Topic | NAD guidelines | World Church | Rule for Legon |
 |---|---|---|---|
-| Logo color | White on denim, or denim on white, preferred | Any color that suits the layout, if single and solid | Denim or white by default; another solid color only outside NAD work |
-| Symbol used alone | Marked with a caution (p. 15), though used in the Sabbath column and social avatars | Allowed; the knocked-out circular version is preferred outside the Sabbath column and entity lockups | Allowed in the Sabbath column and avatars; elsewhere, use the circular version |
-| Creation Grid | Valued, but not always practical | For the majority of projects | Default, with recorded exceptions |
+| Logo color | White on denim, or denim on white, preferred | Any single solid color that suits the layout | Denim or white by default; another solid palette color is allowed when contrast is strong |
+| Symbol used alone | Marked with a caution (p. 15) | Allowed; the knocked-out circular version is preferred outside the Sabbath column and lockups | Follow the world Church |
+| Creation Grid | Not practical for many projects | For the majority of projects | Default, with recorded exceptions |
+| Church name typeface | Advent Sans for logos and signage | Only Advent Sans in lockup with the symbol | Advent Sans, always |
+
+### Made for Ghana
+
+- **Languages:** English first, with room for Twi, Ga, Ewe and others. Noto Sans includes the letters they need (ɛ ɔ ŋ ɖ ƒ ɣ). Take translated church names from the conference, not from a translation tool.
+- **Paper:** A-series sizes (A4, A5, A3), not US Letter.
+- **Channels:** design for phone screens and WhatsApp sharing first, then print.
+- **Photography:** real members, students and places at Legon, used with consent, in preference to foreign stock photos.
+- **Local pattern:** kente-inspired rhythm and other Ghanaian design can shape the expression layer. Many Adinkra symbols carry religious meaning, so church leaders should approve any we use. Never combine them with the church symbol.
 
 ## Where we have creative freedom
 
@@ -110,16 +128,21 @@ Before adopting an outside idea, ask:
 
 - Cite the source page for each official rule, and keep official rules separate from our additions.
 - Meet WCAG AA contrast for text.
-- Support multiple languages. The guidelines supply English, Spanish and French logos.
+- Support multiple languages. The NAD guide supplies English, Spanish and French logos; other languages need artwork from the official toolkit.
 - Change a foundation only when the official guidelines change, and log the change.
 
 ## Definition of done
 
 A designer new to the project can produce an on-brand piece using only this system, and two designers working separately produce pieces that clearly belong to the same Church.
 
-## To confirm before building
+## Still to confirm
 
-1. **Which entity is this for?** The attached rules are written for the North American Division and its entities. If we serve another division or the world Church, check that body's guidelines and the General Conference's at identity.adventist.org.
-2. **Is this the current version?** Ours dates from 2018. The guidelines say to check nadadventist.org/branding for updates.
-3. **Are we authorized to use the logo?** It is a registered trademark. For NAD entities, the contact is branding@nadadventist.org.
-4. **Do you agree with the proposed rules where the sources differ?** They follow the NAD for NAD work and the world Church elsewhere.
+1. **Logo permission.** The logo is a trademark of the General Conference. Its policy, as quoted in search results from identity.adventist.org/legal, lets local churches use it in their names and ministries once the local conference has approved their status, and restricts commercial use. Confirm with the Accra City Conference, especially before selling branded items.
+2. **Local rules.** Ask the conference whether it, the union or the division has its own brand guidelines.
+3. **Official artwork.** Download the logo, symbol and Advent Sans from the toolkit at identity.adventist.org/downloads. We never recreate them.
+4. **Global logo sizes.** The world Church site has its own clear-space section, which we could not open. The NAD figures stand in until someone checks it.
+
+## Built so far
+
+- `design-system/foundations.html`: the illustrated foundations guide.
+- `design-system/tokens.css` and `design-system/tokens.json`: color, type, spacing and grid values.

@@ -1,0 +1,33 @@
+/* Legon Seventh-day Adventist Church design tokens. Mirrors tokens.json. */
+:root {
+  --denim: #003B5C;
+  --nile: #007681;
+  --amethyst: #582C83;
+  --spark: #D86018;
+  --miracle: #7D2248;
+  --branch: #4E3629;
+  --vine: #4A7729;
+  --cherubim: #F0B323;
+  --white: #FFFFFF;
+  --ink: #1F2326;
+  --font-primary: "Noto Sans", sans-serif;
+  --font-secondary: "Noto Serif", serif;
+  --font-church-name: "Advent Sans", "Noto Sans", sans-serif;
+  --text-caption: 0.8125rem;
+  --text-body: 1rem;
+  --text-lead: 1.25rem;
+  --text-h4: 1.5625rem;
+  --text-h3: 1.9375rem;
+  --text-h2: 2.4375rem;
+  --text-h1: 3.0625rem;
+  --text-display: 3.8125rem;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --grid-creation: repeat(7, minmax(0, 1fr));
+}
