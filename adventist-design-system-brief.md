@@ -35,16 +35,16 @@ The symbol carries the Church's beliefs, so treat it as a statement of faith and
 - **Flame:** the Holy Spirit, formed by lines representing the three angels of Revelation 14 circling the globe.
 - **Upward lines:** the resurrection and Christ's second coming.
 
-### Logo (pp. 7-23)
+### Logo (world Church, Entity Identifiers)
 
-- The full logo has three parts: church symbol, logotype and entity identifier. For us the identifier is LEGON, set beneath the church name. Departments have their own lockups (pp. 19-23).
-- Preferred: white logo on denim blue. Otherwise: denim blue logo on white.
-- Minimum width: 57 mm (2.25") for the wide version, 41 mm (1.625") for the centered version.
-- Clear space: at least twice the height of the lowercase letters, on all four sides.
-- The symbol and logotype must carry their ® or ™ mark. The official files come with either.
-- Never stretch, rotate, flip, recolor with gradients, add effects or attach other elements.
-- Never place it on a busy photo, across several colors or on a low-contrast background.
-- Always use official artwork. Never redraw, trace or generate the logo.
+- Our logo uses the world Church's preferred format for a local church, with the full name at equal size: symbol, then "Legon Seventh-day" over "Adventist® Church".
+- The left-aligned version is primary. The centered version is for formal use or when it stands alone.
+- The typeface is Advent Sans. The ® after "Adventist" is required in English.
+- Clear space is twice the height of the lowercase letters on all sides. It is built into our files.
+- Minimum file width: primary 73 mm or 280 px; centered 58 mm or 220 px (scaled from the NAD minimums).
+- Ministries add their name in capitals beneath, at 0.75 of the lowercase height. Separate custom logos are discouraged.
+- Use one solid color: denim, white or black. Never stretch, rotate, add effects, place it on a busy background, or attach other elements.
+- Always use the finished files. Never redraw or retype the logo.
 
 ### Color (world Church)
 
@@ -90,6 +90,7 @@ The video intends the grid for the majority of projects; the NAD accepts that it
 | Creation Grid | Not practical for many projects | For the majority of projects | Default, with recorded exceptions |
 | Palette | Denim `#003B5C` and seven others | Denim `#2F557F` and the other logo colors | World Church |
 | Church name typeface | Advent Sans for logos and signage | Only Advent Sans in lockup with the symbol | Advent Sans, always |
+| Local name | Small capitals beneath the church name | Preferred: same size, in the same line | World Church |
 
 ### Made for Ghana
 
@@ -140,12 +141,12 @@ A designer new to the project can produce an on-brand piece using only this syst
 
 1. **Logo permission.** The logo is a trademark of the General Conference. Its policy, as quoted in search results from identity.adventist.org/legal, lets local churches use it in their names and ministries once the local conference has approved their status, and restricts commercial use. Confirm with the Accra City Conference, especially before selling branded items.
 2. **Local rules.** Ask the conference whether it, the union or the division has its own brand guidelines.
-3. **Remaining artwork.** We have the official logo and symbol files. Still needed: the Advent Sans font, to set LEGON under the church name, and the circular symbol.
-4. **® or ™.** Ask the conference which mark applies in Ghana.
-5. **Global logo sizes.** The world Church site has its own clear-space section, which we could not open. The NAD figures stand in until someone checks it.
+3. **Circular symbol.** The world Church has an official knocked-out circular version that we do not have. Our profile picture uses the standard symbol on denim until we do.
 
 ## Built so far
 
-- `design-system/foundations.html`: the illustrated foundations guide.
-- `design-system/tokens.css` and `design-system/tokens.json`: color, type, spacing and grid values.
-- `design-system/logos/`: official artwork, kept out of this public repository. Download it from identity.adventist.org/downloads.
+- `design-system/legon-design-system.html`: the illustrated design system.
+- `design-system/tokens.css`, `tokens.json` and `components.css`: values and components for web use.
+- `design-system/tools/build_logo.py`: builds every logo file, and can add new ministries.
+- `design-system/tools/build_guide.py`: rebuilds the design system page from `src/guide.html`.
+- `design-system/logos/`: official artwork and the Legon logo pack, kept out of this public repository.

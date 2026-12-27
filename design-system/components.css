@@ -1,0 +1,17 @@
+/* Legon Seventh-day Adventist Church components. Load tokens.css first. */
+.lg-button{display:inline-block;background:var(--denim);color:var(--white);font:600 var(--text-body)/1.2 var(--font-primary);padding:14px 24px;text-decoration:none;border:2px solid var(--denim)}
+.lg-button--quiet{background:var(--white);color:var(--denim)}
+.lg-button:hover{text-decoration:underline;text-underline-offset:4px}
+.lg-button:focus-visible{outline:3px solid var(--campfire);outline-offset:3px}
+.lg-event{display:grid;grid-template-columns:auto 1fr;gap:var(--space-3);align-items:start}
+.lg-event__date{background:var(--denim);color:var(--white);text-align:center;padding:10px 14px;min-width:72px;font-size:var(--text-caption);line-height:1.3}
+.lg-event__date b{display:block;font-size:var(--text-h3);line-height:1.1}
+.lg-event h4{margin:0;font-size:var(--text-lead);line-height:1.3;color:var(--denim)}
+.lg-event p{margin:4px 0 0}
+.lg-scripture{margin:0;font:400 var(--text-h4)/1.45 var(--font-secondary);color:var(--denim)}
+.lg-scripture cite{display:block;margin-top:var(--space-2);font:400 var(--text-body)/1.5 var(--font-primary);color:var(--ink)}
+.lg-notice{background:var(--campfire);color:var(--white);padding:var(--space-3) var(--space-4)}
+.lg-notice b{display:block;font-size:var(--text-lead)}
+.lg-programme{margin:0;display:grid;grid-template-columns:auto 1fr}
+.lg-programme dt,.lg-programme dd{margin:0;padding:10px 0;border-bottom:1px solid #cfd8dd}
+.lg-programme dt{padding-right:var(--space-4);font-weight:600;color:var(--denim);font-variant-numeric:tabular-nums}
