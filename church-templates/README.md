@@ -27,6 +27,8 @@ Custom lettering, a larger topic with a hook question, and bigger details.
 
 **House style: denim.** Bible Study uses `study-topic` and `status-study-denim`. Prayer Meeting uses `prayer-theme`, `prayer-theme-speaker` and `status-prayer-theme`.
 
+Further prayer looks: `prayer-panel` (angled panel with a speaker), `prayer-surrender`, `prayer-quiet` and `prayer-cross`. The first three use supplied photos kept in `assets/stock/`; **confirm the rights before publishing**. Their images stay out of Git.
+
 **Also available:** `study-dawn` and its status version `status-study-dawn`, for special seasons.
 
 Alternative looks, each with its own colour and typeface:

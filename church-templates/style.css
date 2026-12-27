@@ -139,3 +139,10 @@ s{text-decoration:none;display:inline-block;width:7px;height:7px;border-radius:9
 .statusfacts i{font-style:normal;font-weight:600;font-size:.52em;letter-spacing:0}
 .statusfacts span{display:block;font-size:calc(38px*var(--z,1));font-weight:600;line-height:1.38}
 .topic.up{height:560px!important;top:380px!important}
+.topic.panelled,.topic.column{color:#fff}
+.topic.panelled .hook,.topic.column .hook{font-size:36px;color:#d5e6f6;margin-bottom:12px}
+.topic.panelled .ref,.topic.column .ref{font-size:32px;color:#d5e6f6;margin-top:16px}
+.topic.column h2{line-height:1.03}
+.whitecard{left:60px;right:60px;bottom:44px;height:112px;background:#fffffff2;border-radius:26px;box-shadow:0 14px 40px #10233a3d;padding:18px 34px;color:#12263c}
+.whitecard b{display:block;font-weight:800;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+.whitecard span{font-size:27px;font-weight:500}

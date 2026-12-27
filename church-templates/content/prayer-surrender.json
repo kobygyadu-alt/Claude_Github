@@ -1,0 +1,17 @@
+{
+  "label": "Everyone is welcome",
+  "hook": "What are you carrying today?",
+  "theme": "Your prayer theme",
+  "scripture": "Scripture 0:00",
+  "day": "Weekday",
+  "date": "00 Month",
+  "time": "0:00 PM",
+  "timeNote": "Ghana time",
+  "venue": "Venue name",
+  "venueNote": "Address or landmark",
+  "speakerLabel": "Leading in prayer",
+  "speaker": "",
+  "photo": "",
+  "qr": "",
+  "template": "prayer-surrender"
+}
