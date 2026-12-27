@@ -10,6 +10,6 @@
   "handle": "@yourhandle",
   "phone": "000 000 0000",
   "label": "From the\nSabbath sermon",
-  "quote": "Place one strong line from the sermon here.",
+  "quote": "Place *one strong line* from the sermon here.",
   "theme": "Sermon title"
 }

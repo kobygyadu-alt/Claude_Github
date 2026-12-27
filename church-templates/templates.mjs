@@ -6,6 +6,11 @@ const ARCH = 'M50 0C78 18 100 44 100 78V150H0V78C0 44 22 18 50 0Z'; // the churc
 const logo = (c, col) => `<div class="logo" style="color:${col}">
   ${c.logo ? `<img src="${c.logo}">` : `<i>LOGO</i>`}
   <span><b>Legon</b><br>Seventh-day<br>Adventist Church</span></div>`;
+// *Stars* around words in a quote pick them out in the accent colour
+const quote = (t, col) => esc(t).replace(/\*(.+?)\*/g, `<span style="color:${col}">$1</span>`);
+// Sunlight through a church window: `wall` goes behind the lettering, `sun` lies gently across it
+const wall = (col, tone, flip = '') => `<div class="full" style="background:${col} url(assets/window-${tone}.jpg) center/cover;background-blend-mode:multiply;${flip}"></div><div class="full" style="background:url(assets/window-glow.jpg) center/cover;mix-blend-mode:screen;opacity:.13;${flip}"></div>`;
+const sun = (tone, flip = '') => `<div class="full light" style="background-image:url(assets/window-soft-${tone}.jpg);${flip}"></div>`;
 const contact = (c, style = '') => `<div class="contact" style="${style}">${[c.handle, c.phone].filter(Boolean).map(esc).join('<s></s>')}</div>`;
 const ghost = (t, col, style) => `<div class="ghost" style="color:${col};${style}">${t}</div>`;
 const grain = (o = .32) => `<div class="grain" style="opacity:${o}"></div>`;
@@ -25,94 +30,89 @@ export const templates = {
   ${dots('#b95000', 'inset:0;opacity:.20;mask:linear-gradient(200deg,transparent 35%,#000)')}
   ${logo(c, '#1c1250')}<div class="tr" style="color:#1c1250">${esc(c.welcome)}</div>
   <div class="anton" data-w="960" style="left:60px;top:190px;color:#1c1250;--sy:1.32">SABBATH</div>
-  <div class="anton" data-w="500" style="left:60px;top:602px;color:#fff;--sy:1.18">SERVICE</div>
-  <img class="cut fade" src="${c.photo}" style="right:-95px;bottom:-60px;height:1010px;filter:url(#m) drop-shadow(-22px 18px 34px #7a350088)">
+  <div class="anton" data-w="500" style="left:60px;top:602px;color:#1c1250;--sy:1.18">SERVICE</div>
+  <img class="cut fade" src="${c.photo}" style="right:-95px;bottom:-60px;height:1010px;filter:url(#m) drop-shadow(-5px 6px 7px #6b2c0077) drop-shadow(-34px 26px 46px #8f420077)">
   <div class="full" style="background:linear-gradient(transparent 74%,#d56a00cc 100%)"></div>
   <div class="box" data-fit style="left:60px;top:826px;width:440px;height:196px;color:#1c1250"><small>Theme</small><h2 style="font-size:58px">${esc(c.theme)}</h2>${when(c.scripture, `<p>${esc(c.scripture)}</p>`)}</div>
   <div class="tape" style="right:44px;top:1010px;--t:#fff8e8;color:#1c1250"><em>with</em> <b>${esc(c.speaker)}</b></div>
   <div class="bar" style="left:60px;right:60px;bottom:104px;background:#1c1250;color:#fff"><div><b>${esc(c.date)}</b><span>Saturday</span></div><div style="color:#ffc52e"><b>${esc(c.time)}</b><span>${esc(c.timeNote)}</span></div><div class="grow"><b class="sm">${esc(c.venue)}</b><span>${esc(c.venueNote)}</span></div></div>
-  ${contact(c, 'left:60px;right:60px;bottom:48px;color:#1c1250')}${grain(.34)}`,
+  ${contact(c, 'left:60px;right:60px;bottom:48px;color:#1c1250')}${grain(.18)}`,
 
   'sabbath-name': c => `
-  <div class="full" style="background:#2457e6"></div>
+  ${wall('#2b66ff', 'cool')}${grain(.34)}
   <div class="anton" data-w="960" style="left:60px;top:186px;color:#fff;--sy:1.32">SABBATH</div>
   <div class="anton" data-w="960" style="left:60px;top:602px;color:#fff;--sy:.9">SERVICE</div>
-  <div class="full light" style="background-image:url(assets/window-light-cool.jpg)"></div>
+  ${sun('cool')}
   ${logo(c, '#fff')}<div class="tr" style="color:#fff">${esc(c.welcome)}</div>
-  <div class="box" data-fit style="left:60px;top:918px;width:600px;height:172px;color:#fff"><small>Theme</small><h2 style="font-size:60px">${esc(c.theme)}</h2></div>
-  <div class="box" data-fit style="left:700px;top:918px;width:320px;height:172px;color:#fff"><small>Speaker</small><h2 style="font-size:42px">${esc(c.speaker)}</h2>${when(c.scripture, `<p>${esc(c.scripture)}</p>`)}</div>
-  <div class="bar" style="left:60px;right:60px;bottom:104px;background:#ffc52e;color:#0c1f6e"><div><b>${esc(c.date)}</b><span>Saturday</span></div><div><b>${esc(c.time)}</b><span>${esc(c.timeNote)}</span></div><div class="grow"><b class="sm">${esc(c.venue)}</b><span>${esc(c.venueNote)}</span></div></div>
-  ${contact(c, 'left:60px;right:60px;bottom:48px;color:#fff')}${grain(.36)}`,
+  <div class="box" data-fit style="left:60px;top:924px;width:600px;height:176px;color:#fff"><small>Theme</small><h2 style="font-size:62px">${esc(c.theme)}</h2></div>
+  <div class="box" data-fit style="left:700px;top:924px;width:320px;height:176px;color:#fff"><small>Speaker</small><h2 style="font-size:42px">${esc(c.speaker)}</h2>${when(c.scripture, `<p>${esc(c.scripture)}</p>`)}</div>
+  <div class="trio big" style="color:#ffd04d;bottom:104px"><div><b>${esc(c.date)}</b><span>Saturday</span></div><div><b>${esc(c.time)}</b><span>${esc(c.timeNote)}</span></div><div><b>${esc(c.venue)}</b><span>${esc(c.venueNote)}</span></div></div>
+  ${contact(c, 'left:60px;right:60px;bottom:46px;color:#fff;justify-content:flex-start')}${grain(.12)}`,
 
   // ───────────── BIBLE STUDY ─────────────
   'bible-study-name': c => `
-  <div class="full" style="background:radial-gradient(75% 60% at 55% 58%,#12915f 0,#07673f 50%,#034029 100%)"></div>
-  ${dots('#bdf5d6', 'inset:0;opacity:.13')}
+  <div class="full" style="background:radial-gradient(75% 60% at 70% 74%,#14986a 0,#07673f 50%,#034029 100%)"></div>
+  ${dots('#bdf5d6', 'inset:0;opacity:.13')}${grain(.36)}
   ${logo(c, '#d9f7e4')}<div class="tr" style="color:#d9f7e4">${esc(c.invite)}</div>
-  <div class="shoulders" data-w="850" style="left:150px;top:186px;color:#bdf0cf;--sy:1.18">BIBLE</div>
-  <div class="shoulders" data-w="850" style="left:150px;top:618px;color:#fff;--sy:1.0">STUDY</div>
-  <div class="side" style="left:62px;top:204px;height:716px;color:#fff"><i>${esc(c.repeat)}</i>&nbsp;<b>${esc(c.day)}</b></div>
-  <img class="cut" src="assets/bible-closed.png" style="left:330px;top:612px;height:660px;filter:drop-shadow(-26px 44px 38px #00180fcc) contrast(1.08) brightness(1.12)">
-  <div class="round" style="right:52px;top:606px;background:#ffd36b;color:#034029;box-shadow:0 0 0 14px #07633d">${esc(c.time)}</div>
-  <div class="full" style="background:linear-gradient(transparent 76%,#034029 89%)"></div>
-  <div class="box glass" data-fit style="left:60px;top:930px;width:530px;height:208px"><small>${esc(c.themeLabel || 'Topic')}</small><h2 style="font-size:50px">${esc(c.theme)}</h2>${when(c.scripture, `<p>${esc(c.scripture)}</p>`)}</div>
-  <div class="trio" style="color:#fff"><div><b>${esc(c.date)}</b><span>${esc(c.repeat)} ${esc(c.day)}</span></div><div><b>${esc(c.venue)}</b><span>${esc(c.venueNote)}</span></div><div><b>${esc(c.speaker)}</b><span>${esc(c.speakerLabel || 'Leading the study')}</span></div></div>
-  ${contact(c, 'left:60px;right:60px;bottom:44px;color:#a9dcbf')}${grain(.36)}`,
+  <div class="shoulders" data-w="960" style="left:60px;top:176px;color:#bdf0cf;--sy:.86">BIBLE</div>
+  <div class="shoulders" data-w="960" style="left:60px;top:528px;color:#fff;--sy:.86">STUDY</div>
+  <img class="cut" src="assets/bible-closed.png" style="left:560px;top:762px;height:610px;filter:drop-shadow(-6px 10px 9px #00180fbb) drop-shadow(-30px 46px 44px #00180fcc) contrast(1.08) brightness(1.18)">
+  <div class="box" data-fit style="left:60px;top:900px;width:480px;height:206px;color:#fff"><small style="color:#ffd36b">${esc(c.themeLabel || 'Topic')}</small><h2 style="font-size:56px">${esc(c.theme)}</h2>${when(c.scripture, `<p>${esc(c.scripture)}</p>`)}</div>
+  <div class="stack" style="left:60px;top:1130px;width:500px;color:#fff"><b style="color:#ffd36b">${esc(c.day)}, ${esc(c.time)}</b><span>${esc(c.date)} · ${esc(c.venue)}</span><span>${esc(c.speakerLabel || 'Led by')} ${esc(c.speaker)}</span></div>
+  ${contact(c, 'left:60px;bottom:46px;color:#a9dcbf')}${grain(.12)}`,
 
   'bible-study-speaker': c => `${duo('m', '#04261a', '#5d7a6b', '#f4fff5')}
   <div class="full" style="background:#e9ecea url(assets/paper.jpg) center/cover;background-blend-mode:multiply"></div>
-  ${ghost('WORD', '#cfd8d2', 'font-size:640px;left:-60px;top:560px;transform:rotate(-9deg) scaleY(1.3);opacity:.75')}
   ${logo(c, '#0a4a30')}
   <div class="shoulders" data-w="560" style="left:60px;top:196px;color:#0a4a30;--sy:1.26">BIBLE</div>
   <div class="shoulders" data-w="560" style="left:60px;top:508px;color:#e2502b;--sy:1.26">STUDY</div>
   ${archPhoto(c, 'm', '#0c7a4d', 'right:60px;top:92px;width:366px;height:700px', 'height:570px;filter:url(#m)')}
   <div class="tape" style="right:36px;top:730px;--t:#ffd36b;color:#04261a;transform:rotate(-3deg)"><b>${esc(c.speaker)}</b></div>
-  <img class="cut" src="assets/bible-open.png" style="left:-40px;top:752px;width:660px;filter:drop-shadow(-10px 40px 30px #04261a88) contrast(1.1)">
-  <div class="box" data-fit style="right:60px;top:850px;width:350px;height:250px;color:#0a4a30"><small style="color:#e2502b">${esc(c.themeLabel || 'Topic')}</small><h2 style="font-size:50px">${esc(c.theme)}</h2>${when(c.scripture, `<p>${esc(c.scripture)}</p>`)}</div>
+  <img class="cut" src="assets/bible-open.png" style="left:-40px;top:752px;width:660px;filter:drop-shadow(-3px 6px 6px #04261a77) drop-shadow(-14px 44px 40px #04261a77) contrast(1.1)">
+  <div class="box" data-fit style="right:60px;top:850px;width:350px;height:250px;color:#0a4a30"><small style="color:#b93512">${esc(c.themeLabel || 'Topic')}</small><h2 style="font-size:50px">${esc(c.theme)}</h2>${when(c.scripture, `<p>${esc(c.scripture)}</p>`)}</div>
   <div class="bar" style="left:60px;right:60px;bottom:96px;background:#0a4a30;color:#fff"><div><b>${esc(c.date)}</b><span>${esc(c.repeat)} ${esc(c.day)}</span></div><div style="color:#ffd36b"><b>${esc(c.time)}</b><span>${esc(c.invite)}</span></div><div class="grow"><b class="sm">${esc(c.venue)}</b><span>${esc(c.venueNote)}</span></div></div>
-  ${contact(c, 'left:60px;right:60px;bottom:42px;color:#0a4a30;justify-content:flex-end')}${grain(.34)}`,
+  ${contact(c, 'left:60px;right:60px;bottom:42px;color:#0a4a30;justify-content:flex-end')}${grain(.18)}`,
 
   // ───────────── PRAYER MEETING ─────────────
   'prayer-name': c => `${duo('m', '#12062b', '#7a3a6d', '#ffb59a', '#fff1df')}
-  <div class="full" style="background:radial-gradient(60% 48% at 74% 52%,#f0643e 0,#a72c63 38%,#451365 72%,#1c0a41 100%)"></div>
+  <div class="full" style="background:radial-gradient(60% 48% at 74% 52%,#d94a35 0,#a02a60 38%,#451365 72%,#1c0a41 100%)"></div>
   ${logo(c, '#ffe3d3')}<div class="tr" style="color:#ffe3d3">${esc(c.invite)}</div>
   <div class="brush" data-w="930" style="left:66px;top:178px;color:#fff1df;--sy:1.32;transform:rotate(-3deg) scaleY(1.32)">Prayer</div>
   <img class="cut" src="assets/praying-woman.png" style="left:-10px;top:462px;height:1130px;filter:url(#m) drop-shadow(20px 10px 40px #12062b99)">
   <div class="full" style="background:linear-gradient(transparent 62%,#1c0a41ee 88%)"></div>
   <div class="spaced" style="right:62px;top:520px;color:#fff1df">MEETING</div>
-  <div class="box right" data-fit style="right:60px;top:640px;width:350px;height:250px;color:#fff"><small style="color:#ffc7a3">Theme</small><h2 style="font-size:52px">${esc(c.theme)}</h2>${when(c.scripture, `<p>${esc(c.scripture)}</p>`)}</div>
+  <div class="box right" data-fit style="right:60px;top:640px;width:400px;height:250px;color:#fff"><small style="color:#fff1df">Theme</small><h2 style="font-size:52px">${esc(c.theme)}</h2>${when(c.scripture, `<p>${esc(c.scripture)}</p>`)}</div>
   <div class="tape" style="right:44px;top:938px;--t:#fff1df;color:#451365;transform:rotate(3deg)"><em>with</em> <b>${esc(c.speaker)}</b></div>
   <div class="trio" style="color:#fff"><div><b>${esc(c.date)}</b><span>${esc(c.repeat)} ${esc(c.day)}</span></div><div><b>${esc(c.time)}</b><span>${esc(c.timeNote)}</span></div><div><b>${esc(c.venue)}</b><span>${esc(c.venueNote)}</span></div></div>
-  ${contact(c, 'left:60px;right:60px;bottom:48px;color:#ffc7a3')}${grain(.42)}`,
+  ${contact(c, 'left:60px;right:60px;bottom:48px;color:#ffc7a3')}${grain(.24)}`,
 
-  'prayer-speaker': c => `${duo('bg', '#1a0838', '#4a1668', '#a13a78', '#f08a63')}${duo('m', '#1a0838', '#8a6a80', '#fff6ea')}
-  <div class="full" style="background:#2a0d52"></div>
-  <img class="cut" src="assets/praying-woman.png" style="left:-270px;top:30px;height:1560px;filter:url(#bg);opacity:.62">
-  <div class="full" style="background:radial-gradient(70% 55% at 82% 30%,#e8593a99,transparent 70%),linear-gradient(transparent 45%,#1a0838 82%)"></div>
-  ${logo(c, '#ffe3d3')}
-  ${archPhoto(c, 'm', '#ff8a5c', 'right:60px;top:92px;width:400px;height:760px', 'height:620px;filter:url(#m)')}
-  <div class="brush" data-w="700" style="left:50px;top:560px;color:#fff1df;transform:rotate(-4deg) scaleY(1.3)">Prayer</div>
-  <div class="spaced" style="left:70px;top:856px;color:#ffb48f">MEETING</div>
-  <div class="box right" data-fit style="right:60px;top:876px;width:400px;height:110px;color:#fff"><small style="color:#ffb48f">${esc(c.speakerLabel || 'With')}</small><h2 style="font-size:42px">${esc(c.speaker)}</h2></div>
-  <div class="box" data-fit style="left:70px;top:962px;width:560px;height:160px;color:#fff"><small style="color:#ffb48f">Theme</small><h2 style="font-size:50px">${esc(c.theme)}</h2></div>
-  <div class="trio" style="color:#fff"><div><b>${esc(c.date)}</b><span>${esc(c.repeat)} ${esc(c.day)}</span></div><div><b>${esc(c.time)}</b><span>${esc(c.timeNote)}</span></div><div><b>${esc(c.venue)}</b><span>${esc(c.venueNote)}</span></div></div>
-  ${contact(c, 'left:60px;right:60px;bottom:48px;color:#ffc7a3')}${grain(.42)}`,
+  'prayer-speaker': c => `${duo('m', '#1a0838', '#8a5f7c', '#fff3e4')}
+  ${wall('#7d2f8f', 'cool')}
+  <div class="full" style="background:radial-gradient(55% 45% at 28% 72%,#ff7a4a88,transparent 75%),linear-gradient(200deg,transparent 45%,#1a0838cc)"></div>${grain(.28)}
+  ${logo(c, '#ffe3d3')}<div class="tr" style="color:#ffe3d3">${esc(c.invite)}</div>
+  ${archPhoto(c, 'm', '#ff8a5c', 'left:60px;bottom:0;width:500px;height:870px', 'height:800px;filter:url(#m) drop-shadow(0 10px 30px #5a1a4088)')}
+  <div class="brush" data-w="930" style="left:70px;top:176px;color:#fff1df;transform:rotate(-3deg) scaleY(1.12)">Prayer</div>
+  <div class="spaced" style="right:60px;top:560px;color:#fff1df">MEETING</div>
+  <div class="box" data-fit style="left:612px;top:676px;width:410px;height:220px;color:#fff"><small style="color:#ffc7a3">Theme</small><h2 style="font-size:54px">${esc(c.theme)}</h2>${when(c.scripture, `<p>${esc(c.scripture)}</p>`)}</div>
+  <div class="box" data-fit style="left:612px;top:920px;width:410px;height:122px;color:#fff"><small style="color:#ffc7a3">${esc(c.speakerLabel || 'With')}</small><h2 style="font-size:40px">${esc(c.speaker)}</h2></div>
+  <div class="stack" style="left:612px;top:1070px;width:410px;color:#fff"><b style="color:#ffc7a3">${esc(c.day)}, ${esc(c.time)}</b><span>${esc(c.date)}</span><span>${esc(c.venue)}</span></div>
+  ${contact(c, 'left:612px;bottom:50px;color:#ffc7a3')}${grain(.12)}`,
 
   // ───────────── SERMON QUOTES ─────────────
   'quote-speaker': c => `${duo('m', '#0b1f33', '#71808c', '#ffffff')}
   <div class="full" style="background:#f1f1ef url(assets/paper.jpg) center/cover;background-blend-mode:multiply"></div>
   ${ghost('“', '#dcdedc', 'font-family:QuoteSerif;font-size:1500px;line-height:1;left:380px;top:-60px')}
   ${logo(c, '#0b1f33')}<div class="tr" style="color:#0b1f33">${esc(c.label)}</div>
-  <div class="quote" data-fit style="left:60px;top:236px;width:960px;height:480px;color:#0b1f33"><p style="font-size:150px">${esc(c.quote)}</p></div>
+  <div class="quote" data-fit style="left:60px;top:236px;width:960px;height:480px;color:#0b1f33"><p style="font-size:180px">${quote(c.quote, '#c9480f')}</p></div>
   ${archPhoto(c, 'm', '#ff9d1c', 'right:60px;bottom:0;width:430px;height:600px', 'height:660px;filter:url(#m)')}
   <div class="box" data-fit style="left:60px;top:946px;width:480px;height:220px;color:#0b1f33"><h2 style="font-size:50px">${esc(c.speaker)}</h2><p style="font-size:27px">${esc(c.theme)}</p>${when(c.date, `<p style="opacity:.7">${esc(c.date)}</p>`)}</div>
-  ${contact(c, 'left:60px;width:470px;bottom:60px;color:#0b1f33;justify-content:flex-start')}${grain(.3)}`,
+  ${contact(c, 'left:60px;width:470px;bottom:60px;color:#0b1f33;justify-content:flex-start')}${grain(.18)}`,
 
   'quote-name': c => `
-  <div class="full" style="background:#d8502c"></div>
-  <div class="quote" data-fit style="left:60px;top:250px;width:940px;height:740px;color:#fff"><p style="font-size:172px">${esc(c.quote)}</p></div>
-  <div class="full light" style="background-image:url(assets/window-light-warm.jpg);transform:scaleX(-1)"></div>
+  ${wall('#e25a30', 'warm', 'transform:scaleX(-1);')}${grain(.34)}
+  <div class="quote" data-fit style="left:60px;top:220px;width:960px;height:800px;color:#fff"><p style="font-size:236px">${quote(c.quote, '#ffe59a')}</p></div>
+  ${sun('warm', 'transform:scaleX(-1)')}
   ${logo(c, '#fff')}<div class="tr" style="color:#fff">${esc(c.label)}</div>
-  <div class="box" data-fit style="left:60px;top:1050px;width:800px;height:150px;color:#fff"><h2 style="font-size:50px">${esc(c.speaker)}</h2><p style="font-size:27px">${esc(c.theme)}${when(c.date, ` &nbsp;·&nbsp; ${esc(c.date)}`)}</p></div>
-  ${contact(c, 'left:60px;right:60px;bottom:60px;color:#fff;justify-content:flex-start')}${grain(.36)}`,
+  <div class="box" data-fit style="left:60px;top:1070px;width:860px;height:140px;color:#fff"><h2 style="font-size:52px">${esc(c.speaker)}</h2><p style="font-size:28px">${esc(c.theme)}${when(c.date, ` &nbsp;·&nbsp; ${esc(c.date)}`)}</p></div>
+  ${contact(c, 'left:60px;right:60px;bottom:56px;color:#fff;justify-content:flex-start')}${grain(.12)}`,
 };

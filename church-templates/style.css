@@ -32,15 +32,15 @@ s{text-decoration:none;display:inline-block;width:7px;height:7px;border-radius:9
 .round{width:192px;height:192px;border-radius:50%;display:grid;place-items:center;font:900 62px/.86 Shoulders;text-align:center;white-space:pre-line}
 .bar{display:flex;align-items:center;height:132px;border-radius:22px;padding:0 34px;gap:40px}
 .bar div{white-space:nowrap}
-.bar b{display:block;font-weight:800;font-size:38px;letter-spacing:-.02em;line-height:1.1}
+.bar b{display:block;font-weight:800;font-size:44px;letter-spacing:-.025em;line-height:1.1}
 .bar b.sm{font-size:30px}
 .bar span{font-size:21px;font-weight:500;opacity:.85}
 .bar .grow{margin-left:auto;text-align:right}
 .trio{left:60px;right:60px;bottom:110px;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:46px;align-items:start}
-.trio b{display:block;font-weight:800;font-size:38px;letter-spacing:-.02em;line-height:1.1}
-.trio span{font-size:22px;opacity:.85}
+.trio b{display:block;font-weight:800;font-size:44px;letter-spacing:-.025em;line-height:1.1}
+.trio span{display:block;text-wrap:balance;font-size:22px;opacity:.85}
 .trio div:last-child{text-align:right}
-.fade{mask:linear-gradient(#000 78%,transparent 90%),linear-gradient(90deg,transparent,#000 14%);mask-composite:intersect}
+.fade{mask:linear-gradient(#000 78%,transparent 90%),linear-gradient(90deg,transparent,#000 5%);mask-composite:intersect}
 .foot{left:60px;right:60px;bottom:88px;font-size:29px;font-weight:500}
 .foot b{font-weight:800}
 .contact{display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600}
@@ -56,3 +56,8 @@ s{text-decoration:none;display:inline-block;width:7px;height:7px;border-radius:9
 .light{background-size:cover;background-position:center;mix-blend-mode:multiply}
 .dots{background:radial-gradient(circle,var(--d) 1.7px,transparent 2.1px) 0 0/11px 11px}
 .grain{inset:0;background:url(assets/grain.png);background-size:540px;mix-blend-mode:overlay}
+.trio.big b{font-size:58px}
+.trio.big div:last-child b{font-size:40px;line-height:1.5}
+.trio.big span{color:#fff;font-size:24px}
+.stack b{white-space:nowrap;display:block;font-weight:800;font-size:46px;letter-spacing:-.025em;line-height:1.1;margin-bottom:10px}
+.stack span{display:block;text-wrap:balance;font-size:25px;font-weight:500;line-height:1.35}

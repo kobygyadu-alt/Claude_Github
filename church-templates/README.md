@@ -15,6 +15,8 @@ Eight ready-to-fill designs for Legon Seventh-day Adventist Church, 1080 × 1350
    If the person sits too far to one side or too small, adjust `"photoX"`, `"photoY"` (pixels) and `"photoZoom"` (1 = normal, 1.2 = larger).
 3. Run `node build.mjs 2027-01-02`. The finished image appears in `output/`.
 
+In a sermon quote, put *stars* around the key words to pick them out in colour.
+
 Wording shrinks to fit its space. If something is still too long, the build prints a warning.
 
 Set `"logo"` to an image path (for example `assets/logo.png`) to replace the LOGO circle.

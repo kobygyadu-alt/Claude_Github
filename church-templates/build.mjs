@@ -22,8 +22,9 @@ await Promise.all(files.map(async f => {
       while ((e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) && n++ < 60) k.forEach(x => x.style.fontSize = Math.max(18, parseFloat(getComputedStyle(x).fontSize) * .97) + 'px');
       if (n >= 60) out.push('text too long: ' + e.innerText.slice(0, 40)); }
     const shrink = (e, bad) => { const k = [...e.querySelectorAll('b,span')]; let n = 0; while (bad() && n++ < 24) k.forEach(x => x.style.fontSize = Math.max(17, parseFloat(getComputedStyle(x).fontSize) * .97) + 'px'); if (bad()) out.push('details too long: ' + e.innerText.slice(0, 40)); };
-    for (const e of document.querySelectorAll('.bar')) shrink(e, () => e.scrollWidth > e.clientWidth + 1);
+    for (const e of document.querySelectorAll('.bar')) shrink(e, () => e.lastElementChild.getBoundingClientRect().right > e.getBoundingClientRect().right - 32);
     for (const e of document.querySelectorAll('.trio')) shrink(e, () => e.scrollWidth > e.clientWidth + 1 || e.offsetHeight > 112);
+    for (const e of document.querySelectorAll('.stack')) shrink(e, () => e.scrollWidth > e.clientWidth + 1 || e.offsetHeight > (e.offsetWidth > 450 ? 142 : 200));
     for (const e of document.querySelectorAll('.tape')) shrink(e, () => e.offsetHeight > 124);
     for (const i of document.images) if (!i.naturalWidth) out.push('missing image: ' + i.src);
     return out; });
