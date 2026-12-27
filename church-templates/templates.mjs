@@ -53,6 +53,7 @@ export const templates = {
   <div class="noto kicker">${esc(c.kicker)}</div>
   <div class="oswald" style="top:196px;font-size:300px;--sy:1.16">BIBLE</div>
   <div class="oswald" style="top:500px;font-size:300px;--sy:1.16">STUDY</div>
+  <img class="cut" src="assets/bible-open-front.png" style="left:-70px;top:836px;width:1220px;filter:url(#shirt) drop-shadow(0 -6px 30px #0c1c2e77) contrast(1.15)">
   <img class="cut" src="${c.photo}" style="left:50%;transform:translateX(-50%);top:690px;height:740px;filter:url(#ink) drop-shadow(-8px 14px 22px #0c1c2ebb)">
   <div class="full" style="background:linear-gradient(transparent 76%,#1b3553 92%)"></div>
   ${badge(c, 'left:856px;top:440px;box-shadow:0 0 0 13px #3a648f')}
@@ -76,10 +77,12 @@ export const templates = {
   ${grain(.13)}`,
 
   // C: white and denim halves; the headline changes colour where they meet
-  'denim-bible-study-speaker-c': c => { const words = col => `<div class="oswald left" style="left:60px;top:186px;font-size:306px;--sy:1.1;color:${col}">BIBLE</div><div class="oswald left" style="left:60px;top:484px;font-size:306px;--sy:1.1;color:${col}">STUDY</div>`;
+  'denim-bible-study-speaker-c': c => { const bible = 'left:-20px;top:176px;width:1280px;mask:linear-gradient(#000 50%,transparent 66%)'; const words = col => `<div class="oswald left" style="left:60px;top:186px;font-size:306px;--sy:1.1;color:${col}">BIBLE</div><div class="oswald left" style="left:60px;top:484px;font-size:306px;--sy:1.1;color:${col}">STUDY</div>`;
     return `${INK}
   <div class="full" style="background:#fff url(assets/paper.jpg) center/cover;background-blend-mode:multiply"></div>
   <div class="full" style="clip-path:inset(0 0 0 620px)">${denimWall}</div>
+  <div class="full" style="clip-path:inset(0 460px 0 0)"><img src="assets/bible-open-flat.png" style="${bible};filter:grayscale(1) contrast(1.15);opacity:.36"></div>
+  <div class="full" style="clip-path:inset(0 0 0 620px)"><img src="assets/bible-open-flat.png" style="${bible};filter:url(#shirt) brightness(.82);opacity:.6"></div>
   <div class="full words">${words('#2F557F')}</div><div class="full words" style="clip-path:inset(0 0 0 620px)">${words('#fff')}</div>
   <img class="cut" src="${c.photo}" style="left:862px;transform:translateX(-50%);bottom:-10px;height:700px;filter:url(#ink) drop-shadow(-10px 14px 24px #0c1c2e99)">
   ${logo(c, '#0a4a30')}<div class="tr noto" style="color:#fff">${esc(c.handle)}</div>
