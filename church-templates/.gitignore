@@ -1,0 +1,5 @@
+photos/*
+!photos/.gitkeep
+content/private-*
+output/private-*
+.tmp-*

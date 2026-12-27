@@ -10,11 +10,8 @@ body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:On
 body>*{position:absolute}
 s{text-decoration:none;display:inline-block;width:7px;height:7px;border-radius:9px;background:currentColor;margin:0 14px;vertical-align:middle;opacity:.7}
 .full{inset:0}
-.logo{left:60px;top:58px;display:flex;gap:16px;align-items:center;font-size:21px;line-height:1.12;font-weight:500}
-.logo b{font-weight:800}
-.logo i{width:78px;height:78px;border:2px dashed currentColor;border-radius:50%;display:grid;place-items:center;font:700 16px Onest}
-.logo img{height:82px}
-.tr{right:60px;top:66px;text-align:right;font-size:25px;font-weight:600;line-height:1.25;max-width:420px}
+.logo{left:36px;top:32px;width:410px;z-index:9}
+.tr{right:60px;top:70px;text-align:right;font-size:25px;font-weight:600;line-height:1.25;max-width:420px}
 .anton,.shoulders,.brush{white-space:nowrap;transform-origin:0 0;transform:scaleY(var(--sy,1));font-size:200px}
 .anton{font-family:Anton;line-height:1;letter-spacing:-.012em}
 .shoulders{font-family:Shoulders,Anton;font-weight:900;line-height:.86;letter-spacing:-.02em}
@@ -43,7 +40,7 @@ s{text-decoration:none;display:inline-block;width:7px;height:7px;border-radius:9
 .fade{mask:linear-gradient(#000 78%,transparent 90%),linear-gradient(90deg,transparent,#000 5%);mask-composite:intersect}
 .foot{left:60px;right:60px;bottom:88px;font-size:29px;font-weight:500}
 .foot b{font-weight:800}
-.contact{display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600}
+.contact{white-space:nowrap;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600}
 .tape{padding:16px 40px 18px 34px;background:var(--t);font-size:34px;line-height:1.12;max-width:500px;text-wrap:balance;text-align:center;transform:rotate(-4deg);filter:drop-shadow(0 8px 10px #0005);
  clip-path:polygon(0 8%,1.2% 24%,0 40%,1.6% 58%,.3% 76%,1.4% 100%,99% 97%,100% 80%,98.7% 62%,100% 44%,98.8% 26%,99.8% 0)}
 .tape b{font-weight:800;letter-spacing:-.02em}

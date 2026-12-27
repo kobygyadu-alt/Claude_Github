@@ -3,15 +3,16 @@ const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const when = (v, html) => (v ? html : '');
 const ARCH = 'M50 0C78 18 100 44 100 78V150H0V78C0 44 22 18 50 0Z'; // the church-window shape used across the set
 
-const logo = (c, col) => `<div class="logo" style="color:${col}">
-  ${c.logo ? `<img src="${c.logo}">` : `<i>LOGO</i>`}
-  <span><b>Legon</b><br>Seventh-day<br>Adventist Church</span></div>`;
+// Official logo: white on dark colours, denim on white, black elsewhere. It sits above every effect and is never recoloured.
+const TONE = { '#1c1250': 'black', '#0a4a30': 'denim', '#0b1f33': 'denim' };
+const logo = (c, col) => `<img class="logo" src="assets/logo/legon-sda-primary--${TONE[col] || 'white'}.svg">`;
 // *Stars* around words in a quote pick them out in the accent colour
 const quote = (t, col) => esc(t).replace(/\*(.+?)\*/g, `<span style="color:${col}">$1</span>`);
 // Sunlight through a church window: `wall` goes behind the lettering, `sun` lies gently across it
 const wall = (col, tone, flip = '') => `<div class="full" style="background:${col} url(assets/window-${tone}.jpg) center/cover;background-blend-mode:multiply;${flip}"></div><div class="full" style="background:url(assets/window-glow.jpg) center/cover;mix-blend-mode:screen;opacity:.13;${flip}"></div>`;
 const sun = (tone, flip = '') => `<div class="full light" style="background-image:url(assets/window-soft-${tone}.jpg);${flip}"></div>`;
-const contact = (c, style = '') => `<div class="contact" style="${style}">${[c.handle, c.phone].filter(Boolean).map(esc).join('<s></s>')}</div>`;
+const contact = (c, style = '') => { const j = a => a.filter(Boolean).map(esc).join('<s></s>');
+  return `<div class="contact" style="${style}">${style.includes('column') ? `<div>${j([c.handle, c.phone])}</div><div>${j([c.credit])}</div>` : j([c.handle, c.phone, c.credit])}</div>`; };
 const ghost = (t, col, style) => `<div class="ghost" style="color:${col};${style}">${t}</div>`;
 const grain = (o = .32) => `<div class="grain" style="opacity:${o}"></div>`;
 const dots = (col, style) => `<div class="dots" style="--d:${col};${style}"></div>`;
@@ -34,7 +35,7 @@ export const templates = {
   <img class="cut fade" src="${c.photo}" style="right:-95px;bottom:-60px;height:1010px;filter:url(#m) drop-shadow(-5px 6px 7px #6b2c0077) drop-shadow(-34px 26px 46px #8f420077)">
   <div class="full" style="background:linear-gradient(transparent 74%,#d56a00cc 100%)"></div>
   <div class="box" data-fit style="left:60px;top:826px;width:440px;height:196px;color:#1c1250"><small>Theme</small><h2 style="font-size:58px">${esc(c.theme)}</h2>${when(c.scripture, `<p>${esc(c.scripture)}</p>`)}</div>
-  <div class="tape" style="right:44px;top:1010px;--t:#fff8e8;color:#1c1250"><em>with</em> <b>${esc(c.speaker)}</b></div>
+  <div class="tape" style="right:44px;bottom:256px;--t:#fff8e8;color:#1c1250"><em>with</em> <b>${esc(c.speaker)}</b></div>
   <div class="bar" style="left:60px;right:60px;bottom:104px;background:#1c1250;color:#fff"><div><b>${esc(c.date)}</b><span>Saturday</span></div><div style="color:#ffc52e"><b>${esc(c.time)}</b><span>${esc(c.timeNote)}</span></div><div class="grow"><b class="sm">${esc(c.venue)}</b><span>${esc(c.venueNote)}</span></div></div>
   ${contact(c, 'left:60px;right:60px;bottom:48px;color:#1c1250')}${grain(.18)}`,
 
@@ -67,7 +68,7 @@ export const templates = {
   <div class="shoulders" data-w="560" style="left:60px;top:196px;color:#0a4a30;--sy:1.26">BIBLE</div>
   <div class="shoulders" data-w="560" style="left:60px;top:508px;color:#e2502b;--sy:1.26">STUDY</div>
   ${archPhoto(c, 'm', '#0c7a4d', 'right:60px;top:92px;width:366px;height:700px', 'height:570px;filter:url(#m)')}
-  <div class="tape" style="right:36px;top:730px;--t:#ffd36b;color:#04261a;transform:rotate(-3deg)"><b>${esc(c.speaker)}</b></div>
+  <div class="tape" style="right:34px;top:738px;--t:#ffd36b;color:#04261a;transform:rotate(-3deg);font-size:31px;padding:14px 26px 16px"><b>${esc(c.speaker)}</b></div>
   <img class="cut" src="assets/bible-open.png" style="left:-40px;top:752px;width:660px;filter:drop-shadow(-3px 6px 6px #04261a77) drop-shadow(-14px 44px 40px #04261a77) contrast(1.1)">
   <div class="box" data-fit style="right:60px;top:850px;width:350px;height:250px;color:#0a4a30"><small style="color:#b93512">${esc(c.themeLabel || 'Topic')}</small><h2 style="font-size:50px">${esc(c.theme)}</h2>${when(c.scripture, `<p>${esc(c.scripture)}</p>`)}</div>
   <div class="bar" style="left:60px;right:60px;bottom:96px;background:#0a4a30;color:#fff"><div><b>${esc(c.date)}</b><span>${esc(c.repeat)} ${esc(c.day)}</span></div><div style="color:#ffd36b"><b>${esc(c.time)}</b><span>${esc(c.invite)}</span></div><div class="grow"><b class="sm">${esc(c.venue)}</b><span>${esc(c.venueNote)}</span></div></div>
@@ -87,7 +88,7 @@ export const templates = {
   ${contact(c, 'left:60px;right:60px;bottom:48px;color:#ffc7a3')}${grain(.24)}`,
 
   'prayer-speaker': c => `${duo('m', '#1a0838', '#8a5f7c', '#fff3e4')}
-  ${wall('#7d2f8f', 'cool')}
+  ${wall('#7d2f8f', 'cool', 'transform:scaleX(-1);')}
   <div class="full" style="background:radial-gradient(55% 45% at 28% 72%,#ff7a4a88,transparent 75%),linear-gradient(200deg,transparent 45%,#1a0838cc)"></div>${grain(.28)}
   ${logo(c, '#ffe3d3')}<div class="tr" style="color:#ffe3d3">${esc(c.invite)}</div>
   ${archPhoto(c, 'm', '#ff8a5c', 'left:60px;bottom:0;width:500px;height:870px', 'height:800px;filter:url(#m) drop-shadow(0 10px 30px #5a1a4088)')}
@@ -96,7 +97,7 @@ export const templates = {
   <div class="box" data-fit style="left:612px;top:676px;width:410px;height:220px;color:#fff"><small style="color:#ffc7a3">Theme</small><h2 style="font-size:54px">${esc(c.theme)}</h2>${when(c.scripture, `<p>${esc(c.scripture)}</p>`)}</div>
   <div class="box" data-fit style="left:612px;top:920px;width:410px;height:122px;color:#fff"><small style="color:#ffc7a3">${esc(c.speakerLabel || 'With')}</small><h2 style="font-size:40px">${esc(c.speaker)}</h2></div>
   <div class="stack" style="left:612px;top:1070px;width:410px;color:#fff"><b style="color:#ffc7a3">${esc(c.day)}, ${esc(c.time)}</b><span>${esc(c.date)}</span><span>${esc(c.venue)}</span></div>
-  ${contact(c, 'left:612px;bottom:50px;color:#ffc7a3')}${grain(.12)}`,
+  ${contact(c, 'left:612px;bottom:44px;color:#ffc7a3;flex-direction:column;align-items:flex-start')}${grain(.12)}`,
 
   // ───────────── SERMON QUOTES ─────────────
   'quote-speaker': c => `${duo('m', '#0b1f33', '#71808c', '#ffffff')}
@@ -106,7 +107,7 @@ export const templates = {
   <div class="quote" data-fit style="left:60px;top:236px;width:960px;height:480px;color:#0b1f33"><p style="font-size:180px">${quote(c.quote, '#c9480f')}</p></div>
   ${archPhoto(c, 'm', '#ff9d1c', 'right:60px;bottom:0;width:430px;height:600px', 'height:660px;filter:url(#m)')}
   <div class="box" data-fit style="left:60px;top:946px;width:480px;height:220px;color:#0b1f33"><h2 style="font-size:50px">${esc(c.speaker)}</h2><p style="font-size:27px">${esc(c.theme)}</p>${when(c.date, `<p style="opacity:.7">${esc(c.date)}</p>`)}</div>
-  ${contact(c, 'left:60px;width:470px;bottom:60px;color:#0b1f33;justify-content:flex-start')}${grain(.18)}`,
+  ${contact(c, 'left:60px;width:470px;bottom:52px;color:#0b1f33;flex-direction:column;align-items:flex-start')}${grain(.18)}`,
 
   'quote-name': c => `
   ${wall('#e25a30', 'warm', 'transform:scaleX(-1);')}${grain(.34)}

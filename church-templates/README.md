@@ -19,7 +19,11 @@ In a sermon quote, put *stars* around the key words to pick them out in colour.
 
 Wording shrinks to fit its space. If something is still too long, the build prints a warning.
 
-Set `"logo"` to an image path (for example `assets/logo.png`) to replace the LOGO circle.
+Add `"photoTone": "natural"` to keep a photo in full colour (otherwise it is tinted to match), and `"credit": "Photo: Name"` to credit a photographer.
+
+The official logo is built in. Its usage rules are in `assets/logo/README.txt`.
+
+Speaker photos in `photos/`, and files whose names start with `private-`, stay out of Git because this repository is public.
 
 ## Needs
 Node.js with Playwright (`npm i -g playwright`), and Python with `rembg[cpu]` for photo cut-outs.

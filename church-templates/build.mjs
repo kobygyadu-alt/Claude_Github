@@ -13,7 +13,7 @@ await Promise.all(files.map(async f => {
   fs.writeFileSync(tmp, `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="style.css"><body>${templates[c.template](c)}`);
   const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 2 });
   await page.goto(pathToFileURL(tmp).href); 
-  await page.evaluate(({ photo, photoX = 0, photoY = 0, photoZoom = 1 }) => document.querySelectorAll(`img[src="${photo}"]`).forEach(i => { i.style.translate = `${photoX}px ${photoY}px`; i.style.scale = photoZoom; i.style.transformOrigin = '50% 100%'; }), c);
+  await page.evaluate(({ photo, photoX = 0, photoY = 0, photoZoom = 1, photoTone }) => document.querySelectorAll(`img[src="${photo}"]`).forEach(i => { i.style.translate = `${photoX}px ${photoY}px`; i.style.scale = photoZoom; if (photoTone === 'natural') i.style.filter = i.style.filter.replace(/url\([^)]*\)/, 'contrast(1.07) saturate(1.06)'); i.style.transformOrigin = '50% 100%'; }), c);
   const warn = await page.evaluate(async () => {
     await document.fonts.ready; const out = [];
     for (const e of document.querySelectorAll('[data-w]')) { const r = document.createRange(); r.selectNodeContents(e); e.style.fontSize = 200 * e.dataset.w / e.offsetWidth + 'px'; }
