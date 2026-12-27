@@ -1,4 +1,6 @@
 // Layouts for Legon Seventh-day Adventist Church. Each function returns the layers of one 1080 x 1350 design.
+import fs from 'fs';
+const L = JSON.parse(fs.readFileSync(new URL('./assets/lettering.json', import.meta.url)));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>');
 const when = (v, html) => (v ? html : '');
 const ARCH = 'M50 0C78 18 100 44 100 78V150H0V78C0 44 22 18 50 0Z'; // the church-window shape used across the set
@@ -46,7 +48,67 @@ const denimWall = `<div class="full" style="background:#2F557F"></div><div class
 const panel = (label, text, style, size = 42) => `<div class="panel noto" style="${style}"><small>${esc(label)}</small><div data-fit><h2 style="font-size:${size}px">${esc(text)}</h2></div></div>`;
 const badge = (c, style) => `<div class="round noto" style="${style};background:#d5e2ef;color:#1d3a5a">${esc(c.time)}</div>`;
 
+// ───────────── BIBLE STUDY, SECOND EDITION: custom lettering, topic first, larger details ─────────────
+const lockup = (style, col = '#fff', rib = '#c6dff6') => `<svg class="lock" viewBox="0 0 ${L.block.w} ${L.block.h}" style="${style}"><path d="${L.block.main}" fill="${col}"/><path d="${L.block.ribbon}" fill="${rib}"/></svg>`;
+const topic = (c, style, size, col = '#fff', hook = '#c3daf0') => `<div class="topic" data-fit style="${style};color:${col}"><p class="hook" style="color:${hook}">${esc(c.hook)}${when(c.scripture && style.includes('960'), `<span>${esc(c.scripture)}</span>`)}</p><h2 style="font-size:${size}px">${esc(c.theme)}</h2>${when(c.scripture && !style.includes('960'), `<p class="ref" style="color:${hook}">${esc(c.scripture)}</p>`)}</div>`;
+const qr = (c, style = '') => when(c.qr, `<div class="qr" style="${style}"><img src="${c.qr}"></div>`);
+const facts = (c, style, side = true) => `<div class="facts" style="${style}"><div><b>${esc(c.day)}</b><span>${esc(c.date)}</span></div><div><b>${esc(c.time)}</b><span>${esc(c.timeNote)}</span></div><div class="last"><b>${esc(c.venue)}</b><span>${esc(c.venueNote)}</span></div>${side ? qr(c) : ''}</div>`;
+const floor = (from, to) => `<div class="full" style="background:linear-gradient(transparent ${from}%,#152c47 ${to}%)"></div>`;
+const top = c => `${logo(c, '#fff')}<div class="tr noto" style="color:#fff">${esc(c.label)}</div>`;
+
 export const templates = {
+  'study': c => `${INK}${denimWall}${top(c)}
+  <img class="cut" src="assets/stock/bible-body.png" style="left:83px;top:398px;width:1047px;filter:url(#shirt);opacity:.8;mask:linear-gradient(transparent 12%,#000 48%)">
+  ${lockup('left:170px;top:170px;width:740px')}
+  <img class="cut" src="assets/stock/bible-hands.png" style="left:83px;top:398px;width:1047px;filter:url(#ink) drop-shadow(-8px 14px 20px #0c1c2ebb)">
+  ${floor(66, 82)}
+  ${topic(c, 'left:60px;top:990px;width:960px;height:176px', 112)}
+  ${facts(c, 'left:60px;right:60px;bottom:44px')}${grain(.13)}`,
+
+  'study-a': c => `${INK}${denimWall}${top(c)}
+  ${lockup('left:185px;top:160px;width:710px')}
+  <img class="cut" src="assets/bible-open-front.png" style="left:-70px;top:796px;width:1220px;filter:url(#shirt) drop-shadow(0 -6px 30px #0c1c2e77) contrast(1.15)">
+  <img class="cut" src="${c.photo}" style="left:50%;transform:translateX(-50%);top:606px;height:700px;filter:url(#ink) drop-shadow(-8px 14px 22px #0c1c2ebb)">
+  ${floor(78, 93)}
+  <div class="card noto" style="left:60px;right:60px;top:942px">${topic(c, 'position:relative;width:560px;height:176px', 74, '#12263c', '#2F557F')}<div class="who" data-fit><small>${esc(c.speakerLabel)}</small><h2 style="font-size:36px">${esc(c.speaker)}</h2></div></div>
+  ${facts(c, 'left:60px;right:60px;bottom:32px')}${grain(.13)}`,
+
+  'study-b': c => `${INK}${denimWall}${top(c)}
+  <img class="cut" src="assets/stock/bible-body.png" style="left:-110px;top:420px;width:900px;filter:url(#shirt);opacity:.8;mask:linear-gradient(transparent 12%,#000 48%)">
+  ${lockup('left:60px;top:180px;width:560px')}
+  <img class="cut" src="assets/stock/bible-hands.png" style="left:-110px;top:420px;width:900px;filter:url(#ink) drop-shadow(-8px 14px 20px #0c1c2ebb)">
+  ${floor(64, 80)}
+  <div class="frame" style="right:60px;top:226px;width:372px;height:540px"><img src="${c.photo}" style="height:580px;filter:url(#ink)"></div>
+  ${panel(c.speakerLabel, c.speaker, 'top:724px;left:auto;right:36px;width:420px;max-width:none', 37).replace('panel noto', 'panel noto dark')}
+  ${topic(c, 'left:60px;top:980px;width:960px;height:186px', 112)}
+  ${facts(c, 'left:60px;right:60px;bottom:44px')}${grain(.13)}`,
+
+  'study-c': c => { const k = 700 / L.split.w, seam = 60 + L.split.seam * k, cut = `clip-path:inset(0 0 0 ${seam}px)`, bible = `left:${seam - 640}px;top:176px;width:1280px;mask:linear-gradient(#000 48%,transparent 64%)`;
+    return `${INK}
+  <div class="full" style="background:#fff url(assets/paper.jpg) center/cover;background-blend-mode:multiply"></div>
+  <div class="full" style="${cut}">${denimWall}</div>
+  <div class="full" style="clip-path:inset(0 ${1080 - seam}px 0 0)"><img src="assets/bible-open-flat.png" style="${bible};filter:grayscale(1) contrast(1.15);opacity:.34"></div>
+  <div class="full" style="${cut}"><img src="assets/bible-open-flat.png" style="${bible};filter:url(#shirt) brightness(.82);opacity:.6"></div>
+  <svg class="lock" viewBox="0 0 ${L.split.w} ${L.split.h}" style="left:60px;top:186px;width:700px"><path d="${L.split.main}" fill="#2F557F"/><path d="${L.split.ribbon}" fill="#6f9cc8"/><path d="${L.split.right}" fill="#fff"/></svg>
+  <img class="cut" src="${c.photo}" style="left:856px;transform:translateX(-50%);bottom:-10px;height:720px;filter:url(#ink) drop-shadow(-10px 14px 24px #0c1c2e99)">
+  ${logo(c, '#0a4a30')}<div class="tr noto" style="color:#fff">${esc(c.label)}</div>
+  ${topic(c, 'left:60px;top:856px;width:480px;height:262px', 100, '#1d3a5a', '#2F557F')}
+  <div class="stack noto big" style="left:60px;top:1146px;width:${c.qr ? 342 : 480}px;color:#1d3a5a"><b>${esc(c.day)}, ${esc(c.time)}</b><span>${esc(c.date)}</span><span>${esc(c.venue)}</span><span>${esc(c.venueNote)}</span></div>
+  ${qr(c, 'position:absolute;left:418px;top:1156px;border:2px solid #2F557F55')}
+  ${panel(c.speakerLabel, c.speaker, 'top:1128px;left:auto;right:44px;max-width:420px', 37).replace('panel noto', 'panel noto dark')}
+  ${grain(.12)}`; },
+
+  // Topic first: the week's topic is the headline, rising in light from the open Bible
+  'study-topic': c => `${INK}${denimWall}
+  <div class="full" style="background:linear-gradient(#10233a 0,#10233a00 34%)"></div>
+  <div class="full rays"></div><div class="full" style="background:radial-gradient(46% 30% at 50% 74%,#fff 0,#d9ebfbdd 22%,#8fb8de77 52%,transparent 76%)"></div>
+  <img class="cut" src="assets/bible-open-front.png" style="left:-40px;top:872px;width:1160px;filter:grayscale(1) contrast(1.12) brightness(1.12) drop-shadow(0 24px 30px #0c1c2e)">
+  <div class="full" style="background:radial-gradient(34% 15% at 50% 68%,#fff 10%,#ffffff99 45%,transparent 100%)"></div>
+  <div class="full" style="background:linear-gradient(#152c4700 62%,#152c4726 68%,#152c4780 74%,#152c47e0 80%,#152c47 86%)"></div>
+  ${logo(c, '#fff')}${lockup('right:60px;top:52px;width:138px')}
+  <div class="topic huge" data-fit style="left:50px;top:206px;width:980px;height:640px"><p class="hook">${esc(c.hook)}</p><h2 style="font-size:290px">${esc(c.theme)}</h2></div>
+  <div class="noto refbar">${[c.scripture, c.speaker && `${c.speakerLabel}: ${c.speaker}`].filter(Boolean).map(esc).join('<s></s>')}</div>
+  ${facts(c, 'left:60px;right:60px;bottom:44px')}${grain(.07)}`,
   // A: the speaker stands in front of the headline
   'denim-bible-study-speaker-a': c => `${INK}${denimWall}
   ${logo(c, '#fff')}<div class="tr noto" style="color:#fff">${esc(c.handle)}</div>

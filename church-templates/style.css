@@ -77,3 +77,30 @@ s{text-decoration:none;display:inline-block;width:7px;height:7px;border-radius:9
 .frame img{position:absolute;bottom:0;left:50%;transform:translateX(-50%)}
 .frame{clip-path:inset(-200px 0 0 0 round 0 0 28px 28px)}
 .trio.one b{white-space:nowrap}
+.lock{overflow:visible;display:block}
+.topic{font-family:Noto,Onest}
+.topic h2{font-family:Oswald,Anton;font-weight:700;line-height:1.08;letter-spacing:-.012em;text-transform:uppercase;text-wrap:balance}
+.topic .hook{font-size:32px;font-weight:700;line-height:1.25;margin-bottom:6px}
+.topic .ref{font-size:28px;font-weight:600;margin-top:8px}
+.topic.huge{text-align:center;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.topic.huge h2{line-height:1.02;filter:drop-shadow(0 6px 26px #10233a88)}
+.topic.huge .hook{font-size:40px;color:#d9ebfb;margin-bottom:14px}
+.refbar{left:60px;right:60px;bottom:192px;text-align:center;color:#fff;font-size:33px;font-weight:700;white-space:nowrap}
+.facts{display:flex;align-items:center;gap:44px;color:#fff;font-family:Noto,Onest}
+.facts div{white-space:nowrap}
+.facts b{display:block;font-weight:800;font-size:44px;line-height:1.12;letter-spacing:-.02em}
+.facts span{display:block;font-size:28px;font-weight:500;line-height:1.3;color:#d5e2ef}
+.facts .last{margin-left:auto;text-align:right}
+.facts,.qr{z-index:6}
+.qr{background:#fff;border-radius:14px;padding:13px;width:148px;height:148px;flex:none}
+.qr img{display:block;width:100%;height:100%}
+.card{display:flex;align-items:center;gap:30px;background:#e8f0f8f2;border-radius:26px;padding:18px 32px;height:212px}
+.card .topic{flex:none}
+.who{border-left:3px solid #2F557F55;padding-left:28px;height:150px;flex:1;display:flex;flex-direction:column;justify-content:center;color:#12263c}
+.who small{font-weight:700;font-size:28px;color:#2F557F}
+.who h2{font-weight:800;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.stack.big b{font-size:44px}.stack.big span{font-size:28px}
+.rays{background:repeating-conic-gradient(from 2deg at 50% 78%,#fff0 0 4deg,#ffffff30 6deg 8deg,#fff0 11deg 15deg);mask:radial-gradient(80% 66% at 50% 78%,#000 10%,transparent 90%);filter:blur(5px)}
+.topic .hook{display:flex;justify-content:space-between;gap:30px}
+.topic.huge .hook{justify-content:center}
+.topic .hook span{white-space:nowrap}

@@ -19,6 +19,14 @@ Bible Study also comes in three layouts with a speaker photo:
 
 Their stock photos are licensed from Adobe Stock (free collection: 627739903 and 295013385). Licensed photos can't be shared as loose files, so `assets/stock/` stays out of Git. Without that folder these two designs build with a missing-image warning; the finished images are in `output/`.
 
+### Bible Study, second edition
+Custom lettering, a larger topic with a hook question, and bigger details.
+- `study-topic`: the topic is the headline, with light rising from an open Bible
+- `study`: hands and Bible, no speaker
+- `study-a`, `study-b`, `study-c`: with a speaker photo
+
+The lettering is drawn by `lettering.py`. For online meetings, make a QR code with `pip install segno`, then `segno "https://your-link" -o photos/qr.svg --border 1 --scale 10`, and set `"qr": "photos/qr.svg"`. Name these files `private-...` so meeting links stay out of this public repository.
+
 ## Make a new design
 1. Copy a file in `content/`, for example `sabbath-speaker.json` to `2027-01-02.json`, and change the words.
 2. For a speaker photo, run `python cutout.py photo.jpg`, then set `"photo": "photos/photo.png"`.

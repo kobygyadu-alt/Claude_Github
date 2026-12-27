@@ -19,9 +19,11 @@ await Promise.all(files.map(async f => {
     for (const e of document.querySelectorAll('[data-w]')) { const r = document.createRange(); r.selectNodeContents(e); e.style.fontSize = 200 * e.dataset.w / e.offsetWidth + 'px'; }
     // shrink wording until it fits its box, so long themes and names still work
     for (const e of document.querySelectorAll('[data-fit]')) { const k = [...e.querySelectorAll('h2,p')]; let n = 0;
-      while ((e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) && n++ < 60) k.forEach(x => x.style.fontSize = Math.max(18, parseFloat(getComputedStyle(x).fontSize) * .97) + 'px');
+      while ((e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) && n++ < 60) k.forEach(x => { const small = e.matches('.topic') && x.tagName === 'P'; x.style.fontSize = Math.max(small ? 25 : 18, parseFloat(getComputedStyle(x).fontSize) * (small ? .955 : .975)) + 'px'; });
       if (n >= 60) out.push('text too long: ' + e.innerText.slice(0, 40)); }
     const shrink = (e, bad) => { const k = [...e.querySelectorAll('b,span')]; let n = 0; while (bad() && n++ < 24) k.forEach(x => x.style.fontSize = Math.max(17, parseFloat(getComputedStyle(x).fontSize) * .97) + 'px'); if (bad()) out.push('details too long: ' + e.innerText.slice(0, 40)); };
+    for (const e of document.querySelectorAll('.facts')) shrink(e, () => e.scrollWidth > e.clientWidth + 1);
+    for (const e of document.querySelectorAll('.refbar')) { let z = 33; while (e.scrollWidth > e.clientWidth + 1 && z > 22) e.style.fontSize = --z + 'px'; }
     for (const e of document.querySelectorAll('.bar')) shrink(e, () => e.lastElementChild.getBoundingClientRect().right > e.getBoundingClientRect().right - 32);
     for (const e of document.querySelectorAll('.trio')) shrink(e, () => e.scrollWidth > e.clientWidth + 1 || e.offsetHeight > 112);
     for (const e of document.querySelectorAll('.stack')) shrink(e, () => e.scrollWidth > e.clientWidth + 1 || e.offsetHeight > (e.offsetWidth > 450 ? 142 : 200));
