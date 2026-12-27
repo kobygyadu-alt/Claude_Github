@@ -9,6 +9,11 @@ Eight ready-to-fill designs for Legon Seventh-day Adventist Church, 1080 × 1350
 | Prayer Meeting | `prayer-speaker` | `prayer-name` |
 | Sermon Quote | `quote-speaker` | `quote-name` |
 
+### Denim set
+`denim-bible-study` and `denim-prayer` use only the church's denim blue (`#2F557F`), white and black, with Oswald and Noto Sans from the Adventist brand guidelines.
+
+Their photos are licensed from Adobe Stock (free collection: 627739903 and 295013385). Licensed photos can't be shared as loose files, so `assets/stock/` stays out of Git. Without that folder these two designs build with a missing-image warning; the finished images are in `output/`.
+
 ## Make a new design
 1. Copy a file in `content/`, for example `sabbath-speaker.json` to `2027-01-02.json`, and change the words.
 2. For a speaker photo, run `python cutout.py photo.jpg`, then set `"photo": "photos/photo.png"`.
@@ -29,6 +34,6 @@ Speaker photos in `photos/`, and files whose names start with `private-`, stay o
 Node.js with Playwright (`npm i -g playwright`), and Python with `rembg[cpu]` for photo cut-outs.
 
 ## Credits
-- Fonts: Anton, Big Shoulders, Protest Revolution, Onest, Instrument Serif, EB Garamond, Ms Madi (Google Fonts, SIL Open Font License)
+- Fonts: Anton, Big Shoulders, Protest Revolution, Onest, Instrument Serif, Oswald, Noto Sans, EB Garamond, Ms Madi (Google Fonts, SIL Open Font License)
 - Bibles, window light, paper and grain: made for this project. The open Bible shows John 1–2 (KJV).
 - `praying-woman.png`: cut from a supplied photo. **Confirm its licence before publishing.**

@@ -23,7 +23,30 @@ const archPhoto = (c, id, bg, style, flt = '') => `<div class="arch" style="${st
   <svg viewBox="0 0 100 150" preserveAspectRatio="none"><path d="${ARCH}" fill="${bg}"/></svg>
   <div class="archclip"><img src="${c.photo}" style="${flt}"></div></div>`;
 
+// One-colour poster in the church's denim blue (#2F557F, from the official logo pack), white and black
+const denim = (c, a, b, hero) => `${duo('ink', '#05080d', '#3f4a57', '#aab5c1', '#ffffff')}${duo('shirt', '#132539', '#2F557F', '#6f94bb', '#a9c2dc')}
+  <div class="full" style="background:#2F557F"></div>
+  <div class="full" style="background:radial-gradient(60% 46% at 52% 56%,#4f7dafcc,transparent 100%),linear-gradient(transparent 60%,#1c3654 100%)"></div>
+  ${dots('#16304d', 'inset:0;opacity:.55;background-size:15px 15px;mask:linear-gradient(transparent 12%,#000 34%)')}${grain(.3)}
+  ${logo(c, '#fff')}<div class="tr noto" style="color:#fff">${esc(c.handle)}</div>
+  <div class="noto kicker">${esc(c.kicker)}</div>
+  ${hero.back || ''}
+  <div class="oswald" style="top:${hero.t1}px;font-size:${hero.f1}px;--sy:${hero.s1}">${a}</div>
+  <div class="oswald" style="top:${hero.t2}px;font-size:${hero.f2}px;--sy:${hero.s2}">${b}</div>
+  ${hero.front}
+  <div class="full" style="background:linear-gradient(transparent 80%,#1b3553 93%)"></div>
+  <div class="round noto" style="${hero.badge};background:#d5e2ef;color:#1d3a5a;box-shadow:0 0 0 13px #3a648f">${esc(c.time)}</div>
+  <div class="panel noto" style="top:${hero.panel}px"><small>${esc(c.themeLabel || 'Theme')}</small><div data-fit><h2 style="font-size:42px">${esc(c.theme)}</h2></div></div>
+  <div class="trio noto" style="color:#fff;bottom:58px"><div><b>${esc(c.date)}</b><span>${esc(c.day)}</span></div><div><b>${esc(c.venue)}</b><span>${esc(c.venueNote)}</span></div><div><b>${esc(c.speaker || c.phone)}</b><span>${esc(c.speaker ? c.speakerLabel || 'Leading' : 'For enquiries')}</span></div></div>
+  ${grain(.13)}`;
+
 export const templates = {
+  'denim-bible-study': c => denim(c, 'BIBLE', 'STUDY', { t1: 196, f1: 300, s1: 1.16, t2: 500, f2: 300, s2: 1.16, panel: 1022, badge: 'left:856px;top:440px',
+    back: `<img class="cut" src="assets/stock/bible-body.png" style="left:83px;top:462px;width:1047px;filter:url(#shirt);opacity:.8;mask:linear-gradient(transparent 12%,#000 48%)">`,
+    front: `<img class="cut" src="assets/stock/bible-hands.png" style="left:83px;top:462px;width:1047px;filter:url(#ink) drop-shadow(-8px 14px 20px #0c1c2ebb)">` }),
+  'denim-prayer': c => denim(c, 'PRAYER', 'MEETING', { t1: 196, f1: 300, s1: 1.16, t2: 506, f2: 250, s2: 1.1, panel: 1022, badge: 'left:842px;top:792px',
+    front: `<img class="cut" src="assets/stock/praying-hands.png" style="left:170px;top:640px;width:760px;filter:url(#ink) drop-shadow(-8px 16px 22px #0c1c2ecc)">` }),
+
   // ───────────── SABBATH SERVICE ─────────────
   'sabbath-speaker': c => `${duo('m', '#120a33', '#6d5f86', '#fff6e2')}
   <div class="full" style="background:radial-gradient(90% 70% at 72% 40%,#ffd95a 0,#ffb910 45%,#f58a00 100%)"></div>

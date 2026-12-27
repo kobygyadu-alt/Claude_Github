@@ -1,3 +1,5 @@
+@font-face{font-family:Oswald;src:url(fonts/Oswald.ttf);font-weight:200 700}
+@font-face{font-family:Noto;src:url(fonts/NotoSans.ttf);font-weight:100 900;font-stretch:62.5% 100%}
 @font-face{font-family:Anton;src:url(fonts/Anton.ttf)}
 @font-face{font-family:Shoulders;src:url(fonts/BigShoulders.ttf);font-weight:100 900}
 @font-face{font-family:Brush;src:url(fonts/ProtestRevolution.ttf)}
@@ -58,3 +60,11 @@ s{text-decoration:none;display:inline-block;width:7px;height:7px;border-radius:9
 .trio.big span{color:#fff;font-size:24px}
 .stack b{white-space:nowrap;display:block;font-weight:800;font-size:46px;letter-spacing:-.025em;line-height:1.1;margin-bottom:10px}
 .stack span{display:block;text-wrap:balance;font-size:25px;font-weight:500;line-height:1.35}
+.noto{font-family:Noto,Onest}
+.oswald{left:0;right:0;text-align:center;color:#fff;font-family:Oswald,Anton;font-weight:700;line-height:1;letter-spacing:-.005em;transform-origin:50% 0;transform:scaleY(var(--sy,1));white-space:nowrap}
+.kicker{left:0;right:0;top:172px;text-align:center;color:#d5e2ef;font-weight:800;font-size:32px}
+.round.noto{font:900 40px/1.04 Noto;width:176px;height:176px;letter-spacing:-.02em}
+.panel{left:60px;width:fit-content;max-width:480px}
+.panel small{display:inline-block;background:#12263c;color:#fff;font-weight:700;font-size:23px;padding:9px 26px 10px;border-radius:14px 14px 0 0}
+.panel>div{height:112px;display:flex;align-items:center;padding:6px 28px;background:#e4edf6e0;color:#12263c;border-radius:0 26px 26px 26px;backdrop-filter:blur(14px)}
+.panel h2{font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}

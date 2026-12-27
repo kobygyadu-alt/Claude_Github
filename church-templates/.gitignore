@@ -3,3 +3,4 @@ photos/*
 content/private-*
 output/private-*
 .tmp-*
+assets/stock/*
