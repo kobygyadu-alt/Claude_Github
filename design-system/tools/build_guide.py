@@ -4,13 +4,14 @@ Usage: python build_guide.py FONT_DIR
 FONT_DIR holds the unpacked npm packages @fontsource-variable/noto-sans and
 @fontsource/noto-serif. Run build_logo.py first. Needs: pip install fonttools brotli
 """
-import base64, json, re, sys, tempfile
+import base64, io, json, re, sys, tempfile
 from pathlib import Path
 from fontTools import subset
 
 D = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(D / "tools"))
 import build_logo as logo
+import build_pattern as pattern
 
 b64 = lambda p: base64.b64encode(Path(p).read_bytes()).decode()
 tokens = json.loads((D / "tokens.json").read_text())["color"]
@@ -45,13 +46,18 @@ def construction():
             f'<g fill="#1F2326" font-family="Noto Sans" font-size="17">{lab}{zone}</g></svg>')
 
 
+def kente():
+    o = io.BytesIO(); pattern.strip().save(o, "PNG")
+    return "data:image/png;base64," + base64.b64encode(o.getvalue()).decode()
+
+
 def main():
     h = (D / "src/guide.html").read_text()
     lead = use("Leads") + use("everyday")
     pal = "".join(f'<div class="sw{" main" if n == "denim" else ""}" style="background:{v};color:#fff"><b>{n.title()}</b>{v}<br>RGB {rgb(v)}</div>' for n, v in lead)
     rest = "".join(f'<div style="background:{v}"><b>{n.title()}</b><br>{v}</div>' for n, v in use("Occasional"))
     for mark, text in (("/*TOKENS*/", (D / "tokens.css").read_text()), ("/*COMPONENTS*/", (D / "components.css").read_text()),
-                       ("/*FONTS*/", fonts(sys.argv[1])), ("<!--PAL-->", pal), ("<!--REST-->", rest), ("<!--CON-->", construction())):
+                       ("/*FONTS*/", fonts(sys.argv[1])), ("/*KENTE*/", kente()), ("<!--PAL-->", pal), ("<!--REST-->", rest), ("<!--CON-->", construction())):
         assert mark in h, mark
         h = h.replace(mark, text)
     h = re.sub(r"\{\{([\w/-]+)\}\}", lambda m: "data:image/svg+xml;base64," + b64(D / f"logos/{m[1]}.svg"), h)
