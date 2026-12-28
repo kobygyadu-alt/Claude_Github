@@ -4,15 +4,19 @@
 Makes output/private-<name>-feed.jpg, -status.jpg and a small -preview.jpg, then prints a short report."""
 import json, subprocess, sys, os, re, datetime, importlib.util as iu
 from pathlib import Path
-R = Path(__file__).resolve().parent; os.chdir(R)
-need = {'numpy': 'numpy', 'PIL': 'pillow', 'cv2': 'opencv-python-headless', 'segno': 'segno', 'zxingcpp': 'zxing-cpp'}
+if len(sys.argv) < 2: sys.exit(__doc__)
+src = Path(sys.argv[1]).resolve(); START = Path.cwd(); R = Path(__file__).resolve().parent; os.chdir(R)
+need = {'numpy': 'numpy', 'PIL': 'pillow', 'cv2': 'opencv-python-headless>=4.8,<5', 'segno': 'segno>=1.6,<2', 'zxingcpp': 'zxing-cpp>=2.2,<4'}   # OpenCV 5 dropped the face finder
 def pip(*p): subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', '--root-user-action=ignore', *p], check=True, stderr=subprocess.DEVNULL)
 miss = [v for k, v in need.items() if not iu.find_spec(k)]
+if not miss:
+    import cv2
+    if not hasattr(cv2, 'CascadeClassifier'): pip(need['cv2']); os.execv(sys.executable, [sys.executable, str(R / 'flyer.py'), str(src), *sys.argv[2:]])
 if miss: pip(*miss)
 import numpy as np, cv2, segno, zxingcpp
 from PIL import Image, ImageFont, ImageOps
 notes = []
-src = Path(sys.argv[1]).resolve(); b = json.loads(src.read_text()); slug = 'private-' + re.sub(r'^private-', '', src.stem)
+b = json.loads(src.read_text()); slug = 'private-' + re.sub(r'^private-', '', src.stem)
 
 def node(*names):
     env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip())
@@ -61,14 +65,14 @@ def headline(lines, mid, strict):
 
 # ── photo: cut out if needed, then measure the head so every face is the same size
 def photo(path):
-    p = Path(path) if Path(path).is_absolute() else (R / path if (R / path).exists() else src.parent / path)
-    if not p.exists(): sys.exit(f'Photo not found: {path}')
+    p = next((q for q in (Path(path), R / path, R / 'photos' / path, START / path, src.parent / path) if q.is_file()), Path(path))
+    if not p.is_file(): sys.exit(f'Photo not found: {path}')
     im = ImageOps.exif_transpose(Image.open(p)); im.thumbnail((2400, 2400))
     if im.mode != 'RGBA' or np.asarray(im.getchannel('A')).min() > 200:
         dst = R / 'photos' / (p.stem + '-cut.webp')
         if dst.exists() and dst.stat().st_mtime > p.stat().st_mtime: im = Image.open(dst).convert('RGBA')
         else:
-            if not iu.find_spec('rembg'): pip('rembg[cpu]')
+            if not iu.find_spec('rembg'): pip('rembg[cpu]', need['cv2'])
             from rembg import remove, new_session
             im = remove(im.convert('RGB'), session=new_session('birefnet-portrait' if b.get('fineCutout') else 'isnet-general-use')); im = im.crop(im.getchannel('A').point(lambda v: 255 * (v > 40)).getbbox()); im.save(dst, quality=93)
         p = dst
