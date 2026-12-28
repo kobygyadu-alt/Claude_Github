@@ -31,6 +31,8 @@ Each headline line is set to the same width automatically. Two to four lines wor
 
 **The Edition** (client revision, December 2026). `node edition.mjs content/<name>.json [set ...]` makes the linen page with a spine fold, stitched ribbon, navy headline and speaker panel, in feed and status sizes. Font sets: `manrope`, `urbanist`, `instrument`, `ivy`, `canela`, `lemon`; the last three use free stand-ins for paid fonts. Artwork is drawn by `edition-art.py`. For another event, set `event` (`prayer` or `service`), `palette`, and `backdrop`, a picture faded into the paper by `fade.py`. `flyer.py` uses this layout with `manrope` as the standard; `"palette"` (`original`, `olive`, `clay`, `plum`, `midnight`) uses the church's colour guide, `"fonts"` in the brief picks another set, and `"layout"` of `behind`, `tucked`, `byline` or `prints` gives the earlier style.
 
+**Sabbath banner** (competing design, not yet chosen). `node sabbath-banner.mjs content/<name>.json`: a giant ribbon, the preacher in front of it, hatched topic band, and a week whose seventh day is gold. Artwork: `banner-art.py`.
+
 For WhatsApp status use the `status-` templates and `1620 2880`.
 
 ## The details section (`info.mjs`)

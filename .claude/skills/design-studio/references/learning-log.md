@@ -16,6 +16,11 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - [ ] Motion for status and reels
 - [ ] Print: bleed, colour, paper, distance
 
+## 2026-12-28: The Sabbath banner (from two client references)
+- Principles taken: a large speaker breaking out of a bold shape, stacked lettering, one hand-drawn touch, one floating bar for the facts, a round time badge.
+- Made ours: the shape is our own bookmark ribbon grown to page size, and the date row counts a week to its gold seventh day.
+- A big cut-out needs a big photo. Check that the head is at least 500 pixels tall in the original.
+
 ## 2026-12-28: Sabbath service, same family but set apart
 - **Find the idea in the words.** SABBATH, SERVICE and DELIGHT all have seven letters, so the seventh turns gold: the day set apart.
 - To stand out within a system, change one big thing (dark page) and extend one familiar thing (the ribbon runs the full height). Keep the rest.
