@@ -16,6 +16,14 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - [ ] Motion for status and reels
 - [ ] Print: bleed, colour, paper, distance
 
+## 2026-12-28: Toward award level
+- **Honest baseline:** judged as if for an international award, our nine flyers scored 6.0 to 7.8. Our own earlier scores were about two points too generous. Quote the critic's number to the client, never our own.
+- **Real surfaces beat gradients.** A gradient ribbon looked like clip art; modelled cloth with weave, folds and a cast shadow changed the whole poster. Where a real photograph is possible, prefer it.
+- **Craft alone moved the score from 7.8 to 8.0.** Two critics gave the lit page 8.0; the limit is now the idea (the ribbon sits beside the words instead of acting on them) and the lack of anything only Legon has. Next gains must come from the idea and from real photographs.
+- **Broken-up background scripture reads as dirt.** One clear line of the verse did more than a full page behind the headline.
+- **Finish one piece before spreading a style.** Polishing nine at once left all nine at 7.
+- **Regression to avoid:** adding the Zoom link silently removed the scripture reference. After any layout change, compare the facts on the old and new versions line by line.
+
 ## 2026-12-28: The details section
 - **Client feedback:** the date, venue, link, QR and handles looked squeezed in. They were: we designed the picture first and used what was left.
 - **Now:** reserve the bottom quarter from the start. One small label, one bold line, one light line per column; all values start on one line; QR sits beside the venue it opens; handles and link get their own row. Same positions on every design.

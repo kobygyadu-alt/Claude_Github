@@ -12,6 +12,14 @@ Built on the Adventist Creation Grid: words in six columns, the seventh kept for
 
 Each headline line is set to the same width automatically. Two to four lines work best. The thinking behind it is in `.claude/skills/design-studio/`.
 
+### The lit page (best quality)
+`seven-study` can be printed on a realistic page: Bible paper, pressed ink and a woven ribbon, lit and rendered by `page-scene.py` (`pip install bpy`).
+1. Make two layers: content files with `"template": "layer-ink"` (your `lines`) and `"layer-text"` (a `passage`; it is hidden unless you raise the `txt` value in `page-scene.py`), then build them.
+2. `python page-scene.py output/<ink>.jpg output/<text>.jpg page.png 2160 2700 26` (several minutes; use `810 1012 10` for a quick look). Save it as `assets/private-page.jpg`.
+3. Add `"opening"` (a short line of scripture) and `"scene": "assets/private-page.jpg"` to the `seven-study` content file and build it.
+
+For WhatsApp status use the `status-` templates and `1620 2880`.
+
 ## The details section (`info.mjs`)
 Every current design shares it: date, time and venue in labelled columns, the QR code beside the venue, then social handles and the link on their own line. Fields: `day`, `date`, `time`, `timeNote`, `venue`, `venueNote`, `qr`, `link`, `social`. The Seventh Column uses hairlines, The Pen uses capsule labels, Small World uses a floating card. Wording shrinks to fit; keep venue notes under about 30 characters.
 
