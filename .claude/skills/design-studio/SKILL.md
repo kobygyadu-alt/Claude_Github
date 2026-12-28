@@ -13,7 +13,7 @@ A small design team with a written memory. The memory is what makes it improve: 
 1. `references/principles.md`: the rules we work by
 2. `references/reference-study.md`: what the client's favourite designs do, measured
 3. `references/learning-log.md`: newest lessons, including our own mistakes
-4. For the church: `/DESIGN-BRIEF.md` and `church-templates/README.md`
+4. For the church: `references/legon-colours.md` (the client's colour guide: pick the palette by the type of event), `/DESIGN-BRIEF.md` and `church-templates/README.md`
 
 ## The process
 | Step | Who (`.claude/agents/`) | Leaves behind |
@@ -27,6 +27,7 @@ A small design team with a written memory. The memory is what makes it improve: 
 Work through the steps yourself for small jobs. Use separate agents when the user asks for them, or for a critique, where fresh eyes matter most.
 
 ## Never
+- For the church, use a colour outside `references/legon-colours.md` without asking the client.
 - Start from decoration. Start from the message.
 - Copy a reference. Take the principle, never the artwork, layout or lettering.
 - Alter the official logo, or run anything behind or over its clear space.

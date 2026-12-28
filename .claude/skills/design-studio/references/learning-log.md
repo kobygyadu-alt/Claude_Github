@@ -16,6 +16,10 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - [ ] Motion for status and reels
 - [ ] Print: bleed, colour, paper, distance
 
+## 2026-12-28: Legon colour guide (client)
+- The client supplied five palettes, each tied to a type of event. They live in `legon-colours.md` and overrule earlier colour suggestions, including purple for prayer.
+- **Test a palette before using it:** all five are sound, but gold on ivory, navy on clay and sea glass on gold cannot be read.
+
 ## 2026-12-28: The Edition (client revision, now the Bible Study standard)
 - **Client's changes:** deeper navy, page fold, stitched ribbon, small capitals with icons, "Scan to join". Structure and detail made it feel finished, not more decoration.
 - **Fonts:** Manrope chosen over five pairings because it reads best on a phone. High-contrast serifs suit special occasions, with a sturdy sans for the details.
