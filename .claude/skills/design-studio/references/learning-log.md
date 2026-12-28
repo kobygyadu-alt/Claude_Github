@@ -16,6 +16,11 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - [ ] Motion for status and reels
 - [ ] Print: bleed, colour, paper, distance
 
+## 2026-12-28: Letter spacing (client correction)
+- **Client feedback:** the headline looked too loose. Correct: to separate one touching pair (r and d) we had opened the whole headline to +1%.
+- **Now:** set heavy display type at about -2.4%, close the word spaces a little (-3.5%; at -7% "with the" read as one word on a phone), and open only the pair that collides. In `block()` the last argument is `tracking,wordspace,pair:amount`, and the gap can differ per line (`.30/.17`), so a descender does not force every line apart.
+- **Critics' fixes have side effects.** Look at the whole block again after each one.
+
 ## 2026-12-28: Toward award level
 - **Honest baseline:** judged as if for an international award, our nine flyers scored 6.0 to 7.8. Our own earlier scores were about two points too generous. Quote the critic's number to the client, never our own.
 - **Real surfaces beat gradients.** A gradient ribbon looked like clip art; modelled cloth with weave, folds and a cast shadow changed the whole poster. Where a real photograph is possible, prefer it.

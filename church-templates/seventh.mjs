@@ -10,7 +10,7 @@ export const css = `@font-face{font-family:Tight;src:url(fonts/InterTight.ttf);f
 .s7 .sm,.s7.sm{font-weight:500;font-size:30px;line-height:1.3;letter-spacing:0}
 .verse{font:500 45px/1.3 Garamond;letter-spacing:-.005em}.verse b{font-weight:800}
 .verse span{white-space:nowrap}.verse sup{font:700 24px/0 Tight;margin-right:7px;vertical-align:17px}
-.tallinfo{left:72px;top:1240px;width:782px;font-family:Tight;display:grid;grid-template-columns:1.12fr 1fr;gap:34px 36px;color:#16304d}
+.tallinfo{left:72px;top:1266px;width:782px;font-family:Tight;display:grid;grid-template-columns:1.12fr 1fr;gap:24px 36px;color:#16304d}
 .tallinfo em{display:block;font-style:normal;font-weight:600;font-size:32px;color:#8a5600;margin-bottom:6px}.tallinfo b{display:block;font-weight:800;font-size:54px;line-height:1.08;letter-spacing:-.03em}.tallinfo span{font-weight:500;font-size:36px;color:#3d5b7a}
 .hand{font-family:Hand;white-space:nowrap;line-height:.8}`;
 const block = (lines, x, y, w, h, col, gap = .13, extra = '', track = -.035) => `<div class="block" data-block="${w},${h},${gap},${track}" style="left:${x}px;top:${y}px;color:${col};${extra}">${lines.map(l => `<div>${l}</div>`).join('')}</div>`;
@@ -19,7 +19,7 @@ export const seventh = ({ info, esc, when, qr, social, lockup, grain, duo, L }) 
   const lines = c => (c.lines || [c.theme]).map(esc);
   const mark = (tone, style = '') => `<img class="logo" style="${style}" src="assets/logo/legon-sda-primary--${tone}.svg">`;
   const nb = t => esc(t).replace(/ /g, '&nbsp;');
-  const details = (c, tall) => `${tall ? `<div class="tallinfo">${[['Date', c.day, c.date], ['Time', c.time, c.timeNote], ['Venue', c.venue, c.venueNote], ...(c.scene ? (c.speaker ? [[c.speakerLabel, c.speaker, '']] : []) : [['Text', c.scripture, c.speaker]])].map(([l, a, b]) => `<div><em>${l}</em><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>${info(c, { only: true, w: SEVEN - 144, bottom: 270, col: '#2F557F', sub: '#2F557F', line: '#2F557F33' }).replace(esc(c.link || '~'), '')}` : info(c, { w: SEVEN - 144, col: '#16304d', sub: '#3d5b7a', acc: '#8a5600', line: '#2F557F33', right: c.scripture })}`;
+  const details = (c, tall) => `${tall ? `<div class="tallinfo">${[['Date', c.day, c.date], ['Time', c.time, c.timeNote], ['Venue', c.venue, c.venueNote], ...(c.scene ? (c.speaker ? [[c.speakerLabel, c.speaker, '']] : []) : [['Text', c.scripture, c.speaker]])].map(([l, a, b]) => `<div><em>${l}</em><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>${info(c, { only: true, w: SEVEN - 144, bottom: 254, col: '#2F557F', sub: '#2F557F', line: '#2F557F33' }).replace(esc(c.link || '~'), '')}` : info(c, { w: SEVEN - 144, col: '#16304d', sub: '#3d5b7a', acc: '#8a5600', line: '#2F557F33', right: c.scripture })}`;
   const study = (c, H) => { if (c.scene) return paperPage(c, H); const tall = H > 1400; return `<style>${css}${tall ? 'body{height:1920px}' : ''}</style>
   <div class="full" style="background:#f4f1ea url(assets/paper.jpg) center/cover;background-blend-mode:multiply"></div>
   <svg class="cut" style="left:0;top:0;filter:drop-shadow(-14px 12px 16px #4a350066)" width="1080" height="${H}"><defs><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#d79a1a"/><stop offset=".18" stop-color="#f3bb35"/><stop offset=".62" stop-color="#eeb02a"/><stop offset="1" stop-color="#c98c12"/></linearGradient></defs>
@@ -29,7 +29,7 @@ export const seventh = ({ info, esc, when, qr, social, lockup, grain, duo, L }) 
   ${details(c, tall)}${grain(.16)}`; };
   // The printed page, made in layers: page-scene.py lights it as real paper with a woven ribbon
   const pageBox = tall => tall ? { y: 486, h: 760, foot: 1190 } : { y: 272, h: 742, foot: 1022 };
-  const inkLayer = (c, tall) => `<style>${css}${tall ? 'body{height:1920px}' : ''}</style><div class="full" style="background:#fff"></div>${block(lines(c), 72, pageBox(tall).y, SEVEN - 144, pageBox(tall).h, '#000', .27, '', .012)}`;
+  const inkLayer = (c, tall) => `<style>${css}${tall ? 'body{height:1920px}' : ''}</style><div class="full" style="background:#fff"></div>${block(lines(c), 72, pageBox(tall).y, SEVEN - 144, pageBox(tall).h, '#000', '.30/.17', '', '-.024,-.035,rd:.012')}`;
   const textLayer = (c, tall) => { const b = pageBox(tall), top = tall ? 452 : 250; return `<style>${css}${tall ? 'body{height:1920px}' : ''}</style><div class="full" style="background:#fff"></div>
   <div class="cut" lang="en" style="left:72px;top:${top}px;width:${SEVEN - 144}px;height:${b.foot - top}px;overflow:hidden;column-count:2;column-gap:44px;column-rule:2px solid #000;column-fill:auto;font:500 25.5px/1.29 Garamond;color:#000;text-align:justify;hyphens:auto">${c.passage}</div>`; };
   const paperPage = (c, H) => { const tall = H > 1400; return `<style>${css}${tall ? 'body{height:1920px}' : ''}</style>
