@@ -16,6 +16,12 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - [ ] Motion for status and reels
 - [ ] Print: bleed, colour, paper, distance
 
+## 2026-12-28: Adding a speaker
+- **Let the poster's own object hold the photo.** The print tucked under the ribbon scored highest (7.9 before fixes) because the ribbon marks the person as it marks the page. A panel or circle is clear but could belong to any event.
+- **Type over a person:** fade the clothing under the letters, keep the face fully clear of them, and end the fade before the second line. At full strength the shirt made the headline muddy (6.8).
+- **Natural colour beat a blue tint** beside dark blue lettering: the face separated at once.
+- **Every version keeps the facts.** The byline version lost its scripture reference; check each layout against the approved one.
+
 ## 2026-12-28: Social icons (client correction)
 - **Client feedback:** the icons were too far apart. Icons carry hidden padding, so equal box gaps look wide and uneven.
 - **Now:** space icons by their visible ink, close together, with a slightly larger gap before the handle, and line the first icon up with the text edge above.

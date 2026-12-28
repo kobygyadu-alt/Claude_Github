@@ -20,6 +20,8 @@ Each headline line is set to the same width automatically. Two to four lines wor
 
 **Locked headline.** For a title with small linking words ("Begin with the Word"), put only the big words in `lines` and the small ones in `mid`, in both the ink layer and the page file. The big words close up and `mid` sits in the pocket beside the g's tail. `midStyle` is `tab` (needs `tab`, a cloth image) or `italic`; `study` is the line under the verse. The pocket position is tuned to "Begin / Word": check it for any other title.
 
+**With a speaker.** `"template": "speaker-page"` with `"layout"`: `tucked` (printed photo under the ribbon, the default), `behind` (speaker rising behind the headline), `panel` (denim panel) or `byline` (small round portrait, best for weak photos). It needs `scene`, `tab`, `ribbon` (the ribbon cut out of the page), `photo` (a cut-out), `credit`; `behind` also needs a blank page as `scene` and `letters`, the headline as its own layer. Photo positions are set for one portrait: check them for each new speaker.
+
 For WhatsApp status use the `status-` templates and `1620 2880`.
 
 ## The details section (`info.mjs`)
