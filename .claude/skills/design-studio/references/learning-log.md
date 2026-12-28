@@ -16,6 +16,11 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - [ ] Motion for status and reels
 - [ ] Print: bleed, colour, paper, distance
 
+## 2026-12-28: Several speakers
+- **Equal means equal faces, not equal photos.** Record where each head sits and scale to one head height; otherwise a tight crop looks like the more important person.
+- **Names:** split long names into two lines of near-equal length, and apply the same rule to every card. Test "Pastor Dr" plus four names.
+- **Mixed photo quality:** one shared tone hides differences between cameras; natural colour exposes them.
+
 ## 2026-12-28: Adding a speaker
 - **Let the poster's own object hold the photo.** The print tucked under the ribbon scored highest (7.9 before fixes) because the ribbon marks the person as it marks the page. A panel or circle is clear but could belong to any event.
 - **Type over a person:** fade the clothing under the letters, keep the face fully clear of them, and end the fade before the second line. At full strength the shirt made the headline muddy (6.8).

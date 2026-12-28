@@ -22,6 +22,8 @@ Each headline line is set to the same width automatically. Two to four lines wor
 
 **With a speaker.** `"template": "speaker-page"` with `"layout"`: `tucked` (printed photo under the ribbon, the default), `behind` (speaker rising behind the headline), `panel` (denim panel) or `byline` (small round portrait, best for weak photos). It needs `scene`, `tab`, `ribbon` (the ribbon cut out of the page), `photo` (a cut-out) and, if wanted, `credit`; `behind` also needs a blank page as `scene` and `letters`, the headline as its own layer. The WhatsApp version is `status-speaker-page`, which always uses the blank page and `letters`. Photo positions are set for one portrait: check them for each new speaker.
 
+**Two or three speakers.** `"template": "panel-page"` (or `status-panel-page`) with `"layout"`: `prints` (photos laid on the page, the last under the ribbon) or `cards` (colour blocks, faces in matching tones, best for mixed photos). `speakers` is a list of `name`, `role`, `photo` and `head`: the centre, top and height of the head as fractions of the photo, plus the photo's height divided by its width. `head` keeps every face the same size. `partner` adds "Jointly with ..." beside the logo.
+
 For WhatsApp status use the `status-` templates and `1620 2880`.
 
 ## The details section (`info.mjs`)

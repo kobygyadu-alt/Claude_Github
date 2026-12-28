@@ -27,6 +27,8 @@ await Promise.all(files.map(async f => {
       const k = m.map(x => W / x.w), sizes = k.slice().sort((a, b) => a - b), cap = sizes[0] * 2.1; let s = k.map(v => Math.min(v, cap));
       const tall = () => m.reduce((h, x, i) => h + x.a * s[i] + (i ? gapAt(i) : 0), 0); const g = m.slice(1).reduce((q, _, i) => q + gapAt(i + 1), 0), r = Math.min(1, (H - g) / (tall() - g)); s = s.map(v => v * r);
       let y = 0; m.forEach((x, i) => { y += (i ? gapAt(i) : 0) + x.a * s[i]; const fs = F * s[i]; x.e.style.fontSize = fs + 'px'; const box = x.e.getBoundingClientRect(), par = b.getBoundingClientRect(); const span = document.createElement('i'); span.style.cssText = 'display:inline-block;width:0;height:0'; x.e.append(span); const baseline = span.getBoundingClientRect().bottom - box.top; span.remove(); x.e.style.transform = `translate(${-x.l * s[i]}px,${y - baseline}px)`; }); }
+    // single-line names shrink to their column
+    for (const e of document.querySelectorAll('[data-one]')) { let f = parseFloat(getComputedStyle(e).fontSize); while (e.scrollWidth > e.clientWidth + 1 && f > 18) e.style.fontSize = (f -= .5) + 'px'; if (e.scrollWidth > e.clientWidth + 1) out.push('name too long: ' + e.innerText); }
     // shrink wording until it fits its box, so long themes and names still work
     for (const e of document.querySelectorAll('[data-fit]')) { const k = [...e.querySelectorAll('h2,p:not(.sub)')]; let n = 0;
       while ((e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) && n++ < 60) k.forEach(x => { const small = e.matches('.topic') && x.tagName === 'P'; x.style.fontSize = Math.max(small ? 25 : 18, parseFloat(getComputedStyle(x).fontSize) * (small ? .955 : .975)) + 'px'; });
