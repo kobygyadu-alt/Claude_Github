@@ -10,6 +10,16 @@ The client's own guide (December 2026). Use it for every church design. Choose t
 | **04 Plum & brass** | Special worship services | Ivory `#F8F4EA` | Mulberry `#502C49` | Soft brass `#E3B662` | Heather `#E5D7E1` | Aubergine `#302136` |
 | **05 Midnight & sea glass** | Evening studies and slides | Ink navy `#172F49` | Ivory `#F8F4EA` | Ribbon gold `#F3BE50` | Deep teal `#285563` | Sea glass `#A6E0D7` |
 
+## The 60-30-10 rule (client's rule)
+Keep one visual identity across the series:
+- **60%: background and negative space.**
+- **30%: headlines, typography and information panels.**
+- **10%: bookmarks, highlights and decorative accents.**
+
+Change the colours between events, never the proportions or the layout. The standard flyer measures about 62 / 31 / 7. Treat 10% as a limit for the accent, not a target to fill.
+
+To make any `legon-flyer` in one of these palettes, add `"palette"` to the brief: `original`, `olive`, `clay`, `plum` or `midnight`.
+
 ## Using them well
 Contrast was measured; small text needs at least 4.5:1.
 
@@ -19,7 +29,6 @@ Contrast was measured; small text needs at least 4.5:1.
 - **Words on fired clay (03):** use linen (4.8:1), never ink navy (2.4:1). Fired clay also works as text on linen, but not as small text on apricot (3.5:1).
 - **Do not set fired clay against study blue** (1.4:1). Leave linen between them.
 - **Small labels:** use the headline or body text colour, not the accent. In 05, gold labels are fine (8:1).
-- **Proportion:** mostly background, then headline, with the accent in one or two places.
 - **Official logo:** one solid colour, using the headline colour on light pages and ivory on dark ones.
 
 ## The current Bible Study flyer

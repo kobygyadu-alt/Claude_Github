@@ -19,6 +19,7 @@ One command makes everything. The design is already approved, so do not redesign
 | `link` | Makes the QR code. Omit if none |
 | `speakers` | 0 to 3 of `{name, role, photo}`. Any photo works: the background is removed and faces are matched |
 | `layout` | Leave out. The standard style picks the right layout for no speaker, one, two or three. Only if the user asks for the earlier style: `behind`, `tucked`, `byline` or `prints` |
+| `palette` | Leave out for the weekly Bible Study. Otherwise by purpose: `olive` prayer and reflection, `clay` fellowship and outreach, `plum` special worship, `midnight` evening studies and slides, `original` the lighter blue version |
 | `fonts` | Leave out for the standard (`manrope`). For special occasions: `canela`, `instrument`, `ivy` or `urbanist` |
 | `partner` | Optional: "Jointly with ..." |
 

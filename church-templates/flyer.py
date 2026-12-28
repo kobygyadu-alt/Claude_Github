@@ -114,7 +114,7 @@ if not CLASSIC:
     for s in people:
         if s['photo'].endswith('placeholder.svg'): s['photo'] = ''
         elif s['body'] < 1.45 and len(people) == 1: notes.append('⚠ photo is cropped very close: ask for one showing the shoulders')
-    c.update(speakers=people, out=slug, lines=b['headline']); name = write(slug, c)
+    c.update(speakers=people, out=slug, palette=b.get('palette', 'standard'), lines=b['headline']); name = write(slug, c)
     env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip())
     p = subprocess.run(['node', 'edition.mjs', f'content/{name}.json', b.get('fonts', 'manrope')], capture_output=True, text=True, env=env)
     if p.returncode: sys.exit('BUILD FAILED\n' + p.stderr[-900:])
