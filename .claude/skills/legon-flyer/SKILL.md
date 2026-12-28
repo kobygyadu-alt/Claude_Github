@@ -19,6 +19,8 @@ One command makes everything. The design is already approved, so do not redesign
 | `link` | Makes the QR code. Omit if none |
 | `speakers` | 0 to 3 of `{name, role, photo}`. Any photo works: the background is removed and faces are matched |
 | `layout` | One speaker: `behind`, `tucked`, `panel`, `byline` (weak photos). Two or three: `cards`, `prints` |
+| `event` | `"prayer"` makes the Prayer Meeting sister: braided cord (Ecclesiastes 4:12), PRAYER MEETING badge and light streaks. Leave out for Bible Study |
+| `photoTone`, `fade`, `panelShift` | Optional: `"original"` leaves photo colour untouched; `"early"` fades patterned clothing sooner behind the headline; `[34, 10]` moves the person right and down in `panel` when a y or g tail comes close |
 | `partner` | Optional: "Jointly with ..." |
 
 2. Run `python3 church-templates/flyer.py church-templates/briefs/private-<yyyy-mm-dd>.json`

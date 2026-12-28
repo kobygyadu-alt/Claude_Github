@@ -38,5 +38,15 @@ def waves(W, H, rng):
     n = cv2.GaussianBlur(rng.random((H, W)).astype(np.float32), (0, 0), 1.0); n = (n - n.mean())/n.std()*.24 + .5
     dots = sm(-.16, .16, p*1.05 - n + .02)                                                     # sprayed grain, denser where the wash is deeper
     return np.clip((.40*p + .52*cv2.GaussianBlur(dots, (0, 0), .7))*(1 - .28*calm), 0, .95)
+def streaks(W, H, rng):
+    # Prayer Meeting: clear beams of light rising from the foot, each to its own height, thinning out behind the small text
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32); u, v = x/W, (y - (H - 1.25*W))/(1.25*W); a = np.zeros((H, W), np.float32)
+    for i in range(120):
+        c, w, top, k = rng.uniform(-.02, 1.02), rng.choice([.0018, .004, .008, .016], p=[.35, .3, .25, .1])*rng.uniform(.8, 1.3), rng.uniform(.02, .70), rng.uniform(.2, .55)
+        a += k*np.exp(-np.abs((u - c)/w)**2.6)*sm(top, top + .42, v)
+    a = 1 - np.exp(-1.15*a); a = .80*a + .22*sm(.35, 1.05, v)
+    calm = sm(.0, .06, u)*sm(.87, .79, u)*sm(.70, .77, v); a = a*(1 - .72*calm) + .10*calm
+    g = cv2.GaussianBlur(rng.normal(size=(H, W)), (0, 0), .9); g /= g.std()
+    return np.clip(a + g*.04*np.sqrt(np.clip(a, 0, 1)), 0, .95)
 for name, (W, H) in {'': (2160, 2700), '-status': (2160, 3840)}.items():
-    save('light'+name, light(W, H, np.random.default_rng(5))); save('waves'+name, waves(W, H, np.random.default_rng(7)))
+    save('light'+name, light(W, H, np.random.default_rng(5))); save('waves'+name, waves(W, H, np.random.default_rng(7))); save('streaks'+name, streaks(W, H, np.random.default_rng(12)))

@@ -16,7 +16,7 @@ if miss: pip(*miss)
 import numpy as np, cv2, segno, zxingcpp
 from PIL import Image, ImageFont, ImageOps
 notes = []
-b = json.loads(src.read_text()); slug = 'private-' + re.sub(r'^private-', '', src.stem)
+b = json.loads(src.read_text()); event = b.get('event', 'study'); marker = 'cord' if event == 'prayer' else 'ribbon'; slug = 'private-' + re.sub(r'^private-', '', src.stem)
 
 def node(*names):
     env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip())
@@ -44,7 +44,7 @@ def headline(lines, mid, strict):
             foot = np.where((cv2.resize(m[i], (1080, 1350)) > 90).sum(1) > 40)[0].max(); th, pad = 62, 7; cand = []
             if n > 1:
                 for y in range(foot - 60, foot + 60, 2):
-                    for x in range(78, 854 - tw, 3):
+                    for x in range(78, (840 if event == 'prayer' else 854) - tw, 3):
                         x0, y0, x1, y1 = x - pad, y - pad, x + tw + pad, y + th + pad; over = I[y1, x1] - I[y0, x1] - I[y1, x0] + I[y0, x0]
                         if over <= 25: cand.append((abs(y - foot), -x, x, y))
             if cand: spot = min(cand, key=lambda c: (c[0] // 14, c[1])); spot = [spot[2], spot[3] - 212, tw]
@@ -97,7 +97,7 @@ if d < datetime.date.today(): notes.append('⚠ the date has already passed')
 link = b.get('link', ''); qr = ''
 if link: qr = f'photos/{slug}-qr.svg'; segno.make(link if '://' in link else 'https://' + link, error='m').save(qr, border=2, dark='#000', scale=10)
 verse = b.get('verse', ''); first = verse.split('\n')[0].rstrip(',;:. ')
-c = dict(lines=b['headline'], letters=letters, tab='assets/page/tab.webp', mid=b.get('tab', ''), wash=b.get('background', 'waves'), qr=qr, link=re.sub(r'^https?://', '', link),
+c = dict(lines=b['headline'], letters=letters, tab='assets/page/tab.webp', mid=b.get('tab', ''), event=event, photoTone=b.get('photoTone', ''), fade=b.get('fade', ''), panelShift=b.get('panelShift'), washStrength=b.get('washStrength', .62 if event == 'prayer' else .25), wash=b.get('background', 'streaks' if event == 'prayer' else 'waves'), qr=qr, link=re.sub(r'^https?://', '', link),
          scripture=b['scripture'], opening=verse, study=b.get('study', b['scripture']), snippet=b.get('snippet', first + '…' if first else ''), partner=b.get('partner', ''),
          day=d.strftime('%A'), date=f'{d.day} {d.strftime("%B %Y")}', time=b['time'], timeNote=b.get('timeNote', 'Ghana time'), venue=b['venue'], venueNote=b.get('venueNote', ''), social=b.get('social', '@LegonSDA'))
 if spot: c['tabAt'] = spot
@@ -114,7 +114,7 @@ elif people:
     c.update(layout=layout, speaker=s['name'], speakerLabel=s['role'], photo=s['photo'], credit=b.get('credit', '')); t = 'speaker-page'
     if s.get('head'): c['head'] = s['head']
 else: layout = 'none'; t = 'seven-study'
-for z, pre in (('', ''), ('-status', 'status-')): write(slug + (z or '-feed'), dict(c, template=pre + t, scene=f'assets/page/blank{z}.jpg', ribbon=f'assets/page/ribbon{z}.webp'))
+for z, pre in (('', ''), ('-status', 'status-')): write(slug + (z or '-feed'), dict(c, template=pre + t, scene=f'assets/page/blank{"-cord" if event == "prayer" else ""}{z}.jpg', ribbon=f'assets/page/{marker}{z}.webp'))
 node(slug + '-feed', slug + '-status')
 feed, stat = Image.open(f'output/{slug}-feed.jpg'), Image.open(f'output/{slug}-status.jpg')
 pv = Image.new('RGB', (1130, 860), '#888'); pv.paste(feed.resize((640, 800), Image.LANCZOS), (0, 0)); pv.paste(stat.resize((480, 853), Image.LANCZOS), (650, 0)); pv.save(f'output/{slug}-preview.jpg', quality=88)
