@@ -16,6 +16,12 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - [ ] Motion for status and reels
 - [ ] Print: bleed, colour, paper, distance
 
+## 2026-12-28: Prayer over photographs (`church-templates/prayer.mjs`)
+- The client's backgrounds share one structure: light at top left, hands at bottom right. Words belong on the diagonal between them.
+- Bring photos into a palette through the deep shadows only. Never shift skin.
+- Darken behind text with round, soft shades. A shade with a straight edge shows as a box.
+- Zoom into dark corners for jewellery: a bracelet was hidden in shadow.
+
 ## 2026-12-28: Legon colour guide (client)
 - The client supplied five palettes, each tied to a type of event. They live in `legon-colours.md` and overrule earlier colour suggestions, including purple for prayer.
 - **Test a palette before using it:** all five are sound, but gold on ivory, navy on clay and sea glass on gold cannot be read.
