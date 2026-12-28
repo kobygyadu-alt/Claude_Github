@@ -114,9 +114,9 @@ if not CLASSIC:
     for s in people:
         if s['photo'].endswith('placeholder.svg'): s['photo'] = ''
         elif s['body'] < 1.45 and len(people) == 1: notes.append('⚠ photo is cropped very close: ask for one showing the shoulders')
-    event = b.get('event', 'study'); pal = b.get('palette', {'prayer': 'olive', 'service': 'olive'}.get(event, 'standard'))
-    if event not in ('study', 'prayer', 'service'): notes.append(f'⚠ there is no "{event}" mark yet, so it says Bible Study')
-    if b.get('backdrop') and pal == 'midnight': notes.append('⚠ a faded picture does not show on the midnight page, so it was left out')
+    event = b.get('event', 'study'); pal = b.get('palette', {'prayer': 'olive', 'service': 'olive', 'sabbath': 'sabbath'}.get(event, 'standard'))
+    if event not in ('study', 'prayer', 'service', 'sabbath'): notes.append(f'⚠ there is no "{event}" mark yet, so it says Bible Study')
+    if b.get('backdrop') and pal in ('midnight', 'sabbath'): notes.append('⚠ a faded picture does not show on a dark page, so it was left out')
     elif b.get('backdrop'):                                                      # fade a picture into the paper
         pic = next((q for q in (Path(b['backdrop']), R / b['backdrop'], R / 'photos' / b['backdrop'], START / b['backdrop'], src.parent / b['backdrop']) if q.is_file()), None)
         if not pic: sys.exit(f'Picture not found: {b["backdrop"]}')
@@ -125,6 +125,7 @@ if not CLASSIC:
         q = subprocess.run([sys.executable, 'fade.py', str(pic.resolve()), c['backdrop'], '--tint', tint, *(['--corner', '.37'] if people else ['--y', '.7'])], capture_output=True, text=True)
         if q.returncode: sys.exit('FADE FAILED\n' + q.stderr[-600:])
         c['waves'] = bool(people)
+    if event == 'sabbath': c['qr'] = ''                                           # the gold ribbon takes the QR code's place; a link shows as text
     c.update(event=event, lock=b.get('topic', 'auto'), track=-.05)
     c.update(speakers=people, out=slug, palette=pal, lines=b['headline']); name = write(slug, c)
     env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip())
@@ -143,9 +144,9 @@ if CLASSIC:
   node(slug + '-feed', slug + '-status')
 feed, stat = Image.open(f'output/{slug}-feed.jpg'), Image.open(f'output/{slug}-status.jpg')
 pv = Image.new('RGB', (1130, 860), '#888'); pv.paste(feed.resize((640, 800), Image.LANCZOS), (0, 0)); pv.paste(stat.resize((480, 853), Image.LANCZOS), (650, 0)); pv.save(f'output/{slug}-preview.jpg', quality=88)
-if link:
+if c['qr']:
     ok = all(any(r.text.endswith(re.sub(r'^https?://', '', link)) for r in zxingcpp.read_barcodes(cv2.resize(cv2.cvtColor(np.asarray(feed), cv2.COLOR_RGB2BGR), (w, w * 5 // 4), interpolation=cv2.INTER_AREA))) for w in (2160, 1080, 800))
     if not ok: notes.append('⚠ QR code did not scan')
 for x in ('-ink.png',): Path(f'output/{slug}{x}').unlink(missing_ok=True)
-print(f'{c["day"]} {c["date"]}, {c["time"]} · layout: {layout} · QR {"scans" if link and "⚠ QR code did not scan" not in notes else "none" if not link else "FAILED"}')
+print(f'{c["day"]} {c["date"]}, {c["time"]} · layout: {layout} · QR {"scans" if c["qr"] and "⚠ QR code did not scan" not in notes else "none" if not c["qr"] else "FAILED"}')
 print('\n'.join(notes) if notes else 'No warnings'); print(f'preview: church-templates/output/{slug}-preview.jpg\nfinal:   church-templates/output/{slug}-feed.jpg, {slug}-status.jpg')

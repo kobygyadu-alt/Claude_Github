@@ -16,6 +16,10 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - [ ] Motion for status and reels
 - [ ] Print: bleed, colour, paper, distance
 
+## 2026-12-28: Sabbath service, same family but set apart
+- **Find the idea in the words.** SABBATH, SERVICE and DELIGHT all have seven letters, so the seventh turns gold: the day set apart.
+- To stand out within a system, change one big thing (dark page) and extend one familiar thing (the ribbon runs the full height). Keep the rest.
+
 ## 2026-12-28: The topic as one block (client correction)
 - Loose letters and a wide gap beside one line threw the whole layout off balance. Tighten the letters first, then let both lines share one width.
 - Give the linking word a job. For "Pray without ceasing", the ribbon never breaks, so the design says the message.

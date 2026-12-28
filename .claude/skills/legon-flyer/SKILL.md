@@ -1,6 +1,6 @@
 ---
 name: legon-flyer
-description: Make a finished Bible Study or Prayer Meeting flyer and WhatsApp status for Legon Seventh-day Adventist Church from a topic, date, venue and speaker, in the approved house style. Use for any weekly Bible study, prayer meeting, guest speaker or panel flyer, or to change the date, speaker, photo, colour or wording of one.
+description: Make a finished Bible Study, Prayer Meeting or Sabbath Service flyer and WhatsApp status for Legon Seventh-day Adventist Church from a topic, date, venue and speaker, in the approved house style. Use for any weekly Bible study, prayer meeting, Sabbath service, guest speaker or panel flyer, or to change the date, speaker, photo, colour or wording of one.
 ---
 
 # Legon flyer
@@ -11,7 +11,7 @@ One command makes everything. The design is already approved, so do not redesign
 
 | Field | Notes |
 |---|---|
-| `event` | `study` (default), `prayer` (Prayer Meeting mark, Olive & honey colours) or `service` (Prayer Service mark) |
+| `event` | `study` (default), `prayer` (Prayer Meeting mark, Olive & honey colours), `service` (Prayer Service mark) or `sabbath` (the main weekly event: deep plum page, sunrise of seven rings, full-height gold ribbon). For Sabbath, `role` is usually `Preacher`, and `"palette": "dawn"` gives a light version |
 | `headline` | 1 to 3 lines holding only the big words: `["Begin", "Word"]` |
 | `tab` | The small linking words, read between the last two lines: `"with the"`. `""` for none |
 | `scripture`, `verse`, `study` | Reference; the verse with `\n` at natural pauses; the line under it, e.g. `"John 1:1 (KJV). We’ll study verses 1–14."` |
@@ -33,6 +33,7 @@ One command makes everything. The design is already approved, so do not redesign
 ## Rules
 - The layout never changes. The topic can be creative, but always one compact, clear block.
 - Good topics split into two big words and a linking word: "Begin / with the / Word", "Pray / without / ceasing".
+- Sabbath: when both topic lines have seven letters ("Sabbath / delight"), the seventh letter turns gold by itself. Lovely when it fits, never force it.
 - Ask where a backdrop picture came from. Leave out any with jewellery showing.
 - Ask in one message for anything missing: topic, date, time, venue, speaker. Never invent them. If only the scripture wording is missing, quote the KJV exactly and ask them to confirm it.
 - Title, tab and second line must read naturally in order: "Begin / with the / Word".

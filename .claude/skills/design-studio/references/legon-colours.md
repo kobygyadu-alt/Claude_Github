@@ -20,6 +20,9 @@ Change the colours between events, never the proportions or the layout. The stan
 
 To make any `legon-flyer` in one of these palettes, add `"palette"` to the brief: `original`, `olive`, `clay`, `plum` or `midnight`.
 
+## Sabbath service
+The main weekly event stands apart: Plum & brass **reversed**, with a deep plum page, ivory topic, heather panel and brass accents. It is the only dark page in the weekly series. A light version (`dawn`) uses the palette as printed.
+
 ## Using them well
 Contrast was measured; small text needs at least 4.5:1.
 

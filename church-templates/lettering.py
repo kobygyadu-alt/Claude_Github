@@ -96,5 +96,12 @@ me = fit(me, 1000, H, y=H + G, only=me[:-1])
 prayer = dict(ribbon=path(me[-1]), main=path(unary_union(pr + me[:-1])), w=1000, h=2 * H + G)
 sv = meeting("SERVICE"); sv = fit(sv, 1000, H, y=H + G, only=sv[:-1])
 service = dict(ribbon=path(sv[-1]), main=path(unary_union(pr + sv[:-1])), w=1000, h=2 * H + G)
-json.dump(dict(service=service, prayer=prayer, block=block, split=dict(left, right=right, w=max(b2[4].bounds[2], s2[4].bounds[2]), h=2 * H + G, seam=seam[1])), open(here / "assets/lettering.json", "w"))
+# SABBATH SERVICE: two words of seven letters; the seventh column is gold
+def spaced(word, gap):
+    out, x = [], 0
+    for g in (outline(ch) if ch == "I" else letter(ch) for ch in word): out.append(translate(g, x, 0)); x += g.bounds[2] + gap
+    return out
+sa, se = fit(spaced("SABBATH", 20), 1000, H), fit(spaced("SERVICE", 34), 1000, H, y=H + G)
+sabbath = dict(ribbon=path(unary_union([sa[6], se[6]])), main=path(unary_union(sa[:6] + se[:6])), w=1000, h=2 * H + G)
+json.dump(dict(sabbath=sabbath, service=service, prayer=prayer, block=block, split=dict(left, right=right, w=max(b2[4].bounds[2], s2[4].bounds[2]), h=2 * H + G, seam=seam[1])), open(here / "assets/lettering.json", "w"))
 print("seams", seam, "clearance", b2[4].bounds[0] - b2[3].bounds[2], s2[4].bounds[0] - s2[3].bounds[2], "w", b2[4].bounds[2], s2[4].bounds[2])
