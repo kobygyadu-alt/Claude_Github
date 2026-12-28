@@ -129,7 +129,7 @@ The sample graphics will decide which of these leads, or whether we blend them.
 
 ### Colour
 - A shared church palette, with one lead colour per family so people recognise the type of event before reading a word.
-- Starting point: deep indigo for prayer, warm earth and gold for Bible study, bright morning tones for Sabbath service, and a flexible palette for quotes that takes its colour from the photo.
+- Palettes: follow the client's colour guide in `.claude/skills/design-studio/references/legon-colours.md`. It sets one palette for each type of event and replaces our earlier colour suggestions.
 - Final values come from your samples and the Adventist identity guidelines.
 
 ### Typography
