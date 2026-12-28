@@ -1,5 +1,6 @@
 // Layouts for Legon Seventh-day Adventist Church. Each function returns the layers of one 1080 x 1350 design.
 import fs from 'fs';
+import { infoBlock } from './info.mjs';
 import { pen } from './pen.mjs';
 import { world } from './world.mjs';
 import { seventh } from './seventh.mjs';
@@ -421,6 +422,7 @@ export const templates = {
   ${contact(c, 'left:60px;right:60px;bottom:56px;color:#fff;justify-content:flex-start')}${grain(.12)}`,
 };
 
-Object.assign(templates, seventh({ esc, when, qr, social, lockup, grain, duo, L }));
-Object.assign(templates, pen({ esc, when, qr, social, grain, duo, lockup, L }));
-Object.assign(templates, world({ esc, when, qr, social, grain, lockup, L }));
+const info = infoBlock({ esc, when, social });
+Object.assign(templates, seventh({ info, esc, when, qr, social, lockup, grain, duo, L }));
+Object.assign(templates, pen({ info, esc, when, qr, social, grain, duo, lockup, L }));
+Object.assign(templates, world({ info, esc, when, qr, social, grain, lockup, L }));

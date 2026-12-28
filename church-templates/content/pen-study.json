@@ -10,5 +10,6 @@
   "speakerLabel": "Speaker",
   "speaker": "",
   "template": "pen-study",
-  "theme": "Your topic goes here"
+  "theme": "Your topic goes here",
+  "link": "your-link.com"
 }

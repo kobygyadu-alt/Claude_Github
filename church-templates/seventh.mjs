@@ -10,10 +10,12 @@ export const css = `@font-face{font-family:Tight;src:url(fonts/InterTight.ttf);f
 .s7 .sm,.s7.sm{font-weight:500;font-size:30px;line-height:1.3;letter-spacing:0}
 .verse{font:500 45px/1.3 Garamond;letter-spacing:-.005em}.verse b{font-weight:800}
 .verse span{white-space:nowrap}.verse sup{font:700 24px/0 Tight;margin-right:7px;vertical-align:17px}
+.tallinfo{left:72px;top:1240px;width:782px;font-family:Tight;display:grid;grid-template-columns:1.12fr 1fr;gap:34px 36px;color:#16304d}
+.tallinfo em{display:block;font-style:normal;font-weight:600;font-size:32px;color:#a8700a;margin-bottom:6px}.tallinfo b{display:block;font-weight:800;font-size:54px;line-height:1.08;letter-spacing:-.03em}.tallinfo span{font-weight:500;font-size:36px;color:#3d5b7a}
 .hand{font-family:Hand;white-space:nowrap;line-height:.8}`;
 const block = (lines, x, y, w, h, col, gap = .13, extra = '') => `<div class="block" data-block="${w},${h},${gap}" style="left:${x}px;top:${y}px;color:${col};${extra}">${lines.map(l => `<div>${l}</div>`).join('')}</div>`;
 
-export const seventh = ({ esc, when, qr, social, lockup, grain, duo, L }) => {
+export const seventh = ({ info, esc, when, qr, social, lockup, grain, duo, L }) => {
   const lines = c => (c.lines || [c.theme]).map(esc);
   const mark = (tone, style = '') => `<img class="logo" style="${style}" src="assets/logo/legon-sda-primary--${tone}.svg">`;
   const nb = t => esc(t).replace(/ /g, '&nbsp;');
@@ -22,10 +24,8 @@ export const seventh = ({ esc, when, qr, social, lockup, grain, duo, L }) => {
   <svg class="cut" style="left:0;top:0;filter:drop-shadow(-14px 12px 16px #4a350066)" width="1080" height="${H}"><defs><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#d79a1a"/><stop offset=".18" stop-color="#f3bb35"/><stop offset=".62" stop-color="#eeb02a"/><stop offset="1" stop-color="#c98c12"/></linearGradient></defs>
     <path d="M${SEVEN} -10H1090V${H - 230}L${SEVEN + 82} ${H - 320}L${SEVEN} ${H - 230}Z" fill="url(#rb)"/></svg>
   ${mark('denim', tall ? 'top:172px' : '')}${lockup(`left:${SEVEN - 72 - 128}px;top:${tall ? 194 : 54}px;width:128px`, '#2F557F', '#eeb02a')}
-  ${block(lines(c), 72, tall ? 440 : 226, SEVEN - 144, tall ? 790 : 715, '#2F557F', .22)}
-  <div class="s7 verse" data-fit style="${tall ? 'font-size:58px;' : 'font-size:43px;'}left:72px;top:${tall ? 1262 : 1004}px;width:${c.qr && !tall ? 600 : 790}px;height:${tall ? 330 : 240}px;color:#1b2b3d"><p><sup>1</sup><b>${esc(c.day)} ${esc(c.date)}</b></p><p><sup>2</sup><b>${esc(c.time)}</b> ${esc(c.timeNote)}</p><p><sup>3</sup>${esc(c.venue)}, ${esc(c.venueNote)}</p><p><sup>4</sup>${esc(c.scripture)}${when(c.speaker, `, with ${esc(c.speaker)}`)}</p></div>
-  ${tall ? '' : qr(c, `position:absolute;left:${SEVEN - 72 - 176}px;top:1012px;width:176px;height:176px;padding:12px;border:2px solid #2F557F33`)}
-  ${social(c, 'left:64px;right:auto;bottom:${tall ? 300 : 44}px;color:#2F557F')}${grain(.16)}`; };
+  ${block(lines(c), 72, tall ? 440 : 226, SEVEN - 144, tall ? 790 : 760, '#2F557F', .24)}
+  ${tall ? `<div class="tallinfo">${[['Date', c.day, c.date], ['Time', c.time, c.timeNote], ['Venue', c.venue, c.venueNote], ['Text', c.scripture, c.speaker]].map(([l, a, b]) => `<div><em>${l}</em><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>${info(c, { only: true, w: SEVEN - 144, bottom: 270, col: '#2F557F', sub: '#2F557F', line: '#2F557F33' }).replace(esc(c.link || '~'), '')}` : info(c, { w: SEVEN - 144, col: '#16304d', sub: '#3d5b7a', acc: '#a8700a', line: '#2F557F33', right: c.scripture })}${grain(.16)}`; };
   return {
     // Bible Study: the poster is a page of Scripture; the details are its verses; the seventh column is the marker ribbon
     'seven-study': c => study(c, 1350),
@@ -39,17 +39,16 @@ export const seventh = ({ esc, when, qr, social, lockup, grain, duo, L }) => {
   <div class="full" style="left:${SEVEN}px;background:radial-gradient(260px 560px at 0 610px,#fff0c0 0,#ffd98a 30%,#d9905fcc 58%,transparent)"></div>${grain(.34)}
   ${mark('white')}${lockup(`left:${SEVEN - 72 - 138}px;top:52px;width:138px`, '#fff', '#ffd98a', L.service)}
   ${block(['Emmanu'], 72, 252, SEVEN - 144, 240, '#fff')}
-  ${block(['e'], 72, 730, 345, 420, '#ffd98a')}
-  <div class="cut" style="left:446px;top:640px;width:136px;height:450px;border-radius:14px 14px 4px 4px;background:linear-gradient(#fff6da 0,#ffe3a3 12%,#ffd98a 45%,#eebf66 100%)"></div>
-  <div class="cut" style="left:446px;top:626px;width:136px;height:32px;border-radius:50%;background:radial-gradient(#fffdf2,#ffe9b4)"></div>
+  ${block(['e'], 72, 652, 345, 420, '#ffd98a')}
+  <div class="cut" style="left:446px;top:628px;width:136px;height:384px;border-radius:14px 14px 4px 4px;background:linear-gradient(#fff6da 0,#ffe3a3 12%,#ffd98a 45%,#eebf66 100%)"></div>
+  <div class="cut" style="left:446px;top:614px;width:136px;height:32px;border-radius:50%;background:radial-gradient(#fffdf2,#ffe9b4)"></div>
   <div class="cut" style="left:374px;top:402px;width:280px;height:340px;background:radial-gradient(#ffcf6b88,transparent 66%)"></div>
-  <svg class="cut" style="left:454px;top:492px" width="120" height="160" viewBox="0 0 120 160"><defs><radialGradient id="fl" cx=".5" cy=".72" r=".7"><stop offset="0" stop-color="#fffef4"/><stop offset=".42" stop-color="#ffe58c"/><stop offset=".8" stop-color="#ffae35"/><stop offset="1" stop-color="#f28a1c"/></radialGradient></defs><path d="M60 128V152" stroke="#4a2a12" stroke-width="6" stroke-linecap="round"/><path d="M64 4C74 40 96 62 94 94 92 122 78 134 60 134S28 122 28 96C28 66 58 50 64 4Z" fill="url(#fl)"/></svg>
-  <svg class="cut" style="left:0;top:0" width="1080" height="1350" fill="none" stroke="#ffd98a" stroke-width="5" stroke-linecap="round"><path d="M80 446C230 458 420 455 640 449 730 446 800 445 858 439"/><path d="M790 470C788 498 780 520 764 540M764 540l22-7M764 540l3-23"/><path d="M662 842C644 828 628 822 606 824M606 824l21-13M606 824l17 16"/></svg>
+  <svg class="cut" style="left:454px;top:480px" width="120" height="160" viewBox="0 0 120 160"><defs><radialGradient id="fl" cx=".5" cy=".72" r=".7"><stop offset="0" stop-color="#fffef4"/><stop offset=".42" stop-color="#ffe58c"/><stop offset=".8" stop-color="#ffae35"/><stop offset="1" stop-color="#f28a1c"/></radialGradient></defs><path d="M60 128V152" stroke="#4a2a12" stroke-width="6" stroke-linecap="round"/><path d="M64 4C74 40 96 62 94 94 92 122 78 134 60 134S28 122 28 96C28 66 58 50 64 4Z" fill="url(#fl)"/></svg>
+  <svg class="cut" style="left:0;top:0" width="1080" height="1350" fill="none" stroke="#ffd98a" stroke-width="5" stroke-linecap="round"><path d="M80 446C230 458 420 455 640 449 730 446 800 445 858 439"/><path d="M790 470C788 498 780 520 764 540M764 540l22-7M764 540l3-23"/><path d="M662 782C644 768 628 762 606 764M606 764l21-13M606 764l17 16"/></svg>
   <div class="hand" style="left:634px;top:560px;font-size:112px;word-spacing:-.32em;color:#ffd98a">with us</div>
-  <div class="hand" style="left:674px;top:806px;font-size:116px;color:#ffd98a">God</div>
-  <div class="s7 big" style="right:226px;top:1046px;font-size:40px;color:#fff">${esc(c.scripture)}</div>
-  <div class="s7" style="left:72px;top:1120px;width:782px;color:#fff;display:flex;justify-content:space-between"><div><div class="big">${esc(c.day)}, ${esc(c.time)}</div><div class="sm">${esc(c.date)}<br>${esc(c.venue)}, ${esc(c.venueNote)}</div></div><div><div class="big">${esc(c.speaker)}</div><div class="sm">${esc(c.speakerLabel)}</div></div></div>
-  ${social(c, 'left:64px;right:auto;bottom:44px;color:#ffd98a')}${grain(.08)}`,
+  <div class="hand" style="left:674px;top:746px;font-size:116px;color:#ffd98a">God</div>
+  ${when(c.speaker, `<div class="s7" style="left:634px;top:882px;width:236px;color:#fff"><div class="sm" style="color:#ffd98a">${esc(c.speakerLabel)}</div><div class="big" style="white-space:normal;font-size:42px">${esc(c.speaker)}</div></div>`)}
+  ${info(c, { w: SEVEN - 144, sub: '#e0cff0', line: '#ffffff33', right: c.scripture })}${grain(.08)}`,
 
     // Sabbath: six working days stand as pillars; the seventh is left open, full of light
     'seven-sabbath': c => `<style>${css}</style>${duo('ink', '#05080d', '#3f4a57', '#98a4b1', '#e3e8ee')}
@@ -60,10 +59,10 @@ export const seventh = ({ esc, when, qr, social, lockup, grain, duo, L }) => {
   ${mark('white')}
   ${block(lines(c), 72, 208, SEVEN - 144, 400, '#fff')}
   <div class="s7" style="left:74px;top:640px;width:400px;color:#fff"><div class="big">${esc(c.hook)}</div><div class="sm" style="color:#cfdeec">${esc(c.scripture)}</div></div>
-  <img class="cut" src="${c.photo}" style="left:716px;transform:translateX(-50%);bottom:-30px;height:740px;filter:url(#ink) drop-shadow(-16px 14px 26px #081626aa)">
-  <div class="s7" data-fit style="left:74px;top:806px;width:330px;height:172px;color:#fff"><div class="sm" style="color:#f3c34c">${esc(c.speakerLabel)}</div><h2 style="font-weight:700;font-size:46px;line-height:1.12;letter-spacing:-.018em;text-wrap:balance">${esc(c.speaker)}</h2></div>
-  <div class="s7" style="left:74px;top:1030px;width:330px;color:#fff"><div class="big">${esc(c.day)}<br>${esc(c.time)}</div><div class="sm">${esc(c.date)}</div><div class="sm">${esc(c.venue)}, ${esc(c.venueNote)}</div></div>
-  ${social(c, 'left:64px;right:auto;bottom:44px')}${grain(.1)}`,
+  <div class="cut" style="left:0;top:0;width:${SEVEN}px;height:1026px;overflow:hidden"><img class="cut" src="${c.photo}" style="position:absolute;left:716px;transform:translateX(-50%);bottom:-354px;height:740px;filter:url(#ink) drop-shadow(-16px 14px 26px #081626aa)"></div>
+  <div class="cut" style="left:0;top:1026px;width:${SEVEN}px;height:324px;background:#10253d"></div>
+  <div class="s7" data-fit style="left:74px;top:796px;width:330px;height:172px;color:#fff"><div class="sm" style="color:#f3c34c">${esc(c.speakerLabel)}</div><h2 style="font-weight:700;font-size:46px;line-height:1.12;letter-spacing:-.018em;text-wrap:balance">${esc(c.speaker)}</h2></div>
+  ${info(c, { w: SEVEN - 144, line: '#ffffff33', acc: '#f3c34c', right: 'Everyone is welcome' })}${grain(.1)}`,
 
     // Quote: the waves settle until, in the seventh column, they are still
     'seven-still': c => { let p = ''; const N = 46;
@@ -78,6 +77,6 @@ export const seventh = ({ esc, when, qr, social, lockup, grain, duo, L }) => {
   ${mark('white')}
   ${block(lines(c), 72, 330, SEVEN - 144, 640, '#fff', .13)}
   <div class="s7" style="left:74px;top:1000px;width:790px;color:#fff"><div class="big" style="font-size:71px;letter-spacing:-.035em">${esc(c.quote)}</div><div class="sm" style="margin-top:20px;color:#ffd98a;font-weight:700">${esc(c.speaker)}</div></div>
-  ${social(c, 'left:64px;right:auto;bottom:44px')}${grain(.08)}`; },
+  ${info(c, { only: true, w: SEVEN - 144, line: '#ffffff40' })}${grain(.08)}`; },
   };
 };

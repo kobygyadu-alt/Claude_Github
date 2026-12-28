@@ -16,6 +16,11 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - [ ] Motion for status and reels
 - [ ] Print: bleed, colour, paper, distance
 
+## 2026-12-28: The details section
+- **Client feedback:** the date, venue, link, QR and handles looked squeezed in. They were: we designed the picture first and used what was left.
+- **Now:** reserve the bottom quarter from the start. One small label, one bold line, one light line per column; all values start on one line; QR sits beside the venue it opens; handles and link get their own row. Same positions on every design.
+- **Seen in:** the client's six references all label their details and set them in equal columns or a panel.
+
 ## 2026-12-28: Alternatives (The Pen, Small World)
 - **Check for misreadings, not only errors.** Ask: could a church member find this irreverent or hear something we did not mean? The critic caught figures ringed around a candle (reads as a séance), steps climbing to rest (rest as something earned, against Hebrews 4:10) and "Sunday" struck out (a jab at other Christians). All three were redesigned.
 - **A repeatable device beats a one-off picture** for weekly work: ask, mark, answer. Rotate arrow, circle, tick and underline; use strike-outs rarely.

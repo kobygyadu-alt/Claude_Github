@@ -30,6 +30,10 @@ await Promise.all(files.map(async f => {
       while ((e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) && n++ < 60) k.forEach(x => { const small = e.matches('.topic') && x.tagName === 'P'; x.style.fontSize = Math.max(small ? 25 : 18, parseFloat(getComputedStyle(x).fontSize) * (small ? .955 : .975)) + 'px'; });
       if (n >= 60) out.push('text too long: ' + e.innerText.slice(0, 40)); }
     const shrink = (e, bad) => { const k = [...e.querySelectorAll('b,span')]; let n = 0; while (bad() && n++ < 24) k.forEach(x => x.style.fontSize = Math.max(17, parseFloat(getComputedStyle(x).fontSize) * .97) + 'px'); if (bad()) out.push('details too long: ' + e.innerText.slice(0, 40)); };
+    // details section: shrink a cell's wording until it fits its column
+    for (const box of document.querySelectorAll('.info')) { const row = box.querySelector('.row'); if (!row) continue; const k = [...row.querySelectorAll('.cell')], f = parseFloat(getComputedStyle(box).getPropertyValue('--f')), g = parseFloat(getComputedStyle(box).getPropertyValue('--g'));
+      const over = () => row.scrollWidth > row.clientWidth + 1 || k.some(e => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 2), fit = lo => { let z = 1; while (over() && z > lo) { z -= .02; box.style.setProperty('--f', f * z + 'px'); box.style.setProperty('--g', Math.max(22, g * z) + 'px'); } };
+      fit(.8); if (over()) { k.forEach(e => e.classList.add('wraps')); row.style.gridTemplateColumns = row.style.gridTemplateColumns.replaceAll('max-content', '0'); fit(.58); } if (over()) out.push('details too long'); }
     for (const e of document.querySelectorAll('.facts')) shrink(e, () => e.scrollWidth > e.clientWidth + 1);
     for (const e of document.querySelectorAll('.statusfacts')) { let z = 1; while (e.scrollWidth > e.clientWidth + 1 && z > .5) e.style.setProperty('--z', z -= .03); }
     for (const e of document.querySelectorAll('.refbar')) { let z = 33; while (e.scrollWidth > e.clientWidth + 1 && z > 22) e.style.fontSize = --z + 'px'; }

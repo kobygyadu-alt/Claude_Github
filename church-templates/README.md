@@ -12,6 +12,9 @@ Built on the Adventist Creation Grid: words in six columns, the seventh kept for
 
 Each headline line is set to the same width automatically. Two to four lines work best. The thinking behind it is in `.claude/skills/design-studio/`.
 
+## The details section (`info.mjs`)
+Every current design shares it: date, time and venue in labelled columns, the QR code beside the venue, then social handles and the link on their own line. Fields: `day`, `date`, `time`, `timeNote`, `venue`, `venueNote`, `qr`, `link`, `social`. The Seventh Column uses hairlines, The Pen uses capsule labels, Small World uses a floating card. Wording shrinks to fit; keep venue notes under about 30 characters.
+
 ## Alternative systems
 | System | Templates | Idea |
 |---|---|---|

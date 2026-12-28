@@ -1,6 +1,3 @@
-"""Renders the Small World miniature scenes.
-Setup: pip install bpy. Usage: python mini-scenes.py door|group|days|boat out.png 1080 1350 24
-The door scene also needs tex/L.png, a page of Scripture to print inside the Bible."""
 import bpy,sys,math,os
 from mathutils import Vector
 scene,out,W,H,smp=sys.argv[-5],sys.argv[-4],int(sys.argv[-3]),int(sys.argv[-2]),int(sys.argv[-1])
@@ -92,4 +89,6 @@ elif scene=='boat':
         ring=[(mx+mw*math.cos(q*math.pi/3.5+mx)*(1+.18*math.sin(q*2.3+mx)),my+2.2*math.sin(q*math.pi/3.5+mx),-.1) for q in range(7)]; mid=[(mx+(x-mx)*.52,my+(y-my)*.5,mh*(.44+.12*math.sin(k*1.9+mx))) for k,(x,y,z) in enumerate(ring)]
         mesh(ring+mid+[(mx+.3,my,mh)],[(k,(k+1)%7,7+(k+1)%7,7+k) for k in range(7)]+[(7+k,7+(k+1)%7,14) for k in range(7)],mat('mt%d'%int(mh*10),mc,.85))
     light('SUN',(0,0,5),3.2,'#fff0d0',.04,(3,3.4,-3.2)); cam((0,-12.5,2.7),(0,0,1.75),52)
+L_={'door':(42.5,-.071),'group':(58,-.052)}.get(scene)
+if L_: sc.camera.data.lens,sc.camera.data.shift_y=L_
 sc.render.filepath=os.path.abspath(out); bpy.ops.render.render(write_still=True)
