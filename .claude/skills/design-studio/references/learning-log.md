@@ -16,7 +16,12 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - [ ] Motion for status and reels
 - [ ] Print: bleed, colour, paper, distance
 
-## 2026-12-28: Prayer over photographs (`church-templates/prayer.mjs`)
+## 2026-12-28: One look for every event (client correction)
+- Full-strength photo flyers were set aside: the client wants every event to look like the Bible Study series, with the picture faded into the paper at about 44%.
+- Fade the subject, not the whole photo. Tinting everything turned the ivory page green.
+- Look at every cut-out mask. The automatic one chose a ring of light instead of the hands.
+
+## 2026-12-28: Prayer over photographs (`church-templates/prayer.mjs`, not used)
 - The client's backgrounds share one structure: light at top left, hands at bottom right. Words belong on the diagonal between them.
 - Bring photos into a palette through the deep shadows only. Never shift skin.
 - Darken behind text with round, soft shades. A shade with a straight edge shows as a box.

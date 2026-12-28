@@ -6,15 +6,16 @@ from pathlib import Path
 R = Path(__file__).parent; O = R / 'assets/edition'; O.mkdir(parents=True, exist_ok=True); rng = np.random.default_rng(4)
 G = lambda a, x, y=None: cv2.GaussianBlur(a.astype(np.float32), (0, 0), sigmaX=x, sigmaY=y or x)
 unit = lambda a: (a - a.mean()) / a.std()
-for t, H in (('', 2700), ('-status', 3840)):
+for t, H, plain in ((t, H, p) for t, H in (('', 2700), ('-status', 3840)) for p in (False, True)):   # plain: no waves, for use under a faded photo
+    rng = np.random.default_rng(4)
     W = 2160; n = lambda: rng.normal(size=(H, W))
     tex = unit(G(n(), 9, .9)) * 1.5 + unit(G(n(), .9, 7)) * .8 + unit(G(n(), 1.2)) * .8 + unit(G(n(), 160)) * 1.2
     page = np.array([240, 238, 232], np.float32) + tex[..., None]
     w = 255 - cv2.imread(str(R / f'assets/wash/waves{t}.jpg'), 0).astype(np.float32); w = G(w, 7) / 90
-    page -= np.clip(w, 0, 1)[..., None] * np.array([30, 25, 21], np.float32)
+    if not plain: page -= np.clip(w, 0, 1)[..., None] * np.array([30, 25, 21], np.float32)
     x = np.arange(W)[None, :, None] / 2                                                    # the fold, in design pixels
     page += -20 * np.exp(-((x - 26) / 2.6) ** 2) + 9 * np.exp(-((x - 32) / 3) ** 2) - 9 * np.exp(-((x - 39) / 2.5) ** 2) - 7 * np.exp(-np.clip(x - 39, 0, None) / 16) * (x > 39) - 4 * (x < 24)
-    Image.fromarray(page.clip(0, 255).astype(np.uint8)).save(O / f'page{t}.jpg', quality=90)
+    Image.fromarray(page.clip(0, 255).astype(np.uint8)).save(O / f'page{"-plain" if plain else ""}{t}.jpg', quality=90)
 for t, L, tag, base, stitch in [(t, L, *q) for t, L in (('', 1035), ('-status', 1500)) for q in (('', (222, 163, 42), (243, 197, 88)), ('-f3be50', (243, 190, 80), (255, 219, 134)), ('-ac4933', (172, 73, 51), (214, 124, 100)), ('-e3b662', (227, 182, 98), (247, 215, 150)))]:
     rng = np.random.default_rng(4)
     k = 2; w, h = 104 * k, L * k; y, x = np.mgrid[0:h, 0:w].astype(np.float32); u = x / w
