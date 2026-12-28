@@ -88,6 +88,15 @@ export const seventh = ({ info, esc, when, qr, social, lockup, grain, duo, L }) 
   ${c.mid || (c.wash && c.letters) ? lockedHead(c, tall) : `<div class="cut" style="left:72px;top:${tall ? 386 : 194}px;width:${SEVEN - 144}px;display:flex;align-items:baseline;justify-content:space-between;font:500 47px/1 Garamond;letter-spacing:-.012em;color:#16304d;white-space:nowrap"><span>${esc(c.opening)}</span><span style="font:600 28px/1 Tight;letter-spacing:0;color:#8a5600">${esc(c.scripture)}</span></div>`}
   ${details(c, tall)}`; };
   return {
+    // A dark photograph fills the page: headline to the right of the light, speaker lower left, the picture's subject lower right
+    'night-page': c => `<style>${css}</style><img class="cut" src="${c.scene}" style="left:0;top:0;width:1080px;height:1350px">
+  <div class="full" style="background:linear-gradient(#0b0705a8,#0b070566 150px,transparent 250px),linear-gradient(transparent 930px,#0d0806d9 1050px,#0d0806f2 1200px)"></div>
+  <div class="full" style="background:radial-gradient(560px 420px at 690px 430px,#0d080699,transparent)"></div>
+  ${mark('white')}${lockup('left:880px;top:54px;width:128px', '#fff', '#f3b83a', badge(c))}
+  ${block(lines(c), 330, 218, 678, 480, '#fdf5e6', '.16', '', '-.024,-.035,rd:.012,ra:.022')}${tab(c, 218)}
+  <div class="cut" style="left:0;top:560px;width:560px;height:500px">${place({ ...c }, 178, 104, 136, '', '#000 @330,transparent @478')}</div>
+  <div class="cut" style="left:372px;top:716px;width:300px;color:#fff"><div style="font:600 27px/1 Tight;color:#ffd98a;margin-bottom:11px">${esc(c.speakerLabel)}</div><div style="font:800 43px/1.05 Tight;letter-spacing:-.03em;white-space:nowrap">${halves(c.speaker)}</div><div style="font:600 26px/1 Tight;color:#ffd98a;margin-top:17px">${esc(c.scripture)}</div></div>
+  ${info(c, { w: 936, col: '#fff', sub: '#eadfce', acc: '#ffd98a', line: '#ffffff4d', right: c.scripture })}`,
     'panel-page': c => ink2(c, panelPage(c)), 'status-panel-page': c => ink2(c, panelPage(c, true)),
     'headline-layer': c => `<style>${css}.block>div{mix-blend-mode:multiply}.block>div:nth-child(1){color:#0ff}.block>div:nth-child(2){color:#f0f}.block>div:nth-child(3){color:#ff0}</style><div class="full" style="background:#fff"></div>${block(lines(c), 72, 212, SEVEN - 144, c.high || 506, '#000', c.gaps, '', '-.024,-.035,rd:.012,ra:.022')}`,
     'speaker-page': c => ink2(c, speakPage(c)), 'status-speaker-page': c => ink2(c, speakPage(c, true)),
