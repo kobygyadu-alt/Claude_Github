@@ -16,6 +16,10 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - [ ] Motion for status and reels
 - [ ] Print: bleed, colour, paper, distance
 
+## 2026-12-28: Social icons (client correction)
+- **Client feedback:** the icons were too far apart. Icons carry hidden padding, so equal box gaps look wide and uneven.
+- **Now:** space icons by their visible ink, close together, with a slightly larger gap before the handle, and line the first icon up with the text edge above.
+
 ## 2026-12-28: Linking words (client idea)
 - **Client's idea:** shrink "with the" and close the gap between "Begin" and "Word". It improved the poster more than two rounds of surface work.
 - **Rule:** find the two or three words that carry the title and give them the size. Linking words (with, the, of, and) go small, in a contrasting style, in a space the big letters already make: under a g's tail, inside an o, on a d's shoulder.

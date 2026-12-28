@@ -15,8 +15,8 @@ export const infoCss = `
 .info .code img{display:block;width:100%;height:100%}
 .info .base{display:flex;align-items:center;justify-content:space-between;margin-top:26px;padding-top:22px;border-top:2px solid var(--l);height:36px;box-sizing:content-box;font-weight:600;font-size:27px;letter-spacing:0}
 .info .base.alone{margin-top:0}
-.info .base .social{position:static;color:inherit;gap:14px;justify-content:flex-start;margin-left:-8px}
-.info .base .social svg{width:36px;height:36px}.info .base .social b{font:700 29px/1 Tight;letter-spacing:-.01em;margin-left:4px}
+.info .base .social{position:static;color:inherit;gap:3px;justify-content:flex-start;margin-left:-11px}
+.info .base .social svg{width:36px;height:36px}.info .base .social svg:first-child{margin-right:-6px}.info .base .social svg:nth-child(2){margin-right:-3px}.info .base .social b{font:700 29px/1 Tight;letter-spacing:-.015em;margin-left:6px}
 .info .base .right{color:var(--s)}
 .info.pill .cell em{align-self:flex-start;color:var(--c);border:2px solid var(--l);border-radius:99px;padding:6px 17px 8px;font-size:25px;margin:0 0 var(--m,22px)}
 .info.pill .cell+.cell{border-left:0;padding-left:var(--p)}
