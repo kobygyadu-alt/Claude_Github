@@ -18,6 +18,8 @@ A small design team with a written memory. The memory is what makes it improve: 
 ## One church, one look (client's rule)
 Every Legon SDA flyer follows the Bible Study design in `church-templates/edition.mjs`: linen page, church logo top left, event mark top right, thin rule, large headline with the gold tab, stitched ribbon, panel, then date, time and venue. Between events, change only the palette, the event mark, the words and the backdrop picture. A picture goes **very faintly into the paper**, as texture (`fade.py`), with all the information laid over it.
 
+**The topic is where we play.** The layout stays; the topic lettering can be different each time. It must always be one compact, clear block: tight letters, tight lines, no holes, and the small linking word used as part of the idea. Ready-made in `edition.mjs` as `lock`: `ribbon` (the word sits on a ribbon that runs into the bookmark), `stack` (three lines of one width), `pocket` (tucked in). Set `track` to about -0.05.
+
 ## The process
 | Step | Who (`.claude/agents/`) | Leaves behind |
 |---|---|---|

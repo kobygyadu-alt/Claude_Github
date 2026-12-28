@@ -16,6 +16,12 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - [ ] Motion for status and reels
 - [ ] Print: bleed, colour, paper, distance
 
+## 2026-12-28: The topic as one block (client correction)
+- Loose letters and a wide gap beside one line threw the whole layout off balance. Tighten the letters first, then let both lines share one width.
+- Give the linking word a job. For "Pray without ceasing", the ribbon never breaks, so the design says the message.
+- When a letter tail runs into the next line, thread it over the ribbon or change to capitals. Never let words collide.
+- With a speaker, move the faded picture out from behind them and keep it small in the lower corner.
+
 ## 2026-12-28: One look for every event (client correction)
 - Full-strength photo flyers were set aside: the client wants every event to look like the Bible Study series, with the picture faded into the paper at about 44%.
 - Fade the subject, not the whole photo. Tinting everything turned the ivory page green.
