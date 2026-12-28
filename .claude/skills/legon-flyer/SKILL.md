@@ -7,7 +7,7 @@ description: Make a finished Bible Study or Prayer Meeting flyer and WhatsApp st
 
 One command makes everything. The design is already approved, so do not redesign, critique or read the source files.
 
-The **standard** keeps the approved format: header with the event mark, topic, coloured panel for the verse or speaker, date, time and venue with icons, QR code and footer. The topic is one compact group with open space all round it, and Urbanist is used throughout. Reviewers asked for negative space, not a new layout, so never fill the space around the topic or remove parts of the format. Keep the wording short.
+The **standard** keeps the approved format: header with the event mark, topic, coloured panel for the verse or speaker, "When" and "Where" with icons, QR code and footer, all ending on one right edge. The topic is one compact group with open space all round it, and Urbanist is used throughout. Reviewers asked for negative space, not a new layout, so never fill the space around the topic or remove parts of the format. Keep the wording short.
 
 1. Write `church-templates/briefs/private-<yyyy-mm-dd>.json` (copy the shape of `briefs/example.json`):
 
@@ -28,11 +28,12 @@ The **standard** keeps the approved format: header with the event mark, topic, c
 | `fonts` | Leave out for Urbanist throughout. For special occasions: `manrope`, `canela`, `instrument` or `ivy` |
 | `topic` | Leave out. `ribbon` or `stack` gives the earlier, larger topic treatments |
 | `backdrop` | Optional picture, faded very lightly into the paper. Best with one clear subject, such as praying hands |
+| `accentWord` | Optional: a word from the topic that the verse repeats, shown in gold in the verse, e.g. `"Word"` in John 1:1. No-speaker flyers only; leave out unless the echo is real |
 | `partner` | Optional: "Jointly with ..." |
 
 2. Run `python3 church-templates/flyer.py church-templates/briefs/private-<yyyy-mm-dd>.json`
 3. Read the report, then look at the **preview image only**. Fix the brief and rerun if something is wrong.
-4. Send the user the two finished files from `output/finished/` with a two-line message.
+4. Send the user the two finished files from `output/finished/` with a two-line message. The join link is not printed on the flyer, so include a caption with the link in it.
 
 ## File names
 Every finished flyer is named `<yyyy-mm-dd>_<Event>_<Topic>_<Feed or Status>.jpg`, for example `2027-01-03_Bible-Study_Begin-with-the-Word_Feed.jpg`. The command does this. Use the same format for anything made by hand; add `_Option-<Name>` at the end only when sending several choices. Never send files with working names such as `private-...`.

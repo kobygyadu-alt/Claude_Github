@@ -129,7 +129,7 @@ if not CLASSIC:
         q = subprocess.run([sys.executable, 'fade.py', str(pic.resolve()), c['backdrop'], '--tint', tint, *(['--corner', '.37'] if people else ['--y', '.7'])], capture_output=True, text=True)
         if q.returncode: sys.exit('FADE FAILED\n' + q.stderr[-600:])
         c['waves'] = bool(people)
-    c.update(event=event, lock=b.get('topic', '' if AIR else 'auto'), air=AIR, scale=4, **({} if AIR else {'track': -.05}))
+    c.update(event=event, lock=b.get('topic', '' if AIR else 'auto'), air=AIR, scale=4, accentWord=b.get('accentWord', ''), **({} if AIR else {'track': -.05}))
     c.update(speakers=people, out=slug, palette=pal, lines=b['headline']); name = write(slug, c)
     env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip())
     p = subprocess.run(['node', 'edition.mjs', f'content/{name}.json', b.get('fonts', 'one' if AIR else 'manrope')] if EDITION else ['node', 'simple.mjs', f'content/{name}.json'], capture_output=True, text=True, env=env, timeout=180)
