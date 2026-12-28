@@ -95,6 +95,7 @@ if len(b['headline']) > 3: sys.exit('Use one to three headline lines.')
 CLASSIC = b.get('layout') in ('behind', 'tucked', 'byline', 'prints')                    # these layouts keep the earlier style
 if CLASSIC: n_people = len(b.get('speakers', [])); letters, spot = headline(b['headline'], b.get('tab', ''), n_people > 1 or (n_people == 1 and b.get('layout', 'behind') in ('behind', 'panel')))
 else: letters, spot = '', None
+EDITION = b.get('layout') == 'edition' or 'fonts' in b or 'topic' in b                       # the big-headline style; everything else uses the simple style
 d = datetime.date.fromisoformat(b['date'])
 if d < datetime.date.today(): notes.append('⚠ the date has already passed')
 link = b.get('link', ''); qr = ''
@@ -103,6 +104,8 @@ verse = b.get('verse', ''); first = verse.split('\n')[0].rstrip(',;:. ')
 c = dict(lines=b['headline'], letters=letters, tab='assets/page/tab.webp', mid=b.get('tab', ''), wash=b.get('background', 'waves'), qr=qr, link=re.sub(r'^https?://', '', link),
          scripture=b['scripture'], opening=verse, study=b.get('study', b['scripture']), snippet=b.get('snippet', first + '…' if first else ''), partner=b.get('partner', ''),
          day=d.strftime('%A'), date=f'{d.day} {d.strftime("%B %Y")}', time=b['time'], timeNote=b.get('timeNote', 'Ghana time'), venue=b['venue'], venueNote=b.get('venueNote', ''), social=b.get('social', '@LegonSDA'))
+topic = b.get('title') or ' '.join(w for w in [*b['headline'][:-1], b.get('tab', ''), b['headline'][-1]] if w)
+c.update(title=topic, subtitle=b.get('subtitle', ''))
 if spot: c['tabAt'] = spot
 people = b.get('speakers', []); layout = b.get('layout')
 for s in people:
@@ -111,7 +114,7 @@ for s in people:
     s.setdefault('role', 'Speaker')
 if len(people) > 3: sys.exit('Three speakers at most. Make one main flyer and a separate post for each person.')
 if not CLASSIC:
-    layout = 'panel' if len(people) == 1 else 'cards' if people else 'no speaker'
+    layout = 'edition' if EDITION else 'simple'
     for s in people:
         if s['photo'].endswith('placeholder.svg'): s['photo'] = ''
         elif s['body'] < 1.45 and len(people) == 1: notes.append('⚠ photo is cropped very close: ask for one showing the shoulders')
@@ -129,7 +132,7 @@ if not CLASSIC:
     c.update(event=event, lock=b.get('topic', 'auto'), track=-.05)
     c.update(speakers=people, out=slug, palette=pal, lines=b['headline']); name = write(slug, c)
     env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip())
-    p = subprocess.run(['node', 'edition.mjs', f'content/{name}.json', b.get('fonts', 'manrope')], capture_output=True, text=True, env=env, timeout=60)
+    p = subprocess.run(['node', 'edition.mjs', f'content/{name}.json', b.get('fonts', 'manrope')] if EDITION else ['node', 'simple.mjs', f'content/{name}.json'], capture_output=True, text=True, env=env, timeout=180)
     if p.returncode: sys.exit('BUILD FAILED\n' + p.stderr[-900:])
     notes.extend(l for l in p.stdout.splitlines() if '⚠' in l)
 elif len(people) > 1: layout = layout if layout in ('prints', 'cards') else 'cards'; c.update(layout=layout, speakers=people); t = 'panel-page'
@@ -149,7 +152,6 @@ if link:
     if not ok: notes.append('⚠ QR code did not scan')
 for x in ('-ink.png',): Path(f'output/{slug}{x}').unlink(missing_ok=True)
 # ── finished files are named so they sort by date and say what they are: 2027-01-03_Bible-Study_Begin-with-the-Word_Feed.jpg
-topic = b.get('title') or ' '.join([*b['headline'][:-1], b.get('tab', ''), b['headline'][-1]])
 part = lambda s: '-'.join(re.findall(r'\w+', re.sub(r"['’]", '', s)))
 kind = {'prayer': 'Prayer-Meeting', 'service': 'Prayer-Service'}.get(b.get('event'), 'Bible-Study')
 Path('output/finished').mkdir(exist_ok=True); final = [f'output/finished/{d:%Y-%m-%d}_{kind}_{part(topic)}_{size}.jpg' for size in ('Feed', 'Status')]
