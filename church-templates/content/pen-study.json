@@ -1,0 +1,14 @@
+{
+  "day": "Weekday",
+  "date": "00 Month",
+  "time": "0:00 PM",
+  "timeNote": "Ghana time",
+  "venue": "Venue name",
+  "venueNote": "landmark",
+  "scripture": "Scripture 0:00",
+  "social": "@LegonSDA",
+  "speakerLabel": "Speaker",
+  "speaker": "",
+  "template": "pen-study",
+  "theme": "Your topic goes here"
+}

@@ -12,6 +12,14 @@ Built on the Adventist Creation Grid: words in six columns, the seventh kept for
 
 Each headline line is set to the same width automatically. Two to four lines work best. The thinking behind it is in `.claude/skills/design-studio/`.
 
+## Alternative systems
+| System | Templates | Idea |
+|---|---|---|
+| **The Pen** (`pen.mjs`) | `pen-study`, `pen-emmanuel`, `pen-sabbath`, `pen-still` | Bold type and real people, with one handwritten mark that makes the point |
+| **Small World** (`world.mjs`) | `world-study`, `world-emmanuel`, `world-sabbath`, `world-still` | Miniature 3D scenes (`mini-scenes.py`) with tiny figures and lots of space |
+
+`pen-study` and `pen-emmanuel` need the licensed photos in `assets/stock/`.
+
 ## Earlier sets
 
 Eight ready-to-fill designs for Legon Seventh-day Adventist Church, 1080 × 1350 (exported at double size, 2160 × 2700).

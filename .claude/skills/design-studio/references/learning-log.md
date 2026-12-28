@@ -16,6 +16,12 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - [ ] Motion for status and reels
 - [ ] Print: bleed, colour, paper, distance
 
+## 2026-12-28: Alternatives (The Pen, Small World)
+- **Check for misreadings, not only errors.** Ask: could a church member find this irreverent or hear something we did not mean? The critic caught figures ringed around a candle (reads as a séance), steps climbing to rest (rest as something earned, against Hebrews 4:10) and "Sunday" struck out (a jab at other Christians). All three were redesigned.
+- **A repeatable device beats a one-off picture** for weekly work: ask, mark, answer. Rotate arrow, circle, tick and underline; use strike-outs rarely.
+- **Look inside the text for the image.** Psalm 46 has mountains falling into the sea, so the boat sits beneath mountains.
+- **Scores before revision:** Pen 6 to 7.5, Small World 5.5 to 7.5.
+
 ## 2026-12-28: Study 1
 - **Studied:** sixteen client references (`reference-study.md`); Müller-Brockmann, Scher, Vignelli, Albers, Butterick; 2026 to 2027 trends; the Adventist Creation Grid.
 - **Changed:** ideas before effects. Built the "seventh column" set on the Creation Grid, with one typeface family, two or three sizes and no stock pictures.

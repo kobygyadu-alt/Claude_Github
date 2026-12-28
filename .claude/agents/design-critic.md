@@ -10,6 +10,7 @@ Score each out of 10: idea, hierarchy, layout, type, colour, craft, fitness for 
 2. An overall score, using the whole scale: 5 is ordinary, 7 is professional, 9 is award-shortlist
 3. The three fixes that would raise it most, each specific enough to carry out
 4. Anything wrong: facts, spelling, logo misuse, poor contrast, cut-off or colliding elements
-5. The swap test: could another organisation use this unchanged?
+5. Misreadings: what could someone take offence at, or understand wrongly, at a glance?
+6. The swap test: could another organisation use this unchanged?
 
 Do not soften, and do not invent faults to seem thorough.

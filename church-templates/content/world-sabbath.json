@@ -1,0 +1,18 @@
+{
+  "day": "Saturday",
+  "date": "00 Month",
+  "time": "0:00 AM",
+  "timeNote": "Ghana time",
+  "venue": "Venue name",
+  "venueNote": "landmark",
+  "scripture": "Hebrews 4:9–11",
+  "social": "@LegonSDA",
+  "speakerLabel": "Speaker",
+  "speaker": "Speaker’s Name",
+  "template": "world-sabbath",
+  "lines": [
+    "Six days.",
+    "Then rest."
+  ],
+  "hook": "Sabbath worship"
+}
