@@ -1,5 +1,6 @@
 // Layouts for Legon Seventh-day Adventist Church. Each function returns the layers of one 1080 x 1350 design.
 import fs from 'fs';
+import { seventh } from './seventh.mjs';
 const L = JSON.parse(fs.readFileSync(new URL('./assets/lettering.json', import.meta.url)));
 // Any denim design can be recoloured with "colour": every blue moves to the new hue, while gold, white and the logo stay as they are
 export const COLOURS = { amethyst: [271, 1.08, 1], nile: [186, 1.8, .74], miracle: [335, 1.24, .93] };
@@ -417,3 +418,5 @@ export const templates = {
   <div class="box" data-fit style="left:60px;top:1070px;width:860px;height:140px;color:#fff"><h2 style="font-size:52px">${esc(c.speaker)}</h2><p style="font-size:28px">${esc(c.theme)}${when(c.date, ` &nbsp;·&nbsp; ${esc(c.date)}`)}</p></div>
   ${contact(c, 'left:60px;right:60px;bottom:56px;color:#fff;justify-content:flex-start')}${grain(.12)}`,
 };
+
+Object.assign(templates, seventh({ esc, when, qr, social, lockup, grain, duo, L }));

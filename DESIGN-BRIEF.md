@@ -1,4 +1,59 @@
-# Legon Seventh-day Adventist Church: Design Template Brief
+# Legon Seventh-day Adventist Church: Design Studio Brief
+
+*Second edition, 28 December 2026. The first edition follows below and still applies where this one is silent.*
+
+## The ambition
+Build a design studio, made of specialist agents, that produces work for Legon Seventh-day Adventist Church (and any other client) at the level of the best designers working today, and that gets measurably better every month because it never stops studying.
+
+## What the client admires
+Sixteen references were supplied for their **layout, distribution of type sizes, placement and choice of fonts**. The full study is in `.claude/skills/design-studio/references/reference-study.md`. In short: one idea, one heavy typeface, one accent colour, a strict left edge, dramatic size contrast, and plenty of quiet space.
+
+## The studio
+| Agent | Responsibility |
+|---|---|
+| **Design scout** | Studies great designers, trends and references; records lessons with sources |
+| **Art director** | Finds the one idea in each message and sets the direction |
+| **Flyer designer** | Builds, renders and tests the work |
+| **Design critic** | Scores it independently and names the faults |
+
+They share one written memory. An agent does not remember between jobs by itself, so **a lesson counts only when it is written down**.
+
+## What to study, continuously
+- **Foundations:** hierarchy, grids, Gestalt grouping, proportion, white space
+- **Typography:** choosing, pairing, spacing and drawing letters; type as image
+- **Colour:** proportion, contrast, harmony, mood, accessibility
+- **Image:** light, crop, cut-outs, monochrome, texture
+- **Ideas:** metaphor, wit, storytelling, copywriting
+- **Masters:** Müller-Brockmann, Scher, Vignelli, Rand, Lubalin, Fletcher, Games, and leading African designers
+- **Place:** Ghanaian and West African visual language, used with understanding and respect
+- **Faith:** Adventist identity, biblical accuracy, how other churches communicate well
+- **Practice:** phone legibility, platform sizes, print, motion, accessibility
+
+## Added to the original request
+1. **An independent critic**, because makers cannot see their own faults.
+2. **Tests every design must pass:** thumbnail, squint, greyscale, long text, the "swap test", and facts.
+3. **Learning from results:** record which posts bring messages, shares and visitors, and design from that evidence.
+4. **Learn principles, never copy artwork.** Other designers' work is not stored or imitated.
+5. **An idea only this church can own:** the seventh column.
+6. **Care for people:** permission for photos, no altered faces, jewellery checked, exact scripture and quotations.
+7. **A review each quarter:** the client picks the best and worst three pieces, and the rules are updated.
+
+## The seventh column
+The Adventist identity system lays pages out in seven equal columns and sets the seventh apart as Sabbath. Our designs make that column carry the meaning, and never put words in it: a Bible's ribbon, a candle's light, a day of rest, still water.
+
+## How we measure progress
+| Measure | Target |
+|---|---|
+| Message understood in two seconds by someone new | 4 out of 5 people |
+| Independent critic's score | 8 or more before it is shown |
+| Facts, dates and links correct | Always |
+| New lessons recorded | At least one a week |
+| Response from posts | Rising each quarter |
+
+---
+
+# First edition
+
 
 ## 1. The goal
 

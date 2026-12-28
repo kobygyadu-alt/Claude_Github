@@ -1,5 +1,19 @@
 # Church design templates
 
+## Current system: the seventh column (`seventh.mjs`)
+Built on the Adventist Creation Grid: words in six columns, the seventh kept for Sabbath and never given text.
+
+| Template | Idea | Edit |
+|---|---|---|
+| `seven-study`, `status-seven-study` | A page of Scripture with its marker ribbon; details set as verses | `lines` (headline, one entry per line) |
+| `seven-sabbath` | Six working days, then an open column of light | `lines`, speaker, photo |
+| `seven-emmanuel` | Emmanu ("with us") + el ("God"), the l a lit candle | Details only: the artwork belongs to this theme |
+| `seven-still` | Waves that settle in the seventh column | `lines`, `quote`, `speaker` |
+
+Each headline line is set to the same width automatically. Two to four lines work best. The thinking behind it is in `.claude/skills/design-studio/`.
+
+## Earlier sets
+
 Eight ready-to-fill designs for Legon Seventh-day Adventist Church, 1080 × 1350 (exported at double size, 2160 × 2700).
 
 | | With speaker photo | Name only |

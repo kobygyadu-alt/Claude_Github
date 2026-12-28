@@ -1,0 +1,83 @@
+// THE SEVENTH COLUMN: a layout system on the Adventist "Creation Grid".
+// The page is seven equal columns. Words live in the first six. The seventh is Sabbath: always different, never any text.
+// In each design the seventh column carries the idea: a ribbon, a light, a rest, a stillness.
+export const COL = 1080 / 7, SEVEN = COL * 6;
+export const css = `@font-face{font-family:Tight;src:url(fonts/InterTight.ttf);font-weight:100 900}
+@font-face{font-family:Hand;src:url(fonts/ReenieBeanie.ttf)}
+.s7{font-family:Tight;letter-spacing:-.012em}
+.block{position:absolute}.block>div{position:absolute;left:0;top:0;white-space:nowrap;font:800 200px/1 Tight;letter-spacing:-.035em}
+.s7 .big,.s7.big{white-space:nowrap;font-weight:700;font-size:46px;line-height:1.12;letter-spacing:-.018em}
+.s7 .sm,.s7.sm{font-weight:500;font-size:30px;line-height:1.3;letter-spacing:0}
+.verse{font:500 45px/1.3 Garamond;letter-spacing:-.005em}.verse b{font-weight:800}
+.verse span{white-space:nowrap}.verse sup{font:700 24px/0 Tight;margin-right:7px;vertical-align:17px}
+.hand{font-family:Hand;white-space:nowrap;line-height:.8}`;
+const block = (lines, x, y, w, h, col, gap = .13, extra = '') => `<div class="block" data-block="${w},${h},${gap}" style="left:${x}px;top:${y}px;color:${col};${extra}">${lines.map(l => `<div>${l}</div>`).join('')}</div>`;
+
+export const seventh = ({ esc, when, qr, social, lockup, grain, duo, L }) => {
+  const lines = c => (c.lines || [c.theme]).map(esc);
+  const mark = (tone, style = '') => `<img class="logo" style="${style}" src="assets/logo/legon-sda-primary--${tone}.svg">`;
+  const nb = t => esc(t).replace(/ /g, '&nbsp;');
+  const study = (c, H) => { const tall = H > 1400; return `<style>${css}${tall ? 'body{height:1920px}' : ''}</style>
+  <div class="full" style="background:#f4f1ea url(assets/paper.jpg) center/cover;background-blend-mode:multiply"></div>
+  <svg class="cut" style="left:0;top:0;filter:drop-shadow(-14px 12px 16px #4a350066)" width="1080" height="${H}"><defs><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#d79a1a"/><stop offset=".18" stop-color="#f3bb35"/><stop offset=".62" stop-color="#eeb02a"/><stop offset="1" stop-color="#c98c12"/></linearGradient></defs>
+    <path d="M${SEVEN} -10H1090V${H - 230}L${SEVEN + 82} ${H - 320}L${SEVEN} ${H - 230}Z" fill="url(#rb)"/></svg>
+  ${mark('denim', tall ? 'top:172px' : '')}${lockup(`left:${SEVEN - 72 - 128}px;top:${tall ? 194 : 54}px;width:128px`, '#2F557F', '#eeb02a')}
+  ${block(lines(c), 72, tall ? 440 : 226, SEVEN - 144, tall ? 790 : 715, '#2F557F', .22)}
+  <div class="s7 verse" data-fit style="${tall ? 'font-size:58px;' : 'font-size:43px;'}left:72px;top:${tall ? 1262 : 1004}px;width:${c.qr && !tall ? 600 : 790}px;height:${tall ? 330 : 240}px;color:#1b2b3d"><p><sup>1</sup><b>${esc(c.day)} ${esc(c.date)}</b></p><p><sup>2</sup><b>${esc(c.time)}</b> ${esc(c.timeNote)}</p><p><sup>3</sup>${esc(c.venue)}, ${esc(c.venueNote)}</p><p><sup>4</sup>${esc(c.scripture)}${when(c.speaker, `, with ${esc(c.speaker)}`)}</p></div>
+  ${tall ? '' : qr(c, `position:absolute;left:${SEVEN - 72 - 176}px;top:1012px;width:176px;height:176px;padding:12px;border:2px solid #2F557F33`)}
+  ${social(c, 'left:64px;right:auto;bottom:${tall ? 300 : 44}px;color:#2F557F')}${grain(.16)}`; };
+  return {
+    // Bible Study: the poster is a page of Scripture; the details are its verses; the seventh column is the marker ribbon
+    'seven-study': c => study(c, 1350),
+    'status-seven-study': c => study(c, 1920),
+
+    // Prayer: Emmanu-el. In Hebrew "immanu" is "with us" and "El" is "God"; the l is the candle that lights the page
+    'seven-emmanuel': c => `<style>${css}</style>
+  <div class="full" style="background:#2b1144"></div>
+  <div class="full" style="background:radial-gradient(520px 620px at 505px 640px,#c98a4a 0,#8a4a86aa 26%,#58308366 55%,transparent 78%)"></div>
+  <div class="full" style="left:${SEVEN}px;background:#6d3f97"></div>
+  <div class="full" style="left:${SEVEN}px;background:radial-gradient(260px 560px at 0 610px,#fff0c0 0,#ffd98a 30%,#d9905fcc 58%,transparent)"></div>${grain(.34)}
+  ${mark('white')}${lockup(`left:${SEVEN - 72 - 138}px;top:52px;width:138px`, '#fff', '#ffd98a', L.service)}
+  ${block(['Emmanu'], 72, 252, SEVEN - 144, 240, '#fff')}
+  ${block(['e'], 72, 730, 345, 420, '#ffd98a')}
+  <div class="cut" style="left:446px;top:640px;width:136px;height:450px;border-radius:14px 14px 4px 4px;background:linear-gradient(#fff6da 0,#ffe3a3 12%,#ffd98a 45%,#eebf66 100%)"></div>
+  <div class="cut" style="left:446px;top:626px;width:136px;height:32px;border-radius:50%;background:radial-gradient(#fffdf2,#ffe9b4)"></div>
+  <div class="cut" style="left:374px;top:402px;width:280px;height:340px;background:radial-gradient(#ffcf6b88,transparent 66%)"></div>
+  <svg class="cut" style="left:454px;top:492px" width="120" height="160" viewBox="0 0 120 160"><defs><radialGradient id="fl" cx=".5" cy=".72" r=".7"><stop offset="0" stop-color="#fffef4"/><stop offset=".42" stop-color="#ffe58c"/><stop offset=".8" stop-color="#ffae35"/><stop offset="1" stop-color="#f28a1c"/></radialGradient></defs><path d="M60 128V152" stroke="#4a2a12" stroke-width="6" stroke-linecap="round"/><path d="M64 4C74 40 96 62 94 94 92 122 78 134 60 134S28 122 28 96C28 66 58 50 64 4Z" fill="url(#fl)"/></svg>
+  <svg class="cut" style="left:0;top:0" width="1080" height="1350" fill="none" stroke="#ffd98a" stroke-width="5" stroke-linecap="round"><path d="M80 446C230 458 420 455 640 449 730 446 800 445 858 439"/><path d="M790 470C788 498 780 520 764 540M764 540l22-7M764 540l3-23"/><path d="M662 842C644 828 628 822 606 824M606 824l21-13M606 824l17 16"/></svg>
+  <div class="hand" style="left:634px;top:560px;font-size:112px;word-spacing:-.32em;color:#ffd98a">with us</div>
+  <div class="hand" style="left:674px;top:806px;font-size:116px;color:#ffd98a">God</div>
+  <div class="s7 big" style="right:226px;top:1046px;font-size:40px;color:#fff">${esc(c.scripture)}</div>
+  <div class="s7" style="left:72px;top:1120px;width:782px;color:#fff;display:flex;justify-content:space-between"><div><div class="big">${esc(c.day)}, ${esc(c.time)}</div><div class="sm">${esc(c.date)}<br>${esc(c.venue)}, ${esc(c.venueNote)}</div></div><div><div class="big">${esc(c.speaker)}</div><div class="sm">${esc(c.speakerLabel)}</div></div></div>
+  ${social(c, 'left:64px;right:auto;bottom:44px;color:#ffd98a')}${grain(.08)}`,
+
+    // Sabbath: six working days stand as pillars; the seventh is left open, full of light
+    'seven-sabbath': c => `<style>${css}</style>${duo('ink', '#05080d', '#3f4a57', '#98a4b1', '#e3e8ee')}
+  <div class="full" style="background:#dfe8f1"></div>
+  ${[0, 1, 2, 3, 4, 5].map(i => `<div class="cut" style="left:${i * COL}px;top:0;width:${COL + 1}px;height:1350px;background:linear-gradient(90deg,#ffffff1f,transparent 14%,transparent 84%,#0c1c2e55),linear-gradient(${['#1d3a5a', '#234569', '#2a4f77', '#2f5782', '#355f8c', '#3b6795'][i]},${['#0f2238', '#142b46', '#193453', '#1f3e61', '#26496f', '#2e557f'][i]})"></div>`).join('')}
+  <div class="full" style="left:${SEVEN}px;background:linear-gradient(#fff,#ffe9b0 42%,#f3bb35)"></div>
+  <div class="full" style="background:radial-gradient(560px 900px at ${SEVEN + 40}px 620px,#ffe6a455,transparent)"></div>${grain(.3)}
+  ${mark('white')}
+  ${block(lines(c), 72, 208, SEVEN - 144, 400, '#fff')}
+  <div class="s7" style="left:74px;top:640px;width:400px;color:#fff"><div class="big">${esc(c.hook)}</div><div class="sm" style="color:#cfdeec">${esc(c.scripture)}</div></div>
+  <img class="cut" src="${c.photo}" style="left:716px;transform:translateX(-50%);bottom:-30px;height:740px;filter:url(#ink) drop-shadow(-16px 14px 26px #081626aa)">
+  <div class="s7" data-fit style="left:74px;top:806px;width:330px;height:172px;color:#fff"><div class="sm" style="color:#f3c34c">${esc(c.speakerLabel)}</div><h2 style="font-weight:700;font-size:46px;line-height:1.12;letter-spacing:-.018em;text-wrap:balance">${esc(c.speaker)}</h2></div>
+  <div class="s7" style="left:74px;top:1030px;width:330px;color:#fff"><div class="big">${esc(c.day)}<br>${esc(c.time)}</div><div class="sm">${esc(c.date)}</div><div class="sm">${esc(c.venue)}, ${esc(c.venueNote)}</div></div>
+  ${social(c, 'left:64px;right:auto;bottom:44px')}${grain(.1)}`,
+
+    // Quote: the waves settle until, in the seventh column, they are still
+    'seven-still': c => { let p = ''; const N = 46;
+      for (let i = 0; i < N; i++) { const y0 = -10 + i * 30.5; let d = '';
+        for (let x = -10; x <= 1090; x += 10) { const t = Math.max(0, 1 - x / SEVEN), a = Math.pow(t, 1.25) * 104; d += `${d ? 'L' : 'M'}${x} ${(y0 + a * (Math.sin(x / 92 + i * .33) * .62 + Math.sin(x / 41 - i * .21) * .3 + Math.sin(x / 210 + i * .11) * .5)).toFixed(1)}`; }
+        p += `<path d="${d}"/>`; }
+      return `<style>${css}</style>
+  <div class="full" style="background:#2F557F"></div><div class="full" style="background:radial-gradient(70% 60% at 30% 45%,#1c3a5c,transparent)"></div>
+  <svg class="cut" style="left:0;top:0;mask:linear-gradient(#000,#000),radial-gradient(340px 130px at 240px 100px,#000 70%,transparent),radial-gradient(330px 60px at 210px 1286px,#000 65%,transparent),radial-gradient(560px 105px at 460px 1082px,#000 72%,transparent),radial-gradient(500px 190px at 463px 446px,#000 72%,transparent);mask-composite:exclude,add,add,add" width="1080" height="1350" fill="none" stroke="#a9c8e6" stroke-opacity=".5" stroke-width="2.4">${p}</svg>
+  <div class="full" style="left:${SEVEN}px;background:#f4f1ea"></div>
+  <svg class="cut" style="left:0;top:0;clip-path:inset(0 0 0 ${SEVEN}px)" width="1080" height="1350" fill="none" stroke="#2F557F" stroke-opacity=".5" stroke-width="2.4">${p}</svg>${grain(.26)}
+  ${mark('white')}
+  ${block(lines(c), 72, 330, SEVEN - 144, 640, '#fff', .13)}
+  <div class="s7" style="left:74px;top:1000px;width:790px;color:#fff"><div class="big" style="font-size:71px;letter-spacing:-.035em">${esc(c.quote)}</div><div class="sm" style="margin-top:20px;color:#ffd98a;font-weight:700">${esc(c.speaker)}</div></div>
+  ${social(c, 'left:64px;right:auto;bottom:44px')}${grain(.08)}`; },
+  };
+};

@@ -18,6 +18,13 @@ await Promise.all(files.map(async f => {
   const warn = await page.evaluate(async () => {
     await document.fonts.ready; const out = [];
     for (const e of document.querySelectorAll('[data-w]')) { const r = document.createRange(); r.selectNodeContents(e); e.style.fontSize = 200 * e.dataset.w / e.offsetWidth + 'px'; }
+    // headline blocks: every line is set to the same measure and aligned by its ink, not its box
+    const cv = document.createElement('canvas').getContext('2d');
+    for (const b of document.querySelectorAll('[data-block]')) { const [W, H, gap] = b.dataset.block.split(',').map(Number), F = 200;
+      const m = [...b.children].map(e => { cv.font = `800 ${F}px Tight`; cv.letterSpacing = -.035 * F + 'px'; const t = cv.measureText(e.textContent); return { e, l: -t.actualBoundingBoxLeft, w: t.actualBoundingBoxRight + t.actualBoundingBoxLeft, a: t.actualBoundingBoxAscent, base: 0 }; });
+      const k = m.map(x => W / x.w), sizes = k.slice().sort((a, b) => a - b), cap = sizes[0] * 2.1; let s = k.map(v => Math.min(v, cap));
+      const tall = () => m.reduce((h, x, i) => h + x.a * s[i] + (i ? gap * 200 : 0), 0); const g = (m.length - 1) * gap * 200, r = Math.min(1, (H - g) / (tall() - g)); s = s.map(v => v * r);
+      let y = 0; m.forEach((x, i) => { y += (i ? gap * 200 : 0) + x.a * s[i]; const fs = F * s[i]; x.e.style.fontSize = fs + 'px'; const box = x.e.getBoundingClientRect(), par = b.getBoundingClientRect(); const span = document.createElement('i'); span.style.cssText = 'display:inline-block;width:0;height:0'; x.e.append(span); const baseline = span.getBoundingClientRect().bottom - box.top; span.remove(); x.e.style.transform = `translate(${-x.l * s[i]}px,${y - baseline}px)`; }); }
     // shrink wording until it fits its box, so long themes and names still work
     for (const e of document.querySelectorAll('[data-fit]')) { const k = [...e.querySelectorAll('h2,p:not(.sub)')]; let n = 0;
       while ((e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) && n++ < 60) k.forEach(x => { const small = e.matches('.topic') && x.tagName === 'P'; x.style.fontSize = Math.max(small ? 25 : 18, parseFloat(getComputedStyle(x).fontSize) * (small ? .955 : .975)) + 'px'; });
