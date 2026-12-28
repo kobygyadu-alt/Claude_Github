@@ -19,6 +19,7 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 ## 2026-12-28: Page washes (client idea)
 - **Client's idea:** a soft blue texture rising from the foot of the page. It adds depth, frames the headline and separates the details without a box.
 - **Give the texture a meaning:** streaks as light in darkness (John 1:5), waves as the Word going out.
+- **Strength (client correction):** 62% competed with the words; 34% gives depth without being noticed. Test three or four strengths side by side and choose the quietest one that still does its job.
 - **Rules:** palest at the top, deepest at the foot; calmer behind small text; never over the ribbon, photo, tab or logo; darken small labels and check at least 4.5:1.
 - **Look at the final render before sending it.** A last-minute fix drew a box over the logo and was sent unchecked. Never put a change and its delivery in the same step.
 - **Draw textures, do not borrow them.** Found images are small and their owner unknown; code gives full size and clear rights.
