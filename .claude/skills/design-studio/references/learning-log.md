@@ -16,6 +16,10 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - [ ] Motion for status and reels
 - [ ] Print: bleed, colour, paper, distance
 
+## 2026-12-28: The Edition (client revision, now the Bible Study standard)
+- **Client's changes:** deeper navy, page fold, stitched ribbon, small capitals with icons, "Scan to join". Structure and detail made it feel finished, not more decoration.
+- **Fonts:** Manrope chosen over five pairings because it reads best on a phone. High-contrast serifs suit special occasions, with a sturdy sans for the details.
+
 ## 2026-12-28: Page washes (client idea)
 - **Client's idea:** a soft blue texture rising from the foot of the page. It adds depth, frames the headline and separates the details without a box.
 - **Give the texture a meaning:** streaks as light in darkness (John 1:5), waves as the Word going out.

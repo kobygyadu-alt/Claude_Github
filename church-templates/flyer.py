@@ -91,7 +91,9 @@ if isinstance(b['headline'], str): b['headline'] = [b['headline']]
 if len(b['headline']) == 1 and ' ' in b['headline'][0]:                              # one long line is shallow: stack it
     w = b['headline'][0].split(); i = min(range(1, len(w)), key=lambda i: abs(len(' '.join(w[:i])) - len(' '.join(w[i:])))); b['headline'] = [' '.join(w[:i]), ' '.join(w[i:])]
 if len(b['headline']) > 3: sys.exit('Use one to three headline lines.')
-n_people = len(b.get('speakers', [])); letters, spot = headline(b['headline'], b.get('tab', ''), n_people > 1 or (n_people == 1 and b.get('layout', 'behind') in ('behind', 'panel')))
+CLASSIC = b.get('layout') in ('behind', 'tucked', 'byline', 'prints')                    # these layouts keep the earlier style
+if CLASSIC: n_people = len(b.get('speakers', [])); letters, spot = headline(b['headline'], b.get('tab', ''), n_people > 1 or (n_people == 1 and b.get('layout', 'behind') in ('behind', 'panel')))
+else: letters, spot = '', None
 d = datetime.date.fromisoformat(b['date'])
 if d < datetime.date.today(): notes.append('⚠ the date has already passed')
 link = b.get('link', ''); qr = ''
@@ -107,15 +109,26 @@ for s in people:
     else: s['photo'] = 'assets/speaker-placeholder.svg'; s['body'] = 9; notes.append(f'⚠ no photo for {s["name"]}')
     s.setdefault('role', 'Speaker')
 if len(people) > 3: sys.exit('Three speakers at most. Make one main flyer and a separate post for each person.')
-if len(people) > 1: layout = layout if layout in ('prints', 'cards') else 'cards'; c.update(layout=layout, speakers=people); t = 'panel-page'
+if not CLASSIC:
+    layout = 'panel' if len(people) == 1 else 'cards' if people else 'no speaker'
+    for s in people:
+        if s['photo'].endswith('placeholder.svg'): s['photo'] = ''
+        elif s['body'] < 1.45 and len(people) == 1: notes.append('⚠ photo is cropped very close: ask for one showing the shoulders')
+    c.update(speakers=people, out=slug, lines=b['headline']); name = write(slug, c)
+    env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip())
+    p = subprocess.run(['node', 'edition.mjs', f'content/{name}.json', b.get('fonts', 'manrope')], capture_output=True, text=True, env=env)
+    if p.returncode: sys.exit('BUILD FAILED\n' + p.stderr[-900:])
+    notes.extend(l for l in p.stdout.splitlines() if '⚠' in l)
+elif len(people) > 1: layout = layout if layout in ('prints', 'cards') else 'cards'; c.update(layout=layout, speakers=people); t = 'panel-page'
 elif people:
     s = people[0]; layout = layout or 'behind'
     if layout == 'behind' and s['body'] < 2.45 or layout == 'panel' and s['body'] < 1.85: notes.append(f'· photo is cropped too close for "{layout}", used "tucked"'); layout = 'tucked'
     c.update(layout=layout, speaker=s['name'], speakerLabel=s['role'], photo=s['photo'], credit=b.get('credit', '')); t = 'speaker-page'
     if s.get('head'): c['head'] = s['head']
 else: layout = 'none'; t = 'seven-study'
-for z, pre in (('', ''), ('-status', 'status-')): write(slug + (z or '-feed'), dict(c, template=pre + t, scene=f'assets/page/blank{z}.jpg', ribbon=f'assets/page/ribbon{z}.webp'))
-node(slug + '-feed', slug + '-status')
+if CLASSIC:
+  for z, pre in (('', ''), ('-status', 'status-')): write(slug + (z or '-feed'), dict(c, template=pre + t, scene=f'assets/page/blank{z}.jpg', ribbon=f'assets/page/ribbon{z}.webp'))
+  node(slug + '-feed', slug + '-status')
 feed, stat = Image.open(f'output/{slug}-feed.jpg'), Image.open(f'output/{slug}-status.jpg')
 pv = Image.new('RGB', (1130, 860), '#888'); pv.paste(feed.resize((640, 800), Image.LANCZOS), (0, 0)); pv.paste(stat.resize((480, 853), Image.LANCZOS), (650, 0)); pv.save(f'output/{slug}-preview.jpg', quality=88)
 if link:

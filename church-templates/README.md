@@ -29,7 +29,7 @@ Each headline line is set to the same width automatically. Two to four lines wor
 
 **Page washes.** The church's choice for Bible Study is `waves`. Add `"wash": "light"` (falling streaks) or `"wash": "waves"` (rippling bands) to any lit-page design, with the blank page as `scene`, plus `letters` and `ribbon`. `washStrength` (default 0.25, kept soft on purpose) sets how strong it is. Small text darkens automatically. The textures are our own, drawn by `wash.py`.
 
-**The Edition** (client revision, December 2026). `node edition.mjs content/<name>.json [set ...]` makes the linen page with a spine fold, stitched ribbon, navy headline and speaker panel, in feed and status sizes. Font sets: `manrope`, `urbanist`, `instrument`, `ivy`, `canela`, `lemon`; the last three use free stand-ins for paid fonts. Artwork is drawn by `edition-art.py`. `flyer.py` still makes the earlier style until a font set is chosen.
+**The Edition** (client revision, December 2026). `node edition.mjs content/<name>.json [set ...]` makes the linen page with a spine fold, stitched ribbon, navy headline and speaker panel, in feed and status sizes. Font sets: `manrope`, `urbanist`, `instrument`, `ivy`, `canela`, `lemon`; the last three use free stand-ins for paid fonts. Artwork is drawn by `edition-art.py`. `flyer.py` uses this layout with `manrope` as the standard; `"fonts"` in the brief picks another set, and `"layout"` of `behind`, `tucked`, `byline` or `prints` gives the earlier style.
 
 For WhatsApp status use the `status-` templates and `1620 2880`.
 

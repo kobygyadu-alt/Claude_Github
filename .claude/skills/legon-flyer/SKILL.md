@@ -1,6 +1,6 @@
 ---
 name: legon-flyer
-description: Make a finished Bible Study flyer and WhatsApp status for Legon Seventh-day Adventist Church from a topic, date, venue and speaker, in the approved house style (ribbon, gold tab, soft waves). Use for any weekly Bible study, guest speaker or panel flyer, or to change the date, speaker, photo or wording of one.
+description: Make a finished Bible Study flyer and WhatsApp status for Legon Seventh-day Adventist Church from a topic, date, venue and speaker, in the approved house style (navy headline, gold tab, stitched ribbon, speaker panel). Use for any weekly Bible study, guest speaker or panel flyer, or to change the date, speaker, photo or wording of one.
 ---
 
 # Legon flyer
@@ -18,7 +18,8 @@ One command makes everything. The design is already approved, so do not redesign
 | `time`, `venue`, `venueNote` | Keep `venueNote` short |
 | `link` | Makes the QR code. Omit if none |
 | `speakers` | 0 to 3 of `{name, role, photo}`. Any photo works: the background is removed and faces are matched |
-| `layout` | One speaker: `behind`, `tucked`, `panel`, `byline` (weak photos). Two or three: `cards`, `prints` |
+| `layout` | Leave out. The standard style picks the right layout for no speaker, one, two or three. Only if the user asks for the earlier style: `behind`, `tucked`, `byline` or `prints` |
+| `fonts` | Leave out for the standard (`manrope`). For special occasions: `canela`, `instrument`, `ivy` or `urbanist` |
 | `partner` | Optional: "Jointly with ..." |
 
 2. Run `python3 church-templates/flyer.py church-templates/briefs/private-<yyyy-mm-dd>.json`

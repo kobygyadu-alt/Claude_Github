@@ -9,6 +9,5 @@
   "venue": "Venue name",
   "venueNote": "Address or meeting ID",
   "link": "",
-  "speakers": [{ "name": "Speaker’s Full Name", "role": "Speaker", "photo": "" }],
-  "layout": "behind"
+  "speakers": [{ "name": "Speaker’s Full Name", "role": "Speaker", "photo": "" }]
 }
