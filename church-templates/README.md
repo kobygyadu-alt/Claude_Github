@@ -18,6 +18,8 @@ Each headline line is set to the same width automatically. Two to four lines wor
 2. `python page-scene.py output/<ink>.jpg output/<text>.jpg page.png 2160 2700 26` (several minutes; use `810 1012 10` for a quick look). Save it as `assets/private-page.jpg`.
 3. Add `"opening"` (a short line of scripture) and `"scene": "assets/private-page.jpg"` to the `seven-study` content file and build it.
 
+**Locked headline.** For a title with small linking words ("Begin with the Word"), put only the big words in `lines` and the small ones in `mid`, in both the ink layer and the page file. The big words close up and `mid` sits in the pocket beside the g's tail. `midStyle` is `tab` (needs `tab`, a cloth image) or `italic`; `study` is the line under the verse. The pocket position is tuned to "Begin / Word": check it for any other title.
+
 For WhatsApp status use the `status-` templates and `1620 2880`.
 
 ## The details section (`info.mjs`)

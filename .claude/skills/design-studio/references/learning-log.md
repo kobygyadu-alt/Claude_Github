@@ -16,6 +16,12 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - [ ] Motion for status and reels
 - [ ] Print: bleed, colour, paper, distance
 
+## 2026-12-28: Linking words (client idea)
+- **Client's idea:** shrink "with the" and close the gap between "Begin" and "Word". It improved the poster more than two rounds of surface work.
+- **Rule:** find the two or three words that carry the title and give them the size. Linking words (with, the, of, and) go small, in a contrasting style, in a space the big letters already make: under a g's tail, inside an o, on a d's shoulder.
+- **Repeat the main object in the small one.** A tab cut from the same ribbon scored 8.1; a fine italic in the same place scored 7.6 and faded on a phone.
+- **Break scripture by phrase**, not by width: each line of John 1:1 now ends on "Word" or "God".
+
 ## 2026-12-28: Letter spacing (client correction)
 - **Client feedback:** the headline looked too loose. Correct: to separate one touching pair (r and d) we had opened the whole headline to +1%.
 - **Now:** set heavy display type at about -2.4%, close the word spaces a little (-3.5%; at -7% "with the" read as one word on a phone), and open only the pair that collides. In `block()` the last argument is `tracking,wordspace,pair:amount`, and the gap can differ per line (`.30/.17`), so a descender does not force every line apart.

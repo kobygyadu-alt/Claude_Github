@@ -29,13 +29,20 @@ export const seventh = ({ info, esc, when, qr, social, lockup, grain, duo, L }) 
   ${details(c, tall)}${grain(.16)}`; };
   // The printed page, made in layers: page-scene.py lights it as real paper with a woven ribbon
   const pageBox = tall => tall ? { y: 486, h: 760, foot: 1190 } : { y: 272, h: 742, foot: 1022 };
-  const inkLayer = (c, tall) => `<style>${css}${tall ? 'body{height:1920px}' : ''}</style><div class="full" style="background:#fff"></div>${block(lines(c), 72, pageBox(tall).y, SEVEN - 144, pageBox(tall).h, '#000', '.30/.17', '', '-.024,-.035,rd:.012')}`;
+  // "Begin with the Word": the two big words lock together and the small words sit in the pocket beside the g's tail
+  const lockedY = tall => tall ? 430 : 212;
+  const lockedHead = (c, tall) => { const y = lockedY(tall), v = y + (tall ? 550 : 544);
+    return `${c.midStyle === 'tab' ? `<div class="cut" style="left:609px;top:${y + 246}px;width:179px;height:62px;filter:drop-shadow(-4px 5px 4px #5a4a2a66)"><img src="${c.tab}" style="width:179px;height:62px;display:block"><b style="position:absolute;left:22px;top:0;font:800 41px/60px Tight;letter-spacing:-.03em;color:#16304d">${esc(c.mid)}</b></div>`
+      : `<div class="cut" style="left:606px;top:${y + 243}px;font:400 66px/1 QuoteItalic;letter-spacing:-.018em;color:#a05c08;mix-blend-mode:multiply;white-space:nowrap">${esc(c.mid)}</div>`}
+  <div class="cut" style="left:72px;top:${v}px;width:790px;font:500 ${tall ? 56 : 53}px/1.16 Garamond;letter-spacing:-.014em;color:#16304d">${esc(c.opening)}</div>
+  <div class="cut" style="left:72px;top:${v + (tall ? 212 : 203)}px;font:600 ${tall ? 34 : 29}px/1 Tight;color:#8a5600">${esc(c.study)}</div>`; };
+  const inkLayer = (c, tall) => `<style>${css}${tall ? 'body{height:1920px}' : ''}</style><div class="full" style="background:#fff"></div>${block(lines(c), 72, c.mid ? lockedY(tall) : pageBox(tall).y, SEVEN - 144, pageBox(tall).h, '#000', c.mid ? .16 : '.30/.17', '', '-.024,-.035,rd:.012')}`;
   const textLayer = (c, tall) => { const b = pageBox(tall), top = tall ? 452 : 250; return `<style>${css}${tall ? 'body{height:1920px}' : ''}</style><div class="full" style="background:#fff"></div>
   <div class="cut" lang="en" style="left:72px;top:${top}px;width:${SEVEN - 144}px;height:${b.foot - top}px;overflow:hidden;column-count:2;column-gap:44px;column-rule:2px solid #000;column-fill:auto;font:500 25.5px/1.29 Garamond;color:#000;text-align:justify;hyphens:auto">${c.passage}</div>`; };
   const paperPage = (c, H) => { const tall = H > 1400; return `<style>${css}${tall ? 'body{height:1920px}' : ''}</style>
   <img class="cut" src="${c.scene}" style="left:0;top:0;width:1080px;height:${H}px">
   ${mark('denim', tall ? 'top:172px' : '')}${lockup(`left:${SEVEN - 72 - 128}px;top:${tall ? 194 : 54}px;width:128px`, '#2F557F', '#dd9a17')}
-  <div class="cut" style="left:72px;top:${tall ? 386 : 194}px;width:${SEVEN - 144}px;display:flex;align-items:baseline;justify-content:space-between;font:500 47px/1 Garamond;letter-spacing:-.012em;color:#16304d;white-space:nowrap"><span>${esc(c.opening)}</span><span style="font:600 28px/1 Tight;letter-spacing:0;color:#8a5600">${esc(c.scripture)}</span></div>
+  ${c.mid ? lockedHead(c, tall) : `<div class="cut" style="left:72px;top:${tall ? 386 : 194}px;width:${SEVEN - 144}px;display:flex;align-items:baseline;justify-content:space-between;font:500 47px/1 Garamond;letter-spacing:-.012em;color:#16304d;white-space:nowrap"><span>${esc(c.opening)}</span><span style="font:600 28px/1 Tight;letter-spacing:0;color:#8a5600">${esc(c.scripture)}</span></div>`}
   ${details(c, tall)}`; };
   return {
     'layer-ink': c => inkLayer(c), 'layer-text': c => textLayer(c), 'status-layer-ink': c => inkLayer(c, true), 'status-layer-text': c => textLayer(c, true),
