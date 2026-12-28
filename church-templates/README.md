@@ -1,7 +1,7 @@
 # Church design templates
 
 ## Weekly Bible Study or Prayer Meeting flyer: one command
-Fill in a copy of `briefs/example.json`, then run `python3 flyer.py briefs/private-<date>.json`. It sets the headline, places the gold tab, cuts out and matches the photos, makes the QR code, checks it scans, and writes the feed post, WhatsApp status and a small preview to `output/`. Needs Python 3 and Node with Playwright; other Python packages install themselves.
+Fill in a copy of `briefs/example.json`, then run `python3 flyer.py briefs/private-<date>.json`. It sets the headline, places the gold tab, cuts out and matches the photos, makes the QR code, checks it scans, and writes the feed post, WhatsApp status and a small preview to `output/`. Finished files go in `output/finished/` and are named `<date>_<Event>_<Topic>_<Feed or Status>.jpg`, for example `2027-01-03_Bible-Study_Begin-with-the-Word_Feed.jpg`. Needs Python 3 and Node with Playwright; other Python packages install themselves.
 
 ## Current system: the seventh column (`seventh.mjs`)
 Built on the Adventist Creation Grid: words in six columns, the seventh kept for Sabbath and never given text.
@@ -29,7 +29,9 @@ Each headline line is set to the same width automatically. Two to four lines wor
 
 **Page washes.** The church's choice for Bible Study is `waves`. Add `"wash": "light"` (falling streaks) or `"wash": "waves"` (rippling bands) to any lit-page design, with the blank page as `scene`, plus `letters` and `ribbon`. `washStrength` (default 0.25, kept soft on purpose) sets how strong it is. Small text darkens automatically. The textures are our own, drawn by `wash.py`.
 
-**The Edition** (client revision, December 2026). `node edition.mjs content/<name>.json [set ...]` makes the linen page with a spine fold, stitched ribbon, navy headline and speaker panel, in feed and status sizes. Font sets: `manrope`, `urbanist`, `instrument`, `ivy`, `canela`, `lemon`; the last three use free stand-ins for paid fonts. Artwork is drawn by `edition-art.py`. For another event, set `event` (`prayer` or `service`), `palette`, and `backdrop`, a picture faded into the paper by `fade.py`. `flyer.py` uses this layout with `manrope` as the standard; `"palette"` (`original`, `olive`, `clay`, `plum`, `midnight`) uses the church's colour guide, `"fonts"` in the brief picks another set, and `"layout"` of `behind`, `tucked`, `byline` or `prints` gives the earlier style.
+**The standard** (December 2026). `flyer.py` uses the Edition format below with the topic grouped and open space around it (`air` in `edition.mjs`), in one font, Urbanist (`one`), at 4320 pixels wide. `"layout": "edition"` gives the earlier, larger topic; `"layout": "simple"` gives a plain text version without panel or icons (`simple.mjs`).
+
+**The Edition** (client revision, December 2026). `node edition.mjs content/<name>.json [set ...]` makes the linen page with a spine fold, stitched ribbon, navy headline and speaker panel, in feed and status sizes. Font sets: `manrope`, `urbanist`, `instrument`, `ivy`, `canela`, `lemon`; the last three use free stand-ins for paid fonts. Artwork is drawn by `edition-art.py`. For another event, set `event` (`prayer` or `service`), `palette`, and `backdrop`, a picture faded into the paper by `fade.py`. With `"layout": "edition"`, `flyer.py` uses this layout with `manrope`; `"palette"` (`original`, `olive`, `clay`, `plum`, `midnight`) uses the church's colour guide, `"fonts"` in the brief picks another set, and `"layout"` of `behind`, `tucked`, `byline` or `prints` gives the earlier style.
 
 For WhatsApp status use the `status-` templates and `1620 2880`.
 

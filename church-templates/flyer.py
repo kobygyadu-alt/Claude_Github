@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """One command from a short brief to finished flyers.
   python3 flyer.py briefs/private-<name>.json      see briefs/example.json for the form
-Makes output/private-<name>-feed.jpg, -status.jpg and a small -preview.jpg, then prints a short report."""
+Makes the feed and status flyers in output/finished/, named <date>_<Event>_<Topic>_<Feed or Status>.jpg,
+and a small output/private-<name>-preview.jpg, then prints a short report."""
 import json, subprocess, sys, os, re, datetime, importlib.util as iu
 from pathlib import Path
 if len(sys.argv) < 2: sys.exit(__doc__)
@@ -94,6 +95,7 @@ if len(b['headline']) > 3: sys.exit('Use one to three headline lines.')
 CLASSIC = b.get('layout') in ('behind', 'tucked', 'byline', 'prints')                    # these layouts keep the earlier style
 if CLASSIC: n_people = len(b.get('speakers', [])); letters, spot = headline(b['headline'], b.get('tab', ''), n_people > 1 or (n_people == 1 and b.get('layout', 'behind') in ('behind', 'panel')))
 else: letters, spot = '', None
+EDITION = b.get('layout') != 'simple'; AIR = b.get('layout') != 'edition' and 'topic' not in b   # AIR: the standard format with the topic grouped and open space around it
 d = datetime.date.fromisoformat(b['date'])
 if d < datetime.date.today(): notes.append('⚠ the date has already passed')
 link = b.get('link', ''); qr = ''
@@ -102,6 +104,8 @@ verse = b.get('verse', ''); first = verse.split('\n')[0].rstrip(',;:. ')
 c = dict(lines=b['headline'], letters=letters, tab='assets/page/tab.webp', mid=b.get('tab', ''), wash=b.get('background', 'waves'), qr=qr, link=re.sub(r'^https?://', '', link),
          scripture=b['scripture'], opening=verse, study=b.get('study', b['scripture']), snippet=b.get('snippet', first + '…' if first else ''), partner=b.get('partner', ''),
          day=d.strftime('%A'), date=f'{d.day} {d.strftime("%B %Y")}', time=b['time'], timeNote=b.get('timeNote', 'Ghana time'), venue=b['venue'], venueNote=b.get('venueNote', ''), social=b.get('social', '@LegonSDA'))
+topic = b.get('title') or ' '.join(w for w in [*b['headline'][:-1], b.get('tab', ''), b['headline'][-1]] if w)
+c.update(title=topic, subtitle=b.get('subtitle', ''))
 if spot: c['tabAt'] = spot
 people = b.get('speakers', []); layout = b.get('layout')
 for s in people:
@@ -110,7 +114,7 @@ for s in people:
     s.setdefault('role', 'Speaker')
 if len(people) > 3: sys.exit('Three speakers at most. Make one main flyer and a separate post for each person.')
 if not CLASSIC:
-    layout = 'panel' if len(people) == 1 else 'cards' if people else 'no speaker'
+    layout = 'simple' if not EDITION else 'standard' if AIR else 'edition'
     for s in people:
         if s['photo'].endswith('placeholder.svg'): s['photo'] = ''
         elif s['body'] < 1.45 and len(people) == 1: notes.append('⚠ photo is cropped very close: ask for one showing the shoulders')
@@ -125,10 +129,10 @@ if not CLASSIC:
         q = subprocess.run([sys.executable, 'fade.py', str(pic.resolve()), c['backdrop'], '--tint', tint, *(['--corner', '.37'] if people else ['--y', '.7'])], capture_output=True, text=True)
         if q.returncode: sys.exit('FADE FAILED\n' + q.stderr[-600:])
         c['waves'] = bool(people)
-    c.update(event=event, lock=b.get('topic', 'auto'), track=-.05)
+    c.update(event=event, lock=b.get('topic', '' if AIR else 'auto'), air=AIR, scale=4, accentWord=b.get('accentWord', ''), **({} if AIR else {'track': -.05}))
     c.update(speakers=people, out=slug, palette=pal, lines=b['headline']); name = write(slug, c)
     env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip())
-    p = subprocess.run(['node', 'edition.mjs', f'content/{name}.json', b.get('fonts', 'manrope')], capture_output=True, text=True, env=env, timeout=60)
+    p = subprocess.run(['node', 'edition.mjs', f'content/{name}.json', b.get('fonts', 'one' if AIR else 'manrope')] if EDITION else ['node', 'simple.mjs', f'content/{name}.json'], capture_output=True, text=True, env=env, timeout=180)
     if p.returncode: sys.exit('BUILD FAILED\n' + p.stderr[-900:])
     notes.extend(l for l in p.stdout.splitlines() if '⚠' in l)
 elif len(people) > 1: layout = layout if layout in ('prints', 'cards') else 'cards'; c.update(layout=layout, speakers=people); t = 'panel-page'
@@ -147,5 +151,10 @@ if link:
     ok = all(any(r.text.endswith(re.sub(r'^https?://', '', link)) for r in zxingcpp.read_barcodes(cv2.resize(cv2.cvtColor(np.asarray(feed), cv2.COLOR_RGB2BGR), (w, w * 5 // 4), interpolation=cv2.INTER_AREA))) for w in (2160, 1080, 800))
     if not ok: notes.append('⚠ QR code did not scan')
 for x in ('-ink.png',): Path(f'output/{slug}{x}').unlink(missing_ok=True)
+# ── finished files are named so they sort by date and say what they are: 2027-01-03_Bible-Study_Begin-with-the-Word_Feed.jpg
+part = lambda s: '-'.join(re.findall(r'\w+', re.sub(r"['’]", '', s)))
+kind = {'prayer': 'Prayer-Meeting', 'service': 'Prayer-Service'}.get(b.get('event'), 'Bible-Study')
+Path('output/finished').mkdir(exist_ok=True); final = [f'output/finished/{d:%Y-%m-%d}_{kind}_{part(topic)}_{size}.jpg' for size in ('Feed', 'Status')]
+for size, dst in zip(('feed', 'status'), final): os.replace(f'output/{slug}-{size}.jpg', dst)
 print(f'{c["day"]} {c["date"]}, {c["time"]} · layout: {layout} · QR {"scans" if link and "⚠ QR code did not scan" not in notes else "none" if not link else "FAILED"}')
-print('\n'.join(notes) if notes else 'No warnings'); print(f'preview: church-templates/output/{slug}-preview.jpg\nfinal:   church-templates/output/{slug}-feed.jpg, {slug}-status.jpg')
+print('\n'.join(notes) if notes else 'No warnings'); print(f'preview: church-templates/output/{slug}-preview.jpg\nfinal:   church-templates/{final[0]}\n         church-templates/{final[1]}')
