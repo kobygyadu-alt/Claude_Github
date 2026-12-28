@@ -1,6 +1,6 @@
 # Church design templates
 
-## Weekly Bible Study flyer: one command
+## Weekly Bible Study or Prayer Meeting flyer: one command
 Fill in a copy of `briefs/example.json`, then run `python3 flyer.py briefs/private-<date>.json`. It sets the headline, places the gold tab, cuts out and matches the photos, makes the QR code, checks it scans, and writes the feed post, WhatsApp status and a small preview to `output/`. Needs Python 3 and Node with Playwright; other Python packages install themselves.
 
 ## Current system: the seventh column (`seventh.mjs`)

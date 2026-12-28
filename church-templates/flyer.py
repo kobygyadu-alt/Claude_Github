@@ -114,9 +114,21 @@ if not CLASSIC:
     for s in people:
         if s['photo'].endswith('placeholder.svg'): s['photo'] = ''
         elif s['body'] < 1.45 and len(people) == 1: notes.append('⚠ photo is cropped very close: ask for one showing the shoulders')
-    c.update(speakers=people, out=slug, palette=b.get('palette', 'standard'), lines=b['headline']); name = write(slug, c)
+    event = b.get('event', 'study'); pal = b.get('palette', {'prayer': 'olive', 'service': 'olive'}.get(event, 'standard'))
+    if event not in ('study', 'prayer', 'service'): notes.append(f'⚠ there is no "{event}" mark yet, so it says Bible Study')
+    if b.get('backdrop') and pal == 'midnight': notes.append('⚠ a faded picture does not show on the midnight page, so it was left out')
+    elif b.get('backdrop'):                                                      # fade a picture into the paper
+        pic = next((q for q in (Path(b['backdrop']), R / b['backdrop'], R / 'photos' / b['backdrop'], START / b['backdrop'], src.parent / b['backdrop']) if q.is_file()), None)
+        if not pic: sys.exit(f'Picture not found: {b["backdrop"]}')
+        if not iu.find_spec('rembg'): pip('rembg[cpu]', need['cv2'])
+        c['backdrop'] = f'assets/{slug}-fade.jpg'; tint = {'olive': '7d9a80', 'clay': 'c39a82', 'plum': 'a58ba0'}.get(pal, '8fa3ba')
+        q = subprocess.run([sys.executable, 'fade.py', str(pic.resolve()), c['backdrop'], '--tint', tint, *(['--corner', '.37'] if people else ['--y', '.7'])], capture_output=True, text=True)
+        if q.returncode: sys.exit('FADE FAILED\n' + q.stderr[-600:])
+        c['waves'] = bool(people)
+    c.update(event=event, lock=b.get('topic', 'auto'), track=-.05)
+    c.update(speakers=people, out=slug, palette=pal, lines=b['headline']); name = write(slug, c)
     env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip())
-    p = subprocess.run(['node', 'edition.mjs', f'content/{name}.json', b.get('fonts', 'manrope')], capture_output=True, text=True, env=env)
+    p = subprocess.run(['node', 'edition.mjs', f'content/{name}.json', b.get('fonts', 'manrope')], capture_output=True, text=True, env=env, timeout=60)
     if p.returncode: sys.exit('BUILD FAILED\n' + p.stderr[-900:])
     notes.extend(l for l in p.stdout.splitlines() if '⚠' in l)
 elif len(people) > 1: layout = layout if layout in ('prints', 'cards') else 'cards'; c.update(layout=layout, speakers=people); t = 'panel-page'
