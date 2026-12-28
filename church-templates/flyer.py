@@ -105,7 +105,7 @@ c = dict(lines=b['headline'], letters=letters, tab='assets/page/tab.webp', mid=b
 if spot: c['tabAt'] = spot
 people = b.get('speakers', []); layout = b.get('layout')
 for s in people:
-    if s.get('photo'): s['photo'], s['head'], s['body'] = photo(s['photo'])
+    if s.get('photo'): s['photo'], s['head'], s['body'] = photo(s['photo']); z = s.get('zoom', 1); s['head'][2] /= z; s['body'] *= z
     else: s['photo'] = 'assets/speaker-placeholder.svg'; s['body'] = 9; notes.append(f'⚠ no photo for {s["name"]}')
     s.setdefault('role', 'Speaker')
 if len(people) > 3: sys.exit('Three speakers at most. Make one main flyer and a separate post for each person.')
