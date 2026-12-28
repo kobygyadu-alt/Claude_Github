@@ -24,6 +24,8 @@ Each headline line is set to the same width automatically. Two to four lines wor
 
 **Two or three speakers.** `"template": "panel-page"` (or `status-panel-page`) with `"layout"`: `prints` (photos laid on the page, the last under the ribbon) or `cards` (colour blocks, faces in matching tones, best for mixed photos). `speakers` is a list of `name`, `role`, `photo` and `head`: the centre, top and height of the head as fractions of the photo, plus the photo's height divided by its width. `head` keeps every face the same size. `partner` adds "Jointly with ..." beside the logo.
 
+**Page washes.** Add `"wash": "light"` (falling streaks) or `"wash": "waves"` (rippling bands) to any lit-page design, with the blank page as `scene`, plus `letters` and `ribbon`. `washStrength` (default 0.62) sets how strong it is. Small text darkens automatically. The textures are our own, drawn by `wash.py`.
+
 For WhatsApp status use the `status-` templates and `1620 2880`.
 
 ## The details section (`info.mjs`)
