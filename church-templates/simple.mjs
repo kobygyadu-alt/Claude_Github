@@ -1,5 +1,5 @@
-// THE SIMPLE STYLE (standard since December 2026): one font (Urbanist), one left edge, three groups with even space, one gold ribbon.
-// flyer.py runs this for every flyer. Usage: NODE_PATH=$(npm root -g) node simple.mjs content/<name>.json [scale]
+// THE SIMPLE STYLE (optional, "layout": "simple"): one font (Urbanist), one left edge, three groups with even space, one gold ribbon.
+// Usage: NODE_PATH=$(npm root -g) node simple.mjs content/<name>.json [scale]
 import fs from 'fs'; import path from 'path'; import { createRequire } from 'module'; import { PALETTES } from './edition.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright'), root = path.dirname(new URL(import.meta.url).pathname);
 const LT = JSON.parse(fs.readFileSync(path.join(root, 'assets/lettering.json'))), esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');

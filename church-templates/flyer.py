@@ -95,7 +95,7 @@ if len(b['headline']) > 3: sys.exit('Use one to three headline lines.')
 CLASSIC = b.get('layout') in ('behind', 'tucked', 'byline', 'prints')                    # these layouts keep the earlier style
 if CLASSIC: n_people = len(b.get('speakers', [])); letters, spot = headline(b['headline'], b.get('tab', ''), n_people > 1 or (n_people == 1 and b.get('layout', 'behind') in ('behind', 'panel')))
 else: letters, spot = '', None
-EDITION = b.get('layout') == 'edition' or 'fonts' in b or 'topic' in b                       # the big-headline style; everything else uses the simple style
+EDITION = b.get('layout') != 'simple'; AIR = b.get('layout') != 'edition' and 'topic' not in b   # AIR: the standard format with the topic grouped and open space around it
 d = datetime.date.fromisoformat(b['date'])
 if d < datetime.date.today(): notes.append('⚠ the date has already passed')
 link = b.get('link', ''); qr = ''
@@ -114,7 +114,7 @@ for s in people:
     s.setdefault('role', 'Speaker')
 if len(people) > 3: sys.exit('Three speakers at most. Make one main flyer and a separate post for each person.')
 if not CLASSIC:
-    layout = 'edition' if EDITION else 'simple'
+    layout = 'simple' if not EDITION else 'standard' if AIR else 'edition'
     for s in people:
         if s['photo'].endswith('placeholder.svg'): s['photo'] = ''
         elif s['body'] < 1.45 and len(people) == 1: notes.append('⚠ photo is cropped very close: ask for one showing the shoulders')
@@ -129,10 +129,10 @@ if not CLASSIC:
         q = subprocess.run([sys.executable, 'fade.py', str(pic.resolve()), c['backdrop'], '--tint', tint, *(['--corner', '.37'] if people else ['--y', '.7'])], capture_output=True, text=True)
         if q.returncode: sys.exit('FADE FAILED\n' + q.stderr[-600:])
         c['waves'] = bool(people)
-    c.update(event=event, lock=b.get('topic', 'auto'), track=-.05)
+    c.update(event=event, lock=b.get('topic', '' if AIR else 'auto'), air=AIR, scale=4, **({} if AIR else {'track': -.05}))
     c.update(speakers=people, out=slug, palette=pal, lines=b['headline']); name = write(slug, c)
     env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip())
-    p = subprocess.run(['node', 'edition.mjs', f'content/{name}.json', b.get('fonts', 'manrope')] if EDITION else ['node', 'simple.mjs', f'content/{name}.json'], capture_output=True, text=True, env=env, timeout=180)
+    p = subprocess.run(['node', 'edition.mjs', f'content/{name}.json', b.get('fonts', 'one' if AIR else 'manrope')] if EDITION else ['node', 'simple.mjs', f'content/{name}.json'], capture_output=True, text=True, env=env, timeout=180)
     if p.returncode: sys.exit('BUILD FAILED\n' + p.stderr[-900:])
     notes.extend(l for l in p.stdout.splitlines() if '⚠' in l)
 elif len(people) > 1: layout = layout if layout in ('prints', 'cards') else 'cards'; c.update(layout=layout, speakers=people); t = 'panel-page'

@@ -7,15 +7,15 @@ description: Make a finished Bible Study or Prayer Meeting flyer and WhatsApp st
 
 One command makes everything. The design is already approved, so do not redesign, critique or read the source files.
 
-The standard is the **simple style**: one font (Urbanist), one left edge, three groups (topic, speaker or verse, when and where) with even space between them, and the gold ribbon as the only decoration. It answers the reviewers' feedback that too many fonts and too little empty space made the earlier flyers a lot to take in. Keep the wording short: one verse of up to three lines, no extra slogans.
+The **standard** keeps the approved format: header with the event mark, topic, coloured panel for the verse or speaker, date, time and venue with icons, QR code and footer. The topic is one compact group with open space all round it, and Urbanist is used throughout. Reviewers asked for negative space, not a new layout, so never fill the space around the topic or remove parts of the format. Keep the wording short.
 
 1. Write `church-templates/briefs/private-<yyyy-mm-dd>.json` (copy the shape of `briefs/example.json`):
 
 | Field | Notes |
 |---|---|
 | `event` | `study` (default), `prayer` (Prayer Meeting mark, Olive & honey colours) or `service` (Prayer Service mark) |
-| `headline` | 1 to 3 lines holding only the big words: `["Begin", "Word"]` |
-| `title` | The full topic as it should read, e.g. `"The Fulfillment of Prophecy"`. Lines break by themselves. Without it, the headline and tab are joined |
+| `headline` | The topic in 1 to 3 short lines: `["Begin", "Word"]` with a `tab`, or the whole topic as it reads: `["The Fulfillment", "of Prophecy"]` with no `tab`. Use the second way when the small word would read out of order |
+| `title` | The full topic for the file name, only if it differs from the headline |
 | `subtitle` | Optional second half of the theme, set small under the topic: `"God Keeps His Promises"` |
 | `tab` | The small linking words, read between the last two lines: `"with the"`. `""` for none |
 | `scripture`, `verse`, `study` | Reference; the verse with `\n` at natural pauses; the line under it, e.g. `"John 1:1 (KJV). We’ll study verses 1–14."` |
@@ -23,10 +23,10 @@ The standard is the **simple style**: one font (Urbanist), one left edge, three 
 | `time`, `venue`, `venueNote` | Keep `venueNote` short |
 | `link` | Makes the QR code. Omit if none |
 | `speakers` | 0 to 3 of `{name, role, photo}`. Any photo works: the background is removed and faces are matched |
-| `layout` | Leave out for the simple style, which handles no speaker, one, two or three. Only if the user asks for an earlier style: `edition` (big headline and panel), `behind`, `tucked`, `byline` or `prints` |
+| `layout` | Leave out for the standard, which handles no speaker, one, two or three. Only if the user asks: `edition` (the earlier, larger topic), `simple` (plain text, no panel or icons), `behind`, `tucked`, `byline` or `prints` |
 | `palette` | Leave out for the weekly Bible Study. Otherwise by purpose: `olive` prayer and reflection, `clay` fellowship and outreach, `plum` special worship, `midnight` evening studies and slides, `original` the lighter blue version |
-| `fonts` | Leave out. Setting it switches to the earlier `edition` style: `manrope`, `canela`, `instrument`, `ivy` or `urbanist` |
-| `topic` | Leave out. Setting it switches to the earlier `edition` style: `ribbon` or `stack` |
+| `fonts` | Leave out for Urbanist throughout. For special occasions: `manrope`, `canela`, `instrument` or `ivy` |
+| `topic` | Leave out. `ribbon` or `stack` gives the earlier, larger topic treatments |
 | `backdrop` | Optional picture, faded very lightly into the paper. Best with one clear subject, such as praying hands |
 | `partner` | Optional: "Jointly with ..." |
 
