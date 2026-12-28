@@ -74,7 +74,7 @@ export const seventh = ({ info, esc, when, qr, social, lockup, grain, duo, L }) 
   // small text is darkened when it sits on a wash, to keep it easy to read
   const ink2 = (c, html) => c.wash ? html.replaceAll('#8a5600', '#6b4200').replaceAll('#3d5b7a', '#2b4765').replaceAll('#2F557F33', '#2F557F66') : html;
   // a soft texture over the paper: 'light' or 'waves' (drawn by wash.py). It sits under the ribbon, photo and lettering
-  const wash = (c, H) => when(c.wash, `<img class="cut" src="assets/wash/${c.wash}${H > 1400 ? '-status' : ''}.jpg" style="left:0;top:0;width:1080px;height:${H}px;mix-blend-mode:multiply;opacity:${c.washStrength || .34}">`);
+  const wash = (c, H) => when(c.wash, `<img class="cut" src="assets/wash/${c.wash}${H > 1400 ? '-status' : ''}.jpg" style="left:0;top:0;width:1080px;height:${H}px;mix-blend-mode:multiply;opacity:${c.washStrength || .25}">`);
   const inkLayer = (c, tall) => `<style>${css}${tall ? 'body{height:1920px}' : ''}</style><div class="full" style="background:#fff"></div>${block(lines(c), 72, c.mid ? (c.low ? LOW : lockedY(tall)) : pageBox(tall).y, SEVEN - 144, pageBox(tall).h, '#000', c.mid ? .16 : '.30/.17', '', '-.024,-.035,rd:.012')}`;
   const textLayer = (c, tall) => { const b = pageBox(tall), top = tall ? 452 : 250; return `<style>${css}${tall ? 'body{height:1920px}' : ''}</style><div class="full" style="background:#fff"></div>
   <div class="cut" lang="en" style="left:72px;top:${top}px;width:${SEVEN - 144}px;height:${b.foot - top}px;overflow:hidden;column-count:2;column-gap:44px;column-rule:2px solid #000;column-fill:auto;font:500 25.5px/1.29 Garamond;color:#000;text-align:justify;hyphens:auto">${c.passage}</div>`; };
