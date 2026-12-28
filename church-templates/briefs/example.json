@@ -1,0 +1,14 @@
+{
+  "headline": ["Big", "Words"],
+  "tab": "small words",
+  "scripture": "Book 0:00–00",
+  "verse": "First line of the verse,\nsecond line of the verse,\nthird line of the verse.",
+  "study": "Book 0:0 (KJV). We’ll study verses 0–00.",
+  "date": "2027-01-03",
+  "time": "7:00 PM",
+  "venue": "Venue name",
+  "venueNote": "Address or meeting ID",
+  "link": "",
+  "speakers": [{ "name": "Speaker’s Full Name", "role": "Speaker", "photo": "" }],
+  "layout": "behind"
+}

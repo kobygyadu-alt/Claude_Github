@@ -4,7 +4,7 @@ import { createRequire } from 'module'; import fs from 'fs'; import path from 'p
 import { templates, setColour, tint } from './templates.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = import.meta.dirname, only = process.argv.slice(2);
-const files = fs.readdirSync(path.join(root, 'content')).filter(f => f.endsWith('.json') && (!only.length || only.includes(f.slice(0, -5))));
+const files = only.length ? only.map(n => n + '.json') : fs.readdirSync(path.join(root, 'content')).filter(f => f.endsWith('.json'));
 const browser = await chromium.launch();
 await Promise.all(files.map(async f => {
   const c = JSON.parse(fs.readFileSync(path.join(root, 'content', f)));
@@ -47,7 +47,7 @@ await Promise.all(files.map(async f => {
     for (const e of document.querySelectorAll('.tape')) shrink(e, () => e.offsetHeight > 124);
     for (const i of document.images) if (!i.naturalWidth) out.push('missing image: ' + i.src);
     return out; });
-  await page.screenshot({ path: path.join(root, 'output', name + '.jpg'), type: 'jpeg', quality: 93 });
+  await page.screenshot(c.png ? { path: path.join(root, 'output', name + '.png') } : { path: path.join(root, 'output', name + '.jpg'), type: 'jpeg', quality: 93 });
   fs.unlinkSync(tmp); await page.close(); console.log(name, warn.length ? '⚠ ' + warn.join('; ') : 'ok');
 }));
 await browser.close();
