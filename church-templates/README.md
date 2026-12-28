@@ -1,7 +1,7 @@
 # Church design templates
 
 ## Weekly Bible Study or Prayer Meeting flyer: one command
-Fill in a copy of `briefs/example.json`, then run `python3 flyer.py briefs/private-<date>.json`. It sets the headline, places the gold tab, cuts out and matches the photos, makes the QR code, checks it scans, and writes the feed post, WhatsApp status and a small preview to `output/`. Needs Python 3 and Node with Playwright; other Python packages install themselves.
+Fill in a copy of `briefs/example.json`, then run `python3 flyer.py briefs/private-<date>.json`. It sets the headline, places the gold tab, cuts out and matches the photos, makes the QR code, checks it scans, and writes the feed post, WhatsApp status and a small preview to `output/`. Finished files go in `output/finished/` and are named `<date>_<Event>_<Topic>_<Feed or Status>.jpg`, for example `2027-01-03_Bible-Study_Begin-with-the-Word_Feed.jpg`. Needs Python 3 and Node with Playwright; other Python packages install themselves.
 
 ## Current system: the seventh column (`seventh.mjs`)
 Built on the Adventist Creation Grid: words in six columns, the seventh kept for Sabbath and never given text.

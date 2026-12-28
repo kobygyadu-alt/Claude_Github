@@ -13,6 +13,7 @@ One command makes everything. The design is already approved, so do not redesign
 |---|---|
 | `event` | `study` (default), `prayer` (Prayer Meeting mark, Olive & honey colours) or `service` (Prayer Service mark) |
 | `headline` | 1 to 3 lines holding only the big words: `["Begin", "Word"]` |
+| `title` | Optional: the full topic for the file name, when the headline leaves out a word such as "The" |
 | `tab` | The small linking words, read between the last two lines: `"with the"`. `""` for none |
 | `scripture`, `verse`, `study` | Reference; the verse with `\n` at natural pauses; the line under it, e.g. `"John 1:1 (KJV). We’ll study verses 1–14."` |
 | `date` | `2027-01-03`. The weekday is worked out |
@@ -28,7 +29,10 @@ One command makes everything. The design is already approved, so do not redesign
 
 2. Run `python3 church-templates/flyer.py church-templates/briefs/private-<yyyy-mm-dd>.json`
 3. Read the report, then look at the **preview image only**. Fix the brief and rerun if something is wrong.
-4. Send the user the `-feed.jpg` and `-status.jpg` files with a two-line message.
+4. Send the user the two finished files from `output/finished/` with a two-line message.
+
+## File names
+Every finished flyer is named `<yyyy-mm-dd>_<Event>_<Topic>_<Feed or Status>.jpg`, for example `2027-01-03_Bible-Study_Begin-with-the-Word_Feed.jpg`. The command does this. Use the same format for anything made by hand; add `_Option-<Name>` at the end only when sending several choices. Never send files with working names such as `private-...`.
 
 ## Rules
 - The layout never changes. The topic can be creative, but always one compact, clear block.

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """One command from a short brief to finished flyers.
   python3 flyer.py briefs/private-<name>.json      see briefs/example.json for the form
-Makes output/private-<name>-feed.jpg, -status.jpg and a small -preview.jpg, then prints a short report."""
+Makes the feed and status flyers in output/finished/, named <date>_<Event>_<Topic>_<Feed or Status>.jpg,
+and a small output/private-<name>-preview.jpg, then prints a short report."""
 import json, subprocess, sys, os, re, datetime, importlib.util as iu
 from pathlib import Path
 if len(sys.argv) < 2: sys.exit(__doc__)
@@ -147,5 +148,11 @@ if link:
     ok = all(any(r.text.endswith(re.sub(r'^https?://', '', link)) for r in zxingcpp.read_barcodes(cv2.resize(cv2.cvtColor(np.asarray(feed), cv2.COLOR_RGB2BGR), (w, w * 5 // 4), interpolation=cv2.INTER_AREA))) for w in (2160, 1080, 800))
     if not ok: notes.append('⚠ QR code did not scan')
 for x in ('-ink.png',): Path(f'output/{slug}{x}').unlink(missing_ok=True)
+# ── finished files are named so they sort by date and say what they are: 2027-01-03_Bible-Study_Begin-with-the-Word_Feed.jpg
+topic = b.get('title') or ' '.join([*b['headline'][:-1], b.get('tab', ''), b['headline'][-1]])
+part = lambda s: '-'.join(re.findall(r'\w+', re.sub(r"['’]", '', s)))
+kind = {'prayer': 'Prayer-Meeting', 'service': 'Prayer-Service'}.get(b.get('event'), 'Bible-Study')
+Path('output/finished').mkdir(exist_ok=True); final = [f'output/finished/{d:%Y-%m-%d}_{kind}_{part(topic)}_{size}.jpg' for size in ('Feed', 'Status')]
+for size, dst in zip(('feed', 'status'), final): os.replace(f'output/{slug}-{size}.jpg', dst)
 print(f'{c["day"]} {c["date"]}, {c["time"]} · layout: {layout} · QR {"scans" if link and "⚠ QR code did not scan" not in notes else "none" if not link else "FAILED"}')
-print('\n'.join(notes) if notes else 'No warnings'); print(f'preview: church-templates/output/{slug}-preview.jpg\nfinal:   church-templates/output/{slug}-feed.jpg, {slug}-status.jpg')
+print('\n'.join(notes) if notes else 'No warnings'); print(f'preview: church-templates/output/{slug}-preview.jpg\nfinal:   church-templates/{final[0]}\n         church-templates/{final[1]}')
