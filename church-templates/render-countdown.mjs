@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url);
 let pw; try { pw = require('playwright'); } catch { pw = require(execSync('npm root -g').toString().trim() + '/playwright'); }
 const here = path.dirname(fileURLToPath(import.meta.url));
 const name = process.argv[2] || 'green';
-if (!['green', 'bright', 'blue', 'clay', 'plum', 'midnight', 'coral', 'moss', 'ice', 'orange', 'stone', 'altar', 'altar-hands', 'altar-clock', 'altar-night'].includes(name)) throw new Error('Unknown version: ' + name);
+if (!['green', 'bright', 'blue', 'clay', 'plum', 'midnight', 'coral', 'moss', 'ice', 'orange', 'stone', 'altar', 'altar-hands', 'altar-clock', 'altar-night', 'altar-slate', 'altar-paper', 'altar-sand', 'altar-kraft', 'altar-concrete'].includes(name)) throw new Error('Unknown version: ' + name);
 const bright = name !== 'green', status = process.argv.includes('status');
 const post = (process.argv.find(a => a.startsWith('post=')) || '').slice(5); // post=2026-12-30 overrides postDate
 if ((status || post) && !bright) throw new Error('The status size and post= are not available for green');
@@ -24,7 +24,7 @@ await new Promise(r => server.once('listening', r));
 const browser = await pw.chromium.launch();
 try {
   const page = await browser.newPage({ viewport: { width: 1080, height: status ? 1920 : 1350 }, deviceScaleFactor: 2 });
-  await page.goto(`http://127.0.0.1:${server.address().port}/${name === 'altar-night' ? 'altar-clock' : name.startsWith('altar-') ? name : name === 'altar' ? 'back-to-the-altar' : name === 'stone' ? 'countdown-stone' : bright ? 'countdown-bright' : 'countdown'}.html?colour=${name}${status ? '&size=status' : ''}${post ? '&post=' + post : ''}`);
+  await page.goto(`http://127.0.0.1:${server.address().port}/${name === 'altar-hands' ? name : name.startsWith('altar-') ? 'altar-clock' : name === 'altar' ? 'back-to-the-altar' : name === 'stone' ? 'countdown-stone' : bright ? 'countdown-bright' : 'countdown'}.html?colour=${name}${status ? '&size=status' : ''}${post ? '&post=' + post : ''}`);
   await page.evaluate(() => window.ready);
   const b = JSON.parse(fs.readFileSync(path.join(here, `briefs/private-${name.startsWith('altar') ? 'altar' : 'countdown'}.json`), 'utf8'));
   const { text, bad } = await page.evaluate(() => ({ text: document.body.textContent,
