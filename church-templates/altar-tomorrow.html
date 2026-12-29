@@ -35,7 +35,7 @@ document.documentElement.className = size + (pale ? ' pale' : '');
 if (pale) document.querySelector('.base img').src = 'assets/logo/legon-sda-primary--black.svg'; const scene = document.getElementById('scene'); scene.src = `assets/private-clock-${ground}-light-${size}.jpg`;
 // Chalk: the letters only take where the slate's own grain stands up, with soft dust round the edges.
 function chalk(lines) {
-  const D = 2, W = 1080 * D, H = (size === 'status' ? 1920 : 1350) * D, mid = (size === 'status' ? 702 : 580) * D, px = (size === 'status' ? 112 : 101) * D;
+  const D = devicePixelRatio > 2 ? 3 : 2, W = 1080 * D, H = (size === 'status' ? 1920 : 1350) * D, mid = (size === 'status' ? 702 : 580) * D, px = (size === 'status' ? 112 : 101) * D;
   const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c.getContext('2d', { willReadFrequently: true }); };
   const t = mk(), g = mk(), b = mk(), dust = mk();
   t.font = `640 ${px}px Fraunces`; t.letterSpacing = `${-.022 * px}px`; t.textAlign = 'center'; t.textBaseline = 'alphabetic'; t.fillStyle = '#fff';
