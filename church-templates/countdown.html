@@ -17,7 +17,7 @@ body>*{position:absolute}
 .frame{inset:0 0 auto;height:675px;clip-path:polygon(0 18.4%,28.5% 0,88% 0,100% 38%,100% 100%,0 100%);
   -webkit-mask:linear-gradient(#000 55%,transparent 88%);mask:linear-gradient(#000 55%,transparent 88%)}
 .frame img{position:absolute;top:86px;left:0;width:1080px;filter:grayscale(1);opacity:.35}
-.blobs{left:0;bottom:0}
+.leaves{left:0;top:0}
 /* centrepiece */
 .shadow{filter:drop-shadow(0 12px 20px #10241f55)}
 .back,.front{position:absolute;inset:0}
@@ -42,15 +42,13 @@ body>*{position:absolute}
 .card svg{flex:none;width:62px}
 .when{background:var(--forest);box-shadow:inset 0 0 0 2px #4d7569}.when svg{color:var(--gold)}
 .where{white-space:normal;background:var(--sage);color:var(--ink)}.where svg{width:54px}
-.foot{top:1229px;left:0;width:1080px;display:flex;justify-content:center;gap:40px;font-weight:700;font-size:46px;line-height:1;letter-spacing:.04em}
+.foot{top:1221px;left:0;width:1080px;display:flex;justify-content:center;gap:40px;font-weight:700;font-size:46px;line-height:1;letter-spacing:.04em}
 .foot div{display:flex;align-items:center;gap:12px}.foot svg{width:38px;color:var(--gold)}
 </style>
 
 <div class="fill wedge wl"></div><div class="fill wedge wr"></div>
 <div class="frame"><img id="photo" alt=""></div>
-<svg class="blobs" width="1080" height="330" viewBox="0 0 1080 330" fill="#F3BE50" stroke="#F3BE50" stroke-width="44" stroke-linejoin="round">
-  <path d="M-60 232 56 206 196 390-60 390z"/>
-  <path d="M1140 232 1024 206 884 390 1140 390z"/></svg>
+<svg class="leaves" id="leaves" width="1080" height="1350" viewBox="0 0 1080 1350" aria-hidden="true"></svg>
 <img class="logo" src="assets/logo/legon-sda-primary--denim.svg" alt="Legon Seventh-day Adventist Church">
 <div class="fill shadow"><div class="back"></div></div>
 <div class="fill"><div class="front"></div></div>
@@ -70,6 +68,33 @@ const icons = {
   phone: `<path fill="currentColor" d="${phone}"/>`,
   whatsapp: `<path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M2.5 21.5l1.4-5A9.5 9.5 0 1 1 7.5 20.2z"/><path fill="currentColor" transform="translate(6.2 6.2) scale(.49)" d="${phone}"/>`,
 };
+// Leaf pattern: grows from the bottom corners and always keeps clear of the contact row.
+function leaves(foot) {
+  const T = 54, G = 3, up = [5, 4, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 4, 5, 6, 7];
+  const items = [...foot.children].map(e => e.getBoundingClientRect());
+  const [x0, x1, y0, y1] = [Math.min(...items.map(r => r.left)) - 40, Math.max(...items.map(r => r.right)) + 40, items[0].top - 10, items[0].bottom + 10];
+  const col = { f: '#244C42', m: '#4D7569', s: '#CDDAC9', g: '#F3BE50' };
+  // One letter per tile, bottom row first; mostly quiet greens, a few sage and gold leaves.
+  const paint = ['smgfmsfmgsmfsgmfmgsm', 'mgfsm........fmsgmfs', 'fsm............mfmfg', 'gm..............gmfs', 'm................ffs', '..................mg', '...................f'];
+  // A leaf: two opposite corners pointed, the other two round. lean: 1 points up-right, 0 up-left.
+  const leaf = (x, y, w, lean, fill, o = 1) => { const r = w * .72;
+    return `<path fill="${fill}" opacity="${o}" d="${lean
+      ? `M${x + w} ${y}V${y + w - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + w}H${x}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`
+      : `M${x} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + w}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + w - r}Z`}"/>`; };
+  const petal = (x, y, w, fill) => `<path fill="${fill}" d="M${x} ${y + w}A${w} ${w} 0 0 1 ${x + w} ${y}A${w} ${w} 0 0 1 ${x} ${y + w}Z"/>`;
+  const clear = (x, y, w) => x + w < x0 || x > x1 || y + w < y0 || y > y1;
+  let out = '';
+  // Large soft leaves behind, as in overlapping foliage
+  for (const [x, y, w, l] of [[-54, 1134, 162, 0], [54, 1242, 162, 1], [972, 1026, 162, 1], [864, 1188, 162, 0]])
+    if (clear(x, y, w)) out += leaf(x + G, y + G, w - 2 * G, l, col.m, .45);
+  up.forEach((h, c) => { for (let r = 0; r < h; r++) {
+    const x = c * T, y = 1350 - (r + 1) * T, k = paint[r][c];
+    if (!col[k] || !clear(x, y, T)) continue;
+    out += leaf(x + G, y + G, T - 2 * G, (c + r) % 2, col[k]);
+    if (k === 'm' && (c + r) % 2) out += petal(x + G, y + G, T - 2 * G, col.f);
+  } });
+  document.getElementById('leaves').innerHTML = out;
+}
 window.ready = (async () => {
   const b = await (await fetch('briefs/private-countdown.json')).json();
   const put = (id, t) => document.getElementById(id).textContent = t;
@@ -86,6 +111,7 @@ window.ready = (async () => {
     const d = document.createElement('div'); d.innerHTML = `<svg viewBox="0 0 24 24">${icons[k]}</svg><span></span>`;
     d.lastChild.textContent = b[k]; document.getElementById('foot').append(d);
   }
+  await document.fonts.load('700 46px Sofia'); leaves(document.getElementById('foot'));
   const p = document.getElementById('photo'); p.src = b.photo; await p.decode(); await document.fonts.ready;
 })();
 </script></html>
