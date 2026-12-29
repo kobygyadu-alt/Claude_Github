@@ -3,6 +3,7 @@ Usage: python3 clock.py stones.jpg stones-cutout.png hands.jpg feed|status "word
 Both photos are turned by the same angle, with their own real shadows, so the light agrees.
 Add --night for a sky of star trails turning round the clock instead of the pale table.
 Or --ground=photo.jpg --name=sand to use a real surface; --ring=finger (a groove in sand) or --ring=chalk joins the stones.
+--light=1 puts a soft light on the blank stone and the ground round it, never on the hands. --tight=1 makes a smaller clock with more room for the details.
 Writes assets/private-clock-[night-|name-]<size>.jpg      Needs: numpy scipy pillow opencv-python-headless"""
 import sys
 import cv2
@@ -13,6 +14,7 @@ from scipy.ndimage import label, find_objects, gaussian_filter as blur, binary_d
 here = Path(__file__).parent
 size = sys.argv[4]; words = sys.argv[5].split(','); assert len(words) == 11, len(words)
 H, cy, R, stone, hand = dict(feed=(1350, 590, 380, 1.06, .30), status=(1920, 716, 408, 1.14, .41))[size]
+if '--tight=1' in sys.argv: H, cy, R, stone, hand = dict(feed=(1350, 566, 358, 1.0, .295), status=(1920, 690, 392, 1.1, .40))[size]
 D = 2; W = 1080; TURN = 38
 TABLE = np.array([205, 201, 192.])
 yy, xx = np.mgrid[0:H * D, 0:W * D].astype(float)
@@ -134,6 +136,12 @@ near = np.clip(blur((matte > .5).astype(float), 42 * u) * 2.15, 0, 1)[..., None]
 shade = np.clip(near * a / (TABLE * 1.0) + (1 - near) * r, 0, 1)
 if night: shade = shade * (1 - .25 * near)
 put(shade, np.maximum(soft, near[..., 0] * edge(1500 - y, 240)), hx, hy, k, TURN)
+if opt.get('light'):
+    far = np.hypot(xx / D - 540, (yy / D - (cy - R)) * .82); fall = np.exp(-(far / 300) ** 2)[..., None]; rest = np.clip((far - 240) / 900, 0, 1)[..., None]
+    scene = scene * (1 + np.array([.46, .27, .12]) * fall - .42 * rest)
+    blank = Image.new('L', (w, h)); ImageDraw.Draw(blank).polygon([(px * u, py * u) for px, py in [(492, 930), (525, 800), (605, 690), (715, 655), (745, 690), (830, 700), (885, 648), (955, 655),
+        (1005, 710), (1055, 780), (1150, 790), (1180, 860), (1165, 905), (1050, 960), (975, 1030), (975, 1085), (900, 1135), (760, 1160), (650, 1095), (585, 1025), (495, 960)]], fill=255)
+    a = np.clip(a * (1 + np.array([.25, .19, .10]) * (blur(np.array(blank).astype(float) / 255, 9 * u))[..., None]), 0, 255)
 n = (round(w * k), round(h * k)); rgba = np.dstack([a, matte * 255]).astype('uint8')
 im = Image.fromarray(rgba, 'RGBA').resize(n, Image.LANCZOS).rotate(TURN, expand=True, resample=Image.BICUBIC)
 base = Image.fromarray(np.clip(scene, 0, 255).astype('uint8')); base.paste(im, (round(hx - im.width / 2), round(hy - im.height / 2)), im)

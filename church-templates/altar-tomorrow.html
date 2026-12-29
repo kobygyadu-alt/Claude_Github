@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>What will you bring to the altar? Tomorrow</title>
+<!-- The slate clock with the question written in chalk. "Tomorrow" or "Tonight" comes from the posting date.
+     Wording: briefs/private-altar.json. Picture: clock.py --name=slate-light. Render: node render-countdown.mjs altar-tomorrow [status] post=2026-12-30 -->
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/pairs/FrauncesFull.woff2);font-weight:100 900}
+@font-face{font-family:Outfit;src:url(fonts/pairs/Outfit.woff2);font-weight:100 900}
+:root{--h:1350px;--foot:1044px;--s:1}
+.status{--h:1920px;--foot:1256px;--s:1.24}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:var(--h);position:relative;overflow:hidden;font-family:Outfit;color:#F8F4EA;background:#15181b}
+body>*{position:absolute}
+.scene,canvas{inset:0;width:1080px;height:var(--h)}
+.shade{inset:0;background:linear-gradient(transparent 70%,#0b0d0f8c 86%)}
+.foot{left:70px;right:70px;top:var(--foot);display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:calc(8px*var(--s))}
+.day{font-weight:700;font-size:calc(68px*var(--s));line-height:1;letter-spacing:-.03em;color:#F3BE50}
+.time{font-weight:700;font-size:calc(80px*var(--s));line-height:1;letter-spacing:-.03em;text-align:right}.time small{font-size:.48em;letter-spacing:0;margin-left:.14em;font-weight:600}
+.line{font-weight:500;font-size:calc(37px*var(--s));line-height:1.18}.line.r{text-align:right}
+.base{grid-column:1/-1;margin-top:calc(8px*var(--s));border-top:2px solid #F8F4EA3d;display:flex;justify-content:space-between;align-items:center;font-size:calc(35px*var(--s));font-weight:600}
+.base img{width:calc(312px*var(--s));margin:0 0 0 calc(-18px*var(--s));display:block}
+.status .base{margin-top:26px;padding-top:10px}
+</style>
+<img class="scene" id="scene" alt="Eleven stones in a chalk circle like a clock, each with a word, and two hands placing a blank stone at twelve">
+<canvas id="chalk" role="img"></canvas><div class="shade"></div>
+<div class="foot">
+  <div class="day" id="day"></div><div class="time" id="time"></div>
+  <div class="line"><b id="event"></b><br><span id="date"></span></div><div class="line r" id="venue" style="align-self:start"></div>
+  <div class="base"><img src="assets/logo/legon-sda-primary--white.svg" alt="Legon Seventh-day Adventist Church"><span id="title"></span></div>
+</div>
+<script>
+const q = new URLSearchParams(location.search), size = q.get('size') === 'status' ? 'status' : 'feed';
+document.documentElement.className = size; const scene = document.getElementById('scene'); scene.src = `assets/private-clock-slate-light-${size}.jpg`;
+// Chalk: the letters only take where the slate's own grain stands up, with soft dust round the edges.
+function chalk(lines) {
+  const D = 2, W = 1080 * D, H = (size === 'status' ? 1920 : 1350) * D, mid = (size === 'status' ? 702 : 580) * D, px = (size === 'status' ? 112 : 101) * D;
+  const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c.getContext('2d', { willReadFrequently: true }); };
+  const t = mk(), g = mk(), b = mk(), dust = mk();
+  t.font = `640 ${px}px Fraunces`; t.letterSpacing = `${-.022 * px}px`; t.textAlign = 'center'; t.textBaseline = 'alphabetic'; t.fillStyle = '#fff';
+  t.strokeStyle = '#fff'; t.lineWidth = 2.2 * D; t.lineJoin = 'round';      // thicken hairlines: chalk cannot draw them
+  const lead = px * .93, top = mid - lead * (lines.length - 1) / 2 + px * .27;
+  lines.forEach((l, i) => { t.fillText(l, W / 2, top + i * lead); t.strokeText(l, W / 2, top + i * lead); });
+  g.drawImage(scene, 0, 0, W, H); b.filter = `blur(${5 * D}px)`; b.drawImage(scene, 0, 0, W, H); dust.filter = `blur(${7 * D}px)`; dust.drawImage(t.canvas, 0, 0);
+  const T = t.getImageData(0, 0, W, H), G = g.getImageData(0, 0, W, H).data, B = b.getImageData(0, 0, W, H).data, U = dust.getImageData(0, 0, W, H).data;
+  let seed = 12; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const n = 512, base = Float32Array.from({ length: n * n }, rnd), at = (x, y) => base[(y & 511) * n + (x & 511)];
+  const soft = (x, y) => (at(x, y) + at(x + 1, y) + at(x, y + 1) + at(x + 1, y + 1)) / 4;
+  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) {
+    const a = T.data[i + 3] / 255, d = U[i + 3] / 255; if (!d) continue;
+    const grain = (G[i] + G[i + 1] + G[i + 2] - B[i] - B[i + 1] - B[i + 2]) / 48;
+    const stroke = soft((x * .55 + y * .25) | 0, (y * .10 - x * .05 + 512) | 0) - .5;      // long marks from the stick
+    const take = Math.min(1, Math.max(.52, .98 + .34 * grain + .9 * (soft(x, y) - .5) + .75 * stroke));
+    T.data[i] = 244; T.data[i + 1] = 241; T.data[i + 2] = 232; T.data[i + 3] = 255 * Math.min(1, a * take + (1 - a) * d * .10 * (.4 + rnd()));
+  }
+  const c = document.getElementById('chalk'); c.width = W; c.height = H; c.getContext('2d').putImageData(T, 0, 0); c.setAttribute('aria-label', lines.join(' '));
+}
+window.ready = (async () => {
+  const b = await (await fetch('briefs/private-altar.json')).json();
+  const put = (id, t) => document.getElementById(id).textContent = t || '';
+  const day = new Date(b.date + 'T00:00:00Z'), gap = Math.round((day - new Date((q.get('post') || '') + 'T00:00:00Z')) / 864e5);
+  if (gap !== 0 && gap !== 1) throw new Error('Add post= the day before the event (Tomorrow) or the day itself (Tonight)');
+  const f = o => day.toLocaleDateString('en-GB', { timeZone: 'UTC', ...o });
+  put('day', gap ? 'Tomorrow' : 'Tonight'); put('event', b.event); put('date', `${f({ weekday: 'long' })}, ${f({ day: 'numeric', month: 'long' })}`);
+  const [t, ap] = b.time.split(' '); put('time', t); document.getElementById('time').append(Object.assign(document.createElement('small'), { textContent: ap }));
+  put('venue', b.venue); put('title', b.title.replace(/\n/g, ' '));
+  await Promise.all([...[...document.images].map(i => i.decode()), document.fonts.load('640 100px Fraunces'), document.fonts.ready]);
+  chalk(b.askRound.split('\n'));
+})();
+</script></html>
