@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>10 Days of Prayer cards</title>
+<!-- Quote and prayer point cards. ?day=1&kind=quote|points&size=feed|status   Wording: briefs/private-ten-cards.json   Render: node ten-cards.mjs -->
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/pairs/FrauncesFull.woff2);font-weight:100 900}
+@font-face{font-family:Outfit;src:url(fonts/pairs/Outfit.woff2);font-weight:100 900}
+:root{--ink:#FBF6EA;--peach:#FFB994;--m:74px;--top:74px;--foot:40px;--h:1350px}.status{--h:1920px;--top:216px;--foot:200px;--m:70px}
+*{box-sizing:border-box;margin:0}body{position:relative;width:1080px;height:var(--h);overflow:hidden;font-family:Outfit;color:var(--ink);background:#281658}
+body>*{position:absolute}.sky{inset:0;background-size:cover;background-position:50% 0;opacity:.95}
+.veil{inset:0;background:radial-gradient(120% 46% at 50% 108%,#C22A86,#7B268Eb0 42%,transparent 76%),linear-gradient(#28165890,#281658d0 30%,#281658f0 60%,#281658)}
+.quote .veil{background:radial-gradient(120% 50% at 50% 108%,#C22A86,#7B268Eb0 42%,transparent 76%),linear-gradient(#28165826,#28165880 34%,#281658e0 70%,#281658)}
+.grain{inset:0;background:url(assets/grain.png);mix-blend-mode:overlay;opacity:.14}
+.head{left:var(--m);right:var(--m);top:var(--top);display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:37px;color:var(--peach)}
+.stars{display:flex;gap:9px}.stars svg{width:30px;height:30px}
+.main{left:var(--m);right:var(--m);display:flex;flex-direction:column}
+h1{font-family:Fraunces;font-weight:650;letter-spacing:-.018em;line-height:1.03;font-variation-settings:'opsz' 144;text-wrap:balance}
+.by{font-size:39px;font-weight:600;color:var(--peach);margin-top:40px}
+.pts h1{margin-bottom:38px}.pts li{list-style:none;border-top:3px solid #FBF6EA45;padding:33px 0 36px;display:grid;grid-template-columns:92px 1fr}.pts ul{padding:0}
+.pts li>b{font-weight:700;font-size:80px;line-height:.92;color:var(--peach)}.pts h2{font-size:54px;line-height:1.08;font-weight:700}.pts p{font-size:47px;line-height:1.22;margin-top:8px}
+.status .pts li{padding:44px 0 48px}.status .pts p{font-size:52px}.status .pts h2{font-size:60px}
+.foot{left:var(--m);right:var(--m);bottom:var(--foot);display:flex;justify-content:space-between;align-items:center;font-size:33px;font-weight:500}.foot img{width:400px;margin:-12px 0 -14px -30px}
+</style><body><script>
+window.ready = (async () => {
+  const q = new URLSearchParams(location.search), n = +q.get('day'), kind = q.get('kind'), st = q.get('size') === 'status', d = (await (await fetch('briefs/private-ten-cards.json')).json())[n], H = st ? 1920 : 1350;
+  document.documentElement.className = (st ? 'status ' : '') + kind;
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;'), sp = 'M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z';
+  document.body.innerHTML = `<div class="sky" style="background-image:url(assets/private-ten-sky.jpg)"></div><div class="veil"></div><div class="grain"></div>
+    <div class="head"><span>${kind === 'quote' ? '10 Days of Prayer' : 'Prayer points'}, Day ${n}</span><div class="stars">${[...Array(10)].map((_, i) => `<svg viewBox="0 0 24 24"><path d="${sp}" fill="${i < n ? '#FFB994' : 'none'}" stroke="${i < n ? '#FFB994' : '#FBF6EA80'}" stroke-width="1.4"/></svg>`).join('')}</div></div>
+    <div class="main ${kind === 'quote' ? '' : 'pts'}">${kind === 'quote' ? `<h1>“${esc(d.quote)}”</h1><div class="by">${esc(d.by)}</div>` : `<h1>${esc(d.theme)}</h1><ul>${d.points.map(([a, b], i) => `<li><b>${i + 1}</b><div><h2>${esc(a)}</h2><p>${esc(b)}</p></div></li>`).join('')}</ul>`}</div>
+    <div class="foot"><img src="assets/logo/legon-sda-primary--white.svg" alt="Legon Seventh-day Adventist Church"><span>@LegonSDA</span></div>`;
+  await Promise.all([document.fonts.load('650 90px Fraunces'), document.fonts.load('700 40px Outfit'), document.fonts.load('400 40px Outfit'), document.fonts.load('600 40px Outfit')]); await Promise.all([...document.images].map(i => i.decode())); await new Promise((r, x) => { const i = new Image(); i.onload = r; i.onerror = x; i.src = 'assets/private-ten-sky.jpg'; });
+  const m = document.querySelector('.main'), h = m.querySelector('h1'), top = document.querySelector('.head').getBoundingClientRect().bottom + 50, bot = document.querySelector('.foot').getBoundingClientRect().top - 44;
+  let z = kind === 'quote' ? (st ? 164 : 150) : (st ? 118 : 104); do { h.style.fontSize = z + 'px'; z -= 2; } while (z > 48 && (m.offsetHeight > bot - top - (kind === 'quote' ? 44 : 0) || h.scrollWidth > h.clientWidth + 1));
+  m.style.top = (kind === 'quote' ? bot - m.offsetHeight - (st ? 40 : 30) : top + (bot - top - m.offsetHeight) * .45) + 'px';
+  return { bad: m.getBoundingClientRect().top < top - 2 || m.getBoundingClientRect().bottom > bot + 2, size: z + 2, text: document.body.innerText };
+})();
+</script></body></html>

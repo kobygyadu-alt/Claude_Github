@@ -2,6 +2,13 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2026-12-29: 10 Days of Prayer set
+- **Read the whole study pack before designing.** The idea (a sealed book opens) came from the Day 8 reading, not from the poster.
+- **Make a countdown useful.** Each day asks for one step of preparation instead of only showing a number.
+- **Let a counter build:** one more star each day. Check that the picture never hides the lit ones.
+- **Look for unintended symbols in supplied pictures.** The cornerstone carried an emblem like a scarab; it was replaced with plain stone.
+- **Compare quotes with the source by script,** not by eye.
+
 ## 2026-12-29: 10 Days of Prayer
 - **Localising a world church campaign:** keep its theme line, dates and key picture so people recognise it; change the colour, lettering and layout to ours.
 - **Check supplied PDFs for layers.** The official advert held clean artwork without its lettering.
