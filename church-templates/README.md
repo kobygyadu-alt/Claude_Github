@@ -116,3 +116,6 @@ Node.js with Playwright (`npm i -g playwright`), and Python with `rembg[cpu]` fo
 - Fonts: Anton, Big Shoulders, Protest Revolution, Onest, Instrument Serif, Oswald, Noto Sans, EB Garamond, Ms Madi, Fraunces, Archivo, Bricolage Grotesque, Bodoni Moda, Alfa Slab One (Google Fonts, SIL Open Font License)
 - Bibles, window light, paper and grain: made for this project. The open Bible shows John 1–2 (KJV).
 - `praying-woman.png`: cut from a supplied photo. **Confirm its licence before publishing.**
+
+## Countdown flyer
+`node countdown.mjs briefs/private-countdown.json` makes a feed image and a WhatsApp status. The brief needs `badge` (3 lines), `date`, `postDate`, `theme`, `time`, `venue` (2 lines), `phone` and `photo` (a background-free PNG of the group). To make the next day's flyer, change only `postDate`. Font: Sofia Sans Extra Condensed (OFL).
