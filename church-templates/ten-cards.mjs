@@ -7,7 +7,7 @@ const s = http.createServer((q, r) => { const f = path.join(here, decodeURICompo
 await new Promise(r => s.once('listening', r)); const b = await pw.chromium.launch();
 for (const d of days.length ? days : Object.keys(all).map(Number)) for (const kind of ['quote', 'points']) for (const size of ['feed', 'status']) {
   const p = await b.newPage({ viewport: { width: 1080, height: size === 'status' ? 1920 : 1350 }, deviceScaleFactor: hd ? 3 : 2 }); await p.goto(`http://127.0.0.1:${s.address().port}/ten-card.html?day=${d}&kind=${kind}&size=${size}`);
-  const v = await p.evaluate(() => window.ready), flat = v.text.replace(/\s+/g, ' '), miss = (kind === 'quote' ? [all[d].quote, all[d].by] : [all[d].theme, ...all[d].points.flat()]).filter(t => !flat.includes(t));
+  const v = await p.evaluate(() => window.ready), flat = v.text.replace(/[\s\u00a0]+/g, ' '), miss = (kind === 'quote' ? [all[d].quote, all[d].by] : [all[d].theme, ...all[d].points.flat()]).filter(t => !flat.includes(t));
   await p.screenshot({ path: path.join(here, `output/private-ten-${kind}-${d}${size === 'status' ? '-status' : ''}.jpg`), type: 'jpeg', quality: 93 }); await p.close(); console.log(d, kind, size, v.bad || miss.length ? 'PROBLEM ' + miss : 'ok', v.size);
 }
 await b.close(); s.close();

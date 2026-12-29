@@ -77,18 +77,20 @@ const PICS = {
   kneel: { size: [504, 626], see: [25, 590], cx: 215 }, tengreen: { size: [2575, 1900], see: [150, 1530], cx: 1215 }, tenpeach: { size: [2575, 1900], see: [150, 1530], cx: 1215 }, tenviolet: { size: [2575, 1900], see: [150, 1530], cx: 1215 },
   dove: { size: [2580, 1750], see: [130, 1230], cx: 1255 },
 };
-for (const k of [...Array(11)].map((_, i) => 'day' + (i + 1)).concat([5, 4, 3, 2, 1].map(i => 'count' + i))) PICS[k] = { size: [2575, 1900], see: [130, 1520], cx: 1200, pin: true };      // 10 Days of Prayer
+for (const k of [...Array(11)].map((_, i) => 'day' + (i + 1)).concat([5, 4, 3, 2, 1].map(i => 'count' + i))) PICS[k] = { size: [2575, 2130], see: [360, 1750], cx: 1200, pin: true };      // 10 Days of Prayer
 const BAR = { prayer: '#0B7A4B', worship: '#0B5FB8', study: '#6A35B5', communion: '#A3123B', washing: '#067F8C' };      // brighter, for the blocks on the white week flyer
 const q = new URLSearchParams(location.search), kind = q.get('service'), status = q.get('size') === 'status', a4 = q.get('size') === 'a4', H = status ? 1920 : a4 ? 1527 : 1350, L = LOOK[kind] || LOOK.tendaysdawn;
 document.documentElement.className = (status ? 'status' : 'feed') + (kind === 'week' ? ' week' : ''); document.documentElement.style.setProperty('--f', L.f); if (L.accent) document.documentElement.style.setProperty('--gold', L.accent); document.body.style.height = H + 'px';
 const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const when = d => { if (!d) return { day: 'Day', short: 'Day', date: 'date', dm: 'date' }; const D = new Date(d + 'T00:00:00Z'), f = o => D.toLocaleDateString('en-GB', { timeZone: 'UTC', ...o }); return { day: f({ weekday: 'long' }), short: f({ weekday: 'short' }), date: f({ day: 'numeric', month: 'long' }), dm: f({ day: 'numeric', month: 'short' }) }; };
 const time = s => { if (s.big) return `${esc(s.big)}<small>${esc(s.bigSmall)}</small>`; const [t, ap] = s.time.split(' '); return `${esc(t)}<small>${esc(ap || '')}${s.online ? ' GMT' : ''}</small>`; };
-function fit(text, maxW, maxH, cap) {      // the line breaks that allow the largest letters, preferring fewer lines
-  const w = text.split(/\s+/), n = w.length, c = document.createElement('canvas').getContext('2d'); c.font = '650 100px Fraunces'; c.letterSpacing = '-1.8px'; let best = { score: 0 };
+function fit(text, maxW, maxH, cap, least = 1) {      // least: the fewest lines allowed
+       // the line breaks that allow the largest letters, preferring fewer lines
+  const w = text.split(/\s+/), n = w.length, c = document.createElement('canvas').getContext('2d'); c.font = '650 100px Fraunces'; c.letterSpacing = '-1.8px'; let best = { score: 0 }; if (n < 2) least = 1;
   for (let m = 0; m < 1 << (n - 1); m++) {
     const lines = [w[0]]; for (let i = 1; i < n; i++) m >> (i - 1) & 1 ? lines.push(w[i]) : lines[lines.length - 1] += ' ' + w[i];
-    const wide = lines.map(l => c.measureText(l).width), size = Math.min(cap, maxW / Math.max(...wide) * 100, maxH / (lines.length * .98)), even = Math.min(...wide) / Math.max(...wide), score = size * .86 ** lines.length * (.94 + .06 * even);
+    if (lines.length < least) continue;
+    const wide = lines.map(l => c.measureText(l).width), size = Math.min(cap, maxW / Math.max(...wide) * 100, maxH / (lines.length * .98)), even = Math.min(...wide) / Math.max(...wide), score = size * .86 ** lines.length * (.94 + .06 * even) * (least > 1 && lines.slice(0, -1).some(l => /\b(a|and|at|for|in|of|on|the|to|with)$/i.test(l)) ? .8 : 1);
     if (score > best.score) best = { size, lines, score };
   }
   return best;
@@ -102,7 +104,7 @@ window.ready = (async () => {
   if (s?.speakers) s.speaker = s.speakers.map(p => p.name).join(' and ');
   const S = status ? .8 : .72, scene = document.createElement('div'), [cx, cy, turn, bare, small = 1] = V.you || [0, 0, 0]; scene.id = 'scene'; scene.style.cssText = `left:${status ? -58 : 0}px;transform:scale(${S})`;
   scene.innerHTML = `<img src="assets/private-table-${V.img || kind}.jpg" alt=""><div class="place" style="left:${cx}px;top:${cy}px;scale:${small}${bare ? ';filter:none' : ''}"><div class="you ${bare || ''}" style="rotate:${turn}deg;background:linear-gradient(${95 + turn}deg,#fff ${44 + (cx % 13)}%,#ddd4c4 ${45.6 + (cx % 13)}%,#fff ${48 + (cx % 13)}%),url(assets/private-table-light.jpg) ${200 - cx}px ${125 - cy}px/1500px 2000px,url(assets/private-paper.jpg) 0 0/900px auto"><small>a place for</small>you</div></div>`; if (pic) { scene.innerHTML = `<img src="assets/private-pic-${pic.file}.jpg" alt="">`; scene.style.cssText = 'left:0;width:auto;height:auto'; } document.body.append(scene);
-  const head = (t, cap, h) => { const f = fit(t, 936, talk ? (status ? 270 : 214) : h, talk ? (status ? 140 : 112) : cap); return `<h1 style="font-size:${f.size}px">${f.lines.map(esc).join('<br>')}</h1>`; };
+  const head = (t, cap, h) => { const f = fit(t, 936, talk ? (status ? 270 : 214) : h, s?.cap && !status ? s.cap : talk ? (status ? 140 : 112) : cap, s?.lines || (status && s?.statusLines) || 1); return `<h1 style="font-size:${f.size}px">${f.lines.map(esc).join('<br>')}</h1>`; };
   const end = `<div class="end"><img src="assets/logo/legon-sda-primary--${s ? 'white' : 'denim'}.svg" alt="Legon Seventh-day Adventist Church"><span>${esc(b.handle)}</span></div>`;
   const days = Object.values(b.services).map(v => v.date).filter(Boolean).sort(), span = days.length ? `${when(days[0]).date} to ${when(days.at(-1)).date}` : '';
   let html;
@@ -116,6 +118,7 @@ window.ready = (async () => {
   await Promise.all(prints.flatMap(e => [...e.querySelectorAll('.pic')].map(async p => { const im = new Image(); im.src = p.style.backgroundImage.slice(5, -2); await im.decode(); })));
   // the words take the room they need; the picture takes the rest
   await Promise.all([...document.images].map(i => i.decode()));
+  if (s?.cap || s?.statusLines) for (const e of lift.querySelectorAll('.sub')) for (let z = parseFloat(getComputedStyle(e).fontSize); e.offsetHeight > z * 1.6 && z > (status ? 37 : 33); z -= .5) e.style.fontSize = z + 'px';      // the verse on one line
   for (const e of lift.querySelectorAll('.one')) for (let z = parseFloat(getComputedStyle(e).fontSize); e.scrollWidth > e.clientWidth && z > 30; z -= .5) e.style.fontSize = z + 'px';
   const sheet = lift.firstChild; sheet.style.height = 'auto'; const need = sheet.getBoundingClientRect().height, foot = status ? 196 : 40, free = H - foot - need, top = Math.round(Math.min(status ? 930 : a4 ? 900 : 730, free)), spare = H - foot - top - need;
   lift.style.top = top + 'px'; melt.style.top = top - 150 + 'px'; sheet.style.height = '100%'; const f0 = sheet.querySelector('.facts,.rows'); f0.style.marginTop = parseFloat(getComputedStyle(f0).marginTop) + spare + 'px';

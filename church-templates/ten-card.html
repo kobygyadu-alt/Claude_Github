@@ -16,14 +16,14 @@ body>*{position:absolute}.sky{inset:0;background-size:cover;background-position:
 h1{font-family:Fraunces;font-weight:650;letter-spacing:-.018em;line-height:1.03;font-variation-settings:'opsz' 144;text-wrap:balance}
 .by{font-size:39px;font-weight:600;color:var(--peach);margin-top:40px}
 .pts h1{margin-bottom:38px}.pts li{list-style:none;border-top:3px solid #FBF6EA45;padding:33px 0 36px;display:grid;grid-template-columns:92px 1fr}.pts ul{padding:0}
-.pts li>b{font-weight:700;font-size:80px;line-height:.92;color:var(--peach)}.pts h2{font-size:54px;line-height:1.08;font-weight:700}.pts p{font-size:47px;line-height:1.22;margin-top:8px}
+.pts li>b{font-weight:700;font-size:80px;line-height:.92;color:var(--peach)}.pts h2{font-size:54px;line-height:1.08;font-weight:700}.pts p{font-size:47px;line-height:1.22;margin-top:8px;text-wrap:balance}
 .status .pts li{padding:44px 0 48px}.status .pts p{font-size:52px}.status .pts h2{font-size:60px}
 .foot{left:var(--m);right:var(--m);bottom:var(--foot);display:flex;justify-content:space-between;align-items:center;font-size:33px;font-weight:500}.foot img{width:400px;margin:-12px 0 -14px -30px}
 </style><body><script>
 window.ready = (async () => {
   const q = new URLSearchParams(location.search), n = +q.get('day'), kind = q.get('kind'), st = q.get('size') === 'status', d = (await (await fetch('briefs/private-ten-cards.json')).json())[n], H = st ? 1920 : 1350;
   document.documentElement.className = (st ? 'status ' : '') + kind;
-  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;'), sp = 'M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z';
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/O Lord, (\w+)/g, 'O\u00a0Lord,\u00a0$1'), sp = 'M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z';
   document.body.innerHTML = `<div class="sky" style="background-image:url(assets/private-ten-sky.jpg)"></div><div class="veil"></div><div class="grain"></div>
     <div class="head"><span>${kind === 'quote' ? '10 Days of Prayer' : 'Prayer points'}, Day ${n}</span><div class="stars">${[...Array(10)].map((_, i) => `<svg viewBox="0 0 24 24"><path d="${sp}" fill="${i < n ? '#FFB994' : 'none'}" stroke="${i < n ? '#FFB994' : '#FBF6EA80'}" stroke-width="1.4"/></svg>`).join('')}</div></div>
     <div class="main ${kind === 'quote' ? '' : 'pts'}">${kind === 'quote' ? `<h1>“${esc(d.quote)}”</h1><div class="by">${esc(d.by)}</div>` : `<h1>${esc(d.theme)}</h1><ul>${d.points.map(([a, b], i) => `<li><b>${i + 1}</b><div><h2>${esc(a)}</h2><p>${esc(b)}</p></div></li>`).join('')}</ul>`}</div>

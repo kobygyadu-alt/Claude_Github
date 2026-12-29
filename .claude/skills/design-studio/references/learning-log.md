@@ -4,6 +4,10 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 
 ## 2026-12-29: 10 Days of Prayer set
 - **Read the whole study pack before designing.** The idea (a sealed book opens) came from the Day 8 reading, not from the poster.
+- **Final review scored it 7/10** and found what we had missed: mirrored sky, a ghost Bible, an object that read as a barrel, stars under WhatsApp's buttons. Get the review before calling a set finished.
+- **In a series, hold the title height still.** Same number of lines and one size cap; only the picture and words change.
+- **Don't put a website beside "Pray with us"** when the meeting is somewhere else. Say what the link gives.
+- **If a flyer asks people to do something, supply the tool:** the prayer card for writing names.
 - **Make a countdown useful.** Each day asks for one step of preparation instead of only showing a number.
 - **Let a counter build:** one more star each day. Check that the picture never hides the lit ones.
 - **Look for unintended symbols in supplied pictures.** The cornerstone carried an emblem like a scarab; it was replaced with plain stone.
