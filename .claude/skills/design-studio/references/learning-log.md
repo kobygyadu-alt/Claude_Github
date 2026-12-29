@@ -2,6 +2,12 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2026-12-29: The table (year-round template)
+- **Build a system on one place, not one layout.** The same table, camera and light make every service recognisable; the objects tell them apart.
+- **Keep the idea in the details too.** "Always a place for you" became the paper place card that carries the date and time.
+- **Share the light.** Multiplying the table's own sunbeams over the paper and the letters makes added pieces look photographed.
+- **Give each service its own positions** for headline and card, in photo units, and let a script check for overlaps.
+
 ## 2026-12-29: A series that ends
 - **Let the last flyer answer the first question.** The blank stone asked "What will you bring to the altar?"; on the day it says "me" (Romans 12:1). Plan a series so the final post resolves it.
 - **Put a flame on a dark ground.** On a lit surface it looks see-through.

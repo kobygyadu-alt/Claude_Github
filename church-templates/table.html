@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>The table</title>
+<!-- One table, always a place for you. The year-round template for every service.
+     Wording: a week file in briefs/. Render: node table.mjs briefs/private-week.json   Positions below are in photo units (1500 x 2000). -->
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/pairs/FrauncesFull.woff2);font-weight:100 900}
+@font-face{font-family:Outfit;src:url(fonts/pairs/Outfit.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{position:relative;width:1080px;overflow:hidden;font-family:Outfit;background:#1a120b;color:#F8F4EA}
+body>*{position:absolute}
+#photo{transform-origin:0 0}
+.shade{background:radial-gradient(closest-side,#160c05d9,#160c05a6 45%,transparent);filter:blur(12px)}
+.name{font-weight:600;font-size:34px;line-height:1.1;color:#F3BE50;text-shadow:0 1px 10px #1a0d04}
+h1{font-family:Fraunces;font-weight:650;line-height:.92;letter-spacing:-.03em;white-space:nowrap;padding-bottom:.18em;color:transparent;
+  background-blend-mode:multiply;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 5px #1a0d04a0)}
+.more{font-size:35px;line-height:1.2;font-weight:500;text-shadow:0 1px 10px #1a0d04,0 0 3px #1a0d04}
+.more,.more q{text-wrap:balance}.more q{display:block;quotes:none;margin-top:22px;font-weight:400;font-size:31px;line-height:1.26}.more cite{display:block;margin-top:8px;font-style:normal;font-weight:600;font-size:28px;color:#F3BE50}
+.card{color:#172F49;padding:30px 34px 20px;background-blend-mode:multiply;box-shadow:3px 4px 3px #1a0d0480,14px 18px 22px #1a0d048c,30px 40px 60px #1a0d0470}
+.card .d{font-weight:600;font-size:36px;line-height:1.1}.card .t{font-weight:700;font-size:84px;line-height:1;letter-spacing:-.04em;color:var(--c);margin:2px 0 4px -3px;white-space:nowrap}
+.t small{font-size:.42em;letter-spacing:0;margin-left:.16em;font-weight:600}
+.card p{font-size:31px;line-height:1.24}.card b{font-weight:700}
+.card .who{padding-top:14px;margin-top:14px;border-top:2px solid #172F4930}
+.end{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.end img{width:282px;margin:0 0 0 -16px;display:block}
+.end span{font-weight:600;font-size:28px;color:var(--c);text-align:right;line-height:1.15}
+.wide .cols{display:grid;grid-template-columns:1.12fr 1fr;column-gap:30px}.card .d{white-space:nowrap}.tall .d{font-size:34px}.wide .who{border-top:0;border-left:2px solid #172F4930;margin:4px 0;padding:0 0 0 32px}
+.tall .end{display:block}.tall .end span{display:block;text-align:left;margin:-2px 0 8px}
+.mini{padding:22px 32px 24px;display:grid;grid-template-columns:172px 1fr;column-gap:26px;align-items:center}
+.mini .day{font-family:Fraunces;font-weight:650;font-size:66px;line-height:.92;letter-spacing:-.04em;color:var(--c)}.mini .day small{display:block;font:600 29px/1.1 Outfit;letter-spacing:0;margin-top:9px;color:#172F49}
+.mini .in{border-left:2px solid #172F4930;padding-left:26px}.mini p{font-size:30px;line-height:1.2}.mini h2{font-weight:700;font-size:37px;line-height:1.08;margin:3px 0 5px;letter-spacing:-.015em}.mini .n{font-weight:600;color:var(--c)}
+.foot{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:31px;text-shadow:0 1px 10px #1a0d04}.foot img{width:320px;margin-left:-18px}
+</style>
+<body><script>
+// head / more / card: where each lies on the table, in the space that service leaves empty
+const PLACE = {
+  prayer:    { c: '#244C42', head: [612, 212, 1275, 660], more: [700, 0, 1275], card: ['tall', 612, 1275] },
+  worship:   { c: '#8E3420', head: [612, 212, 1275, 740], more: [822, 790, 1290], card: ['wide', 180, 1290] },
+  study:     { c: '#25456B', head: [800, 212, 1275, 790], more: [800, 0, 1275], card: ['wide', 180, 1290] },
+  communion: { c: '#502C49', head: [815, 690, 1290, 1120], more: [815, 0, 1290], card: ['tall', 200, 775] },
+  washing:   { c: '#285563', head: [860, 212, 1275, 700], more: [860, 0, 1275], card: ['tall', 200, 850] },
+  week:      { c: '#25456B', head: [612, 205, 1275, 470] },
+};
+const q = new URLSearchParams(location.search), kind = q.get('service'), status = q.get('size') === 'status', H = status ? 1920 : 1350;
+const S = status ? .96 : .72, OX = status ? 131 : 0, OY = status ? 0 : 44;                    // photo unit -> page pixel
+const X = v => v * S - OX, Y = v => v * S - OY, el = (cls, html = '', tag = 'div') => { const e = document.createElement(tag); e.className = cls; e.innerHTML = html; document.body.append(e); return e; };
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const lit = (e, map, base) => {      // lay the table's own sunlight over a piece
+  const r = e.getBoundingClientRect(), k = +e.style.zoom || 1, z = `${1500 * S / k}px ${2000 * S / k}px`, at = `${(-OX - r.left) / k}px ${(-OY - r.top) / k}px`;
+  e.style.backgroundImage = `url(assets/private-table-${map}.jpg),${base}`; e.style.backgroundSize = `${z},${base.startsWith('url') ? '1100px auto' : 'auto'}`; e.style.backgroundPosition = `${at},0 0`;
+};
+const when = d => { if (!d) return { day: 'Day', short: 'Day', date: 'date', dm: 'date' }; const D = new Date(d + 'T00:00:00Z'), f = o => D.toLocaleDateString('en-GB', { timeZone: 'UTC', ...o }); return { day: f({ weekday: 'long' }), short: f({ weekday: 'short' }), date: f({ day: 'numeric', month: 'long' }), dm: f({ day: 'numeric', month: 'short' }) }; };
+const time = (s, tag = 'small') => { const [t, ap] = s.time.split(' '); return `${esc(t)}<${tag}>${esc(ap || '')}${s.online ? ' GMT' : ''}</${tag}>`; };
+function headline(text, [x0, y0, x1, y1], cap = 150) {      // choose the line breaks that allow the largest letters
+  const w = text.split(/\s+/), n = w.length, maxW = Math.min(X(x1), 1018) - X(x0), maxH = (y1 - y0) * S, c = document.createElement('canvas').getContext('2d'); c.font = '650 100px Fraunces'; c.letterSpacing = '-3px';
+  let best = { size: 0 };
+  for (let m = 0; m < 1 << (n - 1); m++) {
+    const lines = [w[0]]; for (let i = 1; i < n; i++) m >> (i - 1) & 1 ? lines.push(w[i]) : lines[lines.length - 1] += ' ' + w[i];
+    const size = Math.min(cap, maxW / Math.max(...lines.map(l => c.measureText(l).width)) * 100, maxH / (lines.length * .92));
+    if (size * .94 ** lines.length > (best.score || 0)) best = { size, lines, score: size * .94 ** lines.length };      // fewer lines unless more are clearly bigger
+  }
+  const h = el('', best.lines.map(esc).join('<br>'), 'h1'); h.style.cssText = `left:${X(x0)}px;top:${Y(y0)}px;font-size:${best.size}px`; return h;
+}
+window.ready = (async () => {
+  const b = await (await fetch(q.get('brief'))).json(), P = PLACE[kind], s = b.services[kind], C = kind === 'week' ? null : P.card;
+  document.body.style.height = H + 'px'; document.documentElement.style.setProperty('--c', P.c);
+  await Promise.all([document.fonts.load('650 100px Fraunces'), document.fonts.load('600 30px Outfit')]);
+  const ph = el('', '', 'img'); ph.id = 'photo'; ph.src = `assets/private-table-${kind === 'week' ? 'empty' : kind}.jpg`; ph.style.cssText = `left:${-OX}px;top:${-OY}px;width:${1500 * S}px`;
+  const [hx, hy, hx1] = P.head, drop = status && hy < 300 ? 60 : 0, box = [hx, hy + 62 + drop, hx1, P.head[3] + drop * .4];
+  const sh = el('shade'), nm = el('name', esc(kind === 'week' ? b.invite : s.name)); nm.style.cssText = `left:${X(hx) + 3}px;top:${Y(hy + drop)}px;max-width:${Math.min(X(hx1), 1018) - X(hx)}px`;
+  if (nm.offsetHeight > 50) box[1] += 44 / S;
+  const h = headline(kind === 'week' ? (b.title || 'This week') : s.theme, box, status ? 178 : 150); let end = h.getBoundingClientRect().bottom - parseFloat(h.style.fontSize) * .1;
+  if (C && (s.sub || s.verse)) { const m = el('more', `${esc(s.sub)}${s.verse ? `<q>“${esc(s.verse)}”</q><cite>${esc(s.verseRef)}</cite>` : ''}`), [mx, my, mx1] = P.more; m.style.cssText = `left:${X(my ? mx : hx) + 3}px;top:${my ? Y(my) : end + 6}px;width:${Math.min(X(mx1), 1024) - X(my ? mx : hx)}px`; end = m.getBoundingClientRect().bottom; }
+  const r = h.getBoundingClientRect(); sh.style.cssText = `left:${X(hx) - 170}px;top:${Y(hy) - 130}px;width:${Math.max(r.width, 300) + 340}px;height:${end - Y(hy) + 260}px`;
+  lit(h, 'paint', 'linear-gradient(#FFFBF0,#FFFBF0)');
+  const cards = [];
+  if (C) {
+    const [shape, x0, x1] = C, w = when(s.date), L = Math.max(X(x0), 56), k = el(`card ${shape}`, `<div class="cols"><div><div class="d">${w.day}, ${w.date}</div><div class="t">${time(s)}</div><p><b>${esc(s.venue)}</b>${s.note ? `<br>${esc(s.note)}` : ''}</p></div>
+      <div class="who"><p><b>${esc(s.speaker)}</b></p><p>${esc(s.scripture)}</p></div></div><div class="end"><img src="assets/logo/legon-sda-primary--denim.svg" alt="Legon Seventh-day Adventist Church"><span>${esc(b.invite)}<br>${esc(b.handle)}</span></div>`);
+    const z = status ? 1.12 : 1; k.style.cssText = `zoom:${z};left:${L / z}px;width:${(Math.min(X(x1), 1024) - L) / z}px;bottom:${(status ? 200 : 62) / z}px`; cards.push(k);
+  } else {
+    const list = Object.entries(b.services).sort((a, c) => a[1].date < c[1].date ? -1 : 1); const z = status ? 1.14 : 1.08; let y = Y(status ? 560 : 495); const gap = status ? 50 : 26;
+    list.forEach(([key, v], i) => { const w = when(v.date), k = el('card mini', `<div class="day">${w.short}<small>${w.dm}</small></div><div class="in"><p class="n">${esc(v.name)}</p><h2>${esc(v.theme)}</h2><p>${esc(v.time)}${v.online ? ' GMT' : ''}, ${esc(v.venue)}</p>${v.note ? `<p>${esc(v.note)}</p>` : ''}</div>`);
+      k.style.cssText = `--c:${PLACE[key].c};zoom:${z};left:${(status ? i % 2 ? 100 : 56 : i % 2 ? 136 : 92) / z}px;width:${(status ? 924 : 856) / z}px;top:${y / z}px`; y += k.getBoundingClientRect().height + gap; cards.push(k); });
+    const f = el('foot', `<img src="assets/logo/legon-sda-primary--white.svg" alt="Legon Seventh-day Adventist Church"><span>${esc(b.handle)}</span>`); f.style.cssText = `left:${status ? 60 : 96}px;width:${status ? 960 : 892}px;top:${status ? y + 6 : y - 12}px`;
+  }
+  cards.forEach((k, i) => { lit(k, 'light', 'url(assets/private-paper.jpg)'); k.style.transform = `rotate(${[-.9, .8, -.6][i]}deg)`; });
+  await Promise.all([...document.images].map(i => i.decode()));
+  return cards.map(k => Math.round((k.getBoundingClientRect().top + OY) / S));
+})();
+</script></body></html>

@@ -1,0 +1,8 @@
+{
+  "handle": "@LegonSDA",
+  "invite": "There’s a place for you.",
+  "services": {
+    "communion": { "name": "Communion Service", "theme": "Come to the Table", "sub": "This do in remembrance of me. Luke 22:19", "speaker": "Speaker’s name", "scripture": "Scripture reading", "date": "", "time": "0:00 AM", "venue": "Venue" },
+    "washing": { "name": "Foot Washing", "theme": "As I Have Done to You", "sub": "John 13:15", "speaker": "Leader’s name", "scripture": "Scripture reading", "date": "", "time": "0:00 AM", "venue": "Venue" }
+  }
+}
