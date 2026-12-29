@@ -2,6 +2,11 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2026-12-29: The clock of stones
+- **Client feedback:** "It can be better." The first reminder was a good photo with words under it, not an idea. Before showing work, ask what the picture says without the words.
+- **Look for a second meaning in the objects.** Twelve stones, a year ending and a pair of hands made a clock. The blank stone at twelve answers the question in the headline.
+- **Combine photos by turning them together,** each with its own real shadow, so the light agrees. Cut hands out properly and keep their original tones; colour thresholds alone eat into skin.
+
 ## 2026-12-29: Back to the Altar
 - **Read the verses around the verse.** 1 Kings 18:30 names the altar; verse 31 has twelve stones, which matched twelve months and gave us the idea.
 - **Stack in overlapping courses.** Four neat columns looked like balancing stones; courses of five, four and three looked like an altar.
