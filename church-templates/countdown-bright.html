@@ -52,13 +52,22 @@ body>*{position:absolute}
 .where{white-space:normal;background:var(--pale);color:var(--ink)}.where svg{width:70px}
 .foot{top:1221px;left:0;width:1080px;display:flex;justify-content:center;gap:40px;font-weight:700;font-size:46px;line-height:1;letter-spacing:.04em}
 .foot div{display:flex;align-items:center;gap:12px}.foot svg{width:38px;color:var(--lime)}.foot:has(div+div){left:50%;width:max-content;transform:translateX(-50%);background:var(--dark);border-radius:40px;padding:12px 34px;margin-top:-12px;gap:32px;font-size:42px}
+/* WhatsApp status, 1080x1920: same pieces, more room. Words stay between 200 and 1620px. */
+.status body{height:1920px;background:linear-gradient(#FFF 755px,var(--mid1) 971px,var(--mid2) 1106px,var(--dark) 1241px)}
+.status .fill:not(.wedge){inset:0 0 auto;height:1350px}
+.status :is(.fill:not(.wedge),.num,.togo,.badge,.frame,.rings){translate:0 215px}
+.status .logo{top:185px}.status .theme{top:1178px;font-size:84px}.status .cards{top:1312px}.status .foot{top:1550px;font-size:52px}
+.status .leaves{overflow:visible}
+.status .shadow{filter:drop-shadow(0 12px 20px color-mix(in srgb,var(--dark) 35%,transparent))}
+.status .gl{transform:translate(170px,1835px) scale(1.15) translate(-177px,-1310px)}
+.status .gr{transform:translate(910px,1835px) scale(1.15) translate(-903px,-1310px)}
 </style>
 
 <div class="fill wedge wl"></div><div class="fill wedge wr"></div>
-<svg class="leaves" width="1080" height="1350" viewBox="0 0 1080 1350" aria-hidden="true"><g fill="none" stroke="var(--wedge)" opacity=".13" stroke-width="16"><circle cx="130" cy="560" r="150"/><circle cx="130" cy="560" r="300"/><circle cx="1010" cy="880" r="240"/></g></svg>
+<svg class="leaves rings" width="1080" height="1350" viewBox="0 0 1080 1350" aria-hidden="true"><g fill="none" stroke="var(--wedge)" opacity=".13" stroke-width="16"><circle cx="130" cy="560" r="150"/><circle cx="130" cy="560" r="300"/><circle cx="1010" cy="880" r="240"/></g></svg>
 <div class="frame"><img id="under" alt=""><img id="photo" alt=""></div>
 <svg class="leaves" width="1080" height="1350" viewBox="0 0 1080 1350" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1050" x2="0" y2="1350" gradientUnits="userSpaceOnUse"><stop stop-color="var(--shape1)"/><stop offset="1" stop-color="var(--shape2)"/></linearGradient></defs>
-<g fill="url(#lg)"><path d="M-90 1096H10.0A150.0 150.0 0 0 1 160 1246.0V1346H60.0A150.0 150.0 0 0 1 -90 1196.0Z" transform="rotate(-8 35.0 1221.0)"/><path d="M328 1150V1210.0A90.0 90.0 0 0 1 238.0 1300H178V1240.0A90.0 90.0 0 0 1 268.0 1150Z" transform="rotate(-8 253.0 1225.0)"/><path d="M-30 1352V1356.0A6.0 6.0 0 0 1 -36.0 1362H-40V1358.0A6.0 6.0 0 0 1 -34.0 1352Z" transform="rotate(0 -35.0 1357.0)"/><path d="M196 1312H264.0A102.0 102.0 0 0 1 366 1414.0V1482H298.0A102.0 102.0 0 0 1 196 1380.0Z" transform="rotate(-8 281.0 1397.0)"/><path d="M1175 1072V1172.0A150.0 150.0 0 0 1 1025.0 1322H925V1222.0A150.0 150.0 0 0 1 1075.0 1072Z" transform="rotate(8 1050.0 1197.0)"/><path d="M752 1150H812.0A90.0 90.0 0 0 1 902 1240.0V1300H842.0A90.0 90.0 0 0 1 752 1210.0Z" transform="rotate(8 827.0 1225.0)"/><path d="M884 1312V1380.0A102.0 102.0 0 0 1 782.0 1482H714V1414.0A102.0 102.0 0 0 1 816.0 1312Z" transform="rotate(8 799.0 1397.0)"/><path d="M930 1340H998.0A102.0 102.0 0 0 1 1100 1442.0V1510H1032.0A102.0 102.0 0 0 1 930 1408.0Z" transform="rotate(8 1015.0 1425.0)"/><path d="M150 1364V1432.0A102.0 102.0 0 0 1 48.0 1534H-20V1466.0A102.0 102.0 0 0 1 82.0 1364Z" transform="rotate(-8 65.0 1449.0)"/></g></svg>
+<g fill="url(#lg)"><g class="gl"><path d="M-90 1096H10.0A150.0 150.0 0 0 1 160 1246.0V1346H60.0A150.0 150.0 0 0 1 -90 1196.0Z" transform="rotate(-8 35.0 1221.0)"/><path d="M328 1150V1210.0A90.0 90.0 0 0 1 238.0 1300H178V1240.0A90.0 90.0 0 0 1 268.0 1150Z" transform="rotate(-8 253.0 1225.0)"/><path d="M196 1312H264.0A102.0 102.0 0 0 1 366 1414.0V1482H298.0A102.0 102.0 0 0 1 196 1380.0Z" transform="rotate(-8 281.0 1397.0)"/><path d="M150 1364V1432.0A102.0 102.0 0 0 1 48.0 1534H-20V1466.0A102.0 102.0 0 0 1 82.0 1364Z" transform="rotate(-8 65.0 1449.0)"/></g><g class="gr"><path d="M1175 1072V1172.0A150.0 150.0 0 0 1 1025.0 1322H925V1222.0A150.0 150.0 0 0 1 1075.0 1072Z" transform="rotate(8 1050.0 1197.0)"/><path d="M752 1150H812.0A90.0 90.0 0 0 1 902 1240.0V1300H842.0A90.0 90.0 0 0 1 752 1210.0Z" transform="rotate(8 827.0 1225.0)"/><path d="M884 1312V1380.0A102.0 102.0 0 0 1 782.0 1482H714V1414.0A102.0 102.0 0 0 1 816.0 1312Z" transform="rotate(8 799.0 1397.0)"/><path d="M930 1340H998.0A102.0 102.0 0 0 1 1100 1442.0V1510H1032.0A102.0 102.0 0 0 1 930 1408.0Z" transform="rotate(8 1015.0 1425.0)"/></g></g></svg>
 <img class="logo" src="assets/logo/legon-sda-primary--denim.svg" alt="Legon Seventh-day Adventist Church">
 <div class="fill shadow"><div class="back"></div></div>
 <div class="fill"><div class="front"></div></div>
@@ -78,7 +87,8 @@ const icons = {
   phone: `<path fill="currentColor" d="${phone}"/>`,
   whatsapp: `<path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M2.5 21.5l1.4-5A9.5 9.5 0 1 1 7.5 20.2z"/><path fill="currentColor" transform="translate(6.2 6.2) scale(.49)" d="${phone}"/>`,
 };
-document.documentElement.className = new URLSearchParams(location.search).get('colour') || '';
+const q = new URLSearchParams(location.search);
+document.documentElement.className = `${q.get('colour') || ''} ${q.get('size') || ''}`;
 window.ready = (async () => {
   const b = await (await fetch('briefs/private-countdown.json')).json();
   const put = (id, t) => document.getElementById(id).textContent = t;

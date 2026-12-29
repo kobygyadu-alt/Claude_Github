@@ -1,6 +1,7 @@
 // node render-countdown.mjs          countdown.html        -> output/private-countdown-green.jpg
 // node render-countdown.mjs bright   countdown-bright.html -> output/private-countdown-bright.jpg
 // blue, clay, plum or midnight use the bright layout in church palette colours
+// add "status" for the 1080x1920 WhatsApp size, e.g. node render-countdown.mjs plum status
 import { createRequire } from 'module';
 import { execSync } from 'child_process';
 import http from 'http'; import fs from 'fs'; import path from 'path';
@@ -10,7 +11,8 @@ let pw; try { pw = require('playwright'); } catch { pw = require(execSync('npm r
 const here = path.dirname(fileURLToPath(import.meta.url));
 const name = process.argv[2] || 'green';
 if (!['green', 'bright', 'blue', 'clay', 'plum', 'midnight'].includes(name)) throw new Error('Unknown version: ' + name);
-const bright = name !== 'green';
+const bright = name !== 'green', status = process.argv[3] === 'status';
+if (status && !bright) throw new Error('The status size needs bright, blue, clay, plum or midnight');
 const types = { '.html': 'text/html', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 const server = http.createServer((q, r) => {
   const f = path.join(here, decodeURIComponent(new URL(q.url, 'http://x').pathname));
@@ -20,14 +22,14 @@ const server = http.createServer((q, r) => {
 await new Promise(r => server.once('listening', r));
 const browser = await pw.chromium.launch();
 try {
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 2 });
-  await page.goto(`http://127.0.0.1:${server.address().port}/${bright ? 'countdown-bright' : 'countdown'}.html?colour=${name}`);
+  const page = await browser.newPage({ viewport: { width: 1080, height: status ? 1920 : 1350 }, deviceScaleFactor: 2 });
+  await page.goto(`http://127.0.0.1:${server.address().port}/${bright ? 'countdown-bright' : 'countdown'}.html?colour=${name}${status ? '&size=status' : ''}`);
   await page.evaluate(() => window.ready);
   const b = JSON.parse(fs.readFileSync(path.join(here, 'briefs/private-countdown.json'), 'utf8'));
   const { text, bad } = await page.evaluate(() => ({ text: document.body.textContent,
     bad: [...document.querySelectorAll('.card,.num,.togo,.theme,.badge div,.foot')].filter(e => { const r = e.getBoundingClientRect(); return e.scrollWidth > e.clientWidth + 1 || r.left < 0 || r.right > 1080; }).map(e => e.textContent.trim()) }));
   const missing = [...b.badge, ...b.venue, b.theme, b.time, b.phone, b.website, b.whatsapp].filter(t => t && !text.includes(t));
   console.log('Missing words:', missing, '| Too wide:', bad);
-  const out = path.join(here, `output/private-countdown-${name === 'plum' ? 'plum-new' : name}.jpg`);
+  const out = path.join(here, `output/private-countdown-${name === 'plum' ? 'plum-new' : name}${status ? '-status' : ''}.jpg`);
   await page.screenshot({ path: out, type: 'jpeg', quality: 93 }); console.log(out);
 } finally { await browser.close(); server.close(); }
