@@ -17,6 +17,7 @@ body{position:relative;width:1080px;overflow:hidden;font-family:Outfit;color:var
 .print{position:absolute;width:360px;height:480px;padding:16px;background:#F7F1E4;color:#15304f;transform-origin:50% 0;box-shadow:2px 3px 3px #1a0d04a6,9px 14px 18px #1a0d0485,20px 30px 44px #1a0d0459}
 .print .pic{height:328px;background-color:color-mix(in srgb,rgb(var(--f)) 62%,#e9d9bd);background-size:cover;background-position:50% 0;display:grid;place-items:end center;overflow:hidden}
 .print .cap{height:120px;display:grid;place-content:center;text-align:center}.print .cap b{font-weight:700;font-size:33px;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}.print .cap span{font-size:28px;line-height:1.15;margin-top:5px;font-weight:500}
+.who1{position:absolute;filter:drop-shadow(0 10px 22px #0007)}
 .read{font-size:35px;line-height:1.25;margin-top:9px;color:#FBF6EAE0;text-wrap:balance}h1+.read{margin-top:26px}
 .melt{position:absolute;left:0;right:0;bottom:0;background:radial-gradient(1000px 420px at 24% 520px,#ffffff14,transparent 72%),linear-gradient(rgb(var(--f)/0),rgb(var(--f)/.06) 25px,rgb(var(--f)/.22) 55px,rgb(var(--f)/.48) 88px,rgb(var(--f)/.74) 120px,rgb(var(--f)/.91) 152px,rgb(var(--f)/.98) 185px,rgb(var(--f)) 220px,color-mix(in srgb,rgb(var(--f)),#000 12%) 100%)}
 .grain{position:absolute;inset:0;background:url(assets/grain.png);mix-blend-mode:overlay;opacity:.16;pointer-events:none}
@@ -31,6 +32,7 @@ h1{font-family:Fraunces;font-weight:650;line-height:.98;letter-spacing:-.018em;w
 .t{font-weight:700;font-size:98px;line-height:.92;letter-spacing:-.045em;color:var(--gold);margin:4px 0 6px -4px;white-space:nowrap}.t small{font-size:.35em;letter-spacing:0;margin-left:.16em;font-weight:600}
 .end{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:33px;font-weight:500}.end b{font-size:38px;font-weight:700;color:var(--gold)}.end img{width:400px;aspect-ratio:778.49/253.57;margin:-12px 0 -14px -30px;display:block}.end span{text-align:right;line-height:1.2}
 .row{display:grid;grid-template-columns:168px 1fr auto;column-gap:26px;align-items:center;border-top:3px solid #FBF6EA59;padding:18px 0}
+.row{position:relative;padding-left:26px!important}.row:before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:9px;border-radius:5px;background:var(--b)}
 .row .day{font-family:Fraunces;font-weight:650;font-size:70px;line-height:.9;letter-spacing:-.04em;color:var(--gold)}.row .day small{display:block;font:600 32px/1.1 Outfit;letter-spacing:0;margin-top:8px;color:var(--ink)}
 .row .n{font-weight:700;font-size:39px;line-height:1.12;letter-spacing:-.01em}.row p{font-size:33px;line-height:1.24}.row .at{font-weight:700;font-size:58px;line-height:1;letter-spacing:-.04em;color:var(--gold);text-align:right;white-space:nowrap}.row .at small{display:block;font-size:30px;letter-spacing:0;font-weight:600;margin-top:5px}
 .rows{margin-top:26px}
@@ -39,10 +41,17 @@ h1{font-family:Fraunces;font-weight:650;line-height:.98;letter-spacing:-.018em;w
 <body><script>
 // f: the service's deep colour (r g b). see: the part of the photo (top, bottom) that must show.
 const LOOK = {
-  prayer:    { f: '12 58 46',  see: [690, 1440], you: [950, 1040, -5], head: 224, talk: { see: [905, 1500], you: [395, 1010, -4, '', .74], img: 'prayer-speaker' } }, worship: { f: '112 32 20', see: [735, 1225], you: [1030, 985, 6], talk: { see: [740, 1500], you: [470, 1345, -5, '', .74], img: 'worship-speaker' } },
-  study:     { f: '16 52 92',  see: [430, 1320], you: [1058, 1080, 14, 'bare', .7], talk: { see: [405, 1200], you: [440, 1090, -7, '', .74], img: 'study-speaker' } }, communion: { f: '86 24 64', see: [305, 1110], you: [1110, 748, 5, '', .92], img: 'communion-top' },
-  washing:   { f: '10 74 88',  see: [205, 1180], you: [1085, 640, -6], img: 'washing-top', talk: { see: [205, 1090], you: [430, 985, -5, '', .74], img: 'washing-speaker' } }, week: { f: '44 24 10', see: [340, 925], you: [330, 650, -8, '', .8], img: 'hands' },
+  prayer:    { f: '10 72 50',  see: [690, 1440], you: [950, 1040, -5], head: 224, talk: { see: [905, 1500], you: [395, 1010, -4, '', .74], img: 'prayer-speaker' } }, worship: { f: '11 62 112', see: [735, 1225], you: [1030, 985, 6], talk: { see: [740, 1500], you: [470, 1345, -5, '', .74], img: 'worship-speaker' } },
+  study:     { f: '62 34 104',  see: [430, 1320], you: [1058, 1080, 14, 'bare', .7], talk: { see: [405, 1200], you: [440, 1090, -7, '', .74], img: 'study-speaker' } }, communion: { f: '98 14 36', see: [305, 1110], you: [1110, 748, 5, '', .92], img: 'communion-top' },
+  washing:   { f: '4 86 96',  see: [205, 1180], you: [1085, 640, -6], img: 'washing-top', talk: { see: [205, 1090], you: [430, 985, -5, '', .74], img: 'washing-speaker' } }, week: { f: '44 24 10', see: [340, 925], you: [330, 650, -8, '', .8], img: 'hands' },
 };
+// Pictures that can change from week to week. size: the file; see: top and bottom of the subject; cx: its centre.
+const PICS = {
+  candle: { size: [1728, 2304], see: [1385, 2060], cx: 1090 }, seedling: { size: [1138, 1200], see: [385, 865], tall: [240, 860], cx: 574 }, tablets: { size: [1200, 1543], see: [575, 1230], cx: 640 },
+  supper: { size: [941, 1672], see: [985, 1330], cx: 580 }, sunset: { size: [1024, 1536], see: [430, 1080], cx: 640 }, bible: { size: [833, 1000], see: [150, 505], cx: 415 },
+  kneel: { size: [504, 626], see: [25, 590], cx: 215 }, dove: { size: [996, 1200], see: [355, 805], cx: 485 },
+};
+const BAR = { prayer: '#2FA875', worship: '#3C97E0', study: '#9A72E0', communion: '#D8405F', washing: '#1FB5C4' };
 const q = new URLSearchParams(location.search), kind = q.get('service'), status = q.get('size') === 'status', H = status ? 1920 : 1350, L = LOOK[kind];
 document.documentElement.className = status ? 'status' : 'feed'; document.documentElement.style.setProperty('--f', L.f); document.body.style.height = H + 'px';
 const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -60,17 +69,17 @@ function fit(text, maxW, maxH, cap) {      // the line breaks that allow the lar
 window.ready = (async () => {
   const b = await (await fetch(q.get('brief'))).json(), s = b.services[kind];
   await Promise.all([document.fonts.load('650 100px Fraunces'), document.fonts.load('600 30px Outfit'), document.fonts.load('700 30px Outfit'), document.fonts.load('100px Reenie')]);
-  const people = (s?.speakers || []).filter(p => p.photo), talk = kind !== 'communion' && people.length > 0, V = people.length > 1 ? { see: [300, 1000], you: [1252, 860, 6, '', .66], img: 'empty' } : talk ? { ...L, ...L.talk } : L;
+  const pic = PICS[s?.picture], people = (s?.speakers || []).filter(p => p.photo), cut = pic && people.length === 1, talk = !pic && kind !== 'communion' && people.length > 0, V = people.length > 1 ? { see: [300, 1000], you: [1252, 860, 6, '', .66], img: 'empty' } : talk ? { ...L, ...L.talk } : L;
   if (s?.speakers) s.speaker = s.speakers.map(p => p.name).join(' and ');
   const S = status ? .8 : .72, scene = document.createElement('div'), [cx, cy, turn, bare, small = 1] = V.you; scene.id = 'scene'; scene.style.cssText = `left:${status ? -58 : 0}px;transform:scale(${S})`;
-  scene.innerHTML = `<img src="assets/private-table-${V.img || kind}.jpg" alt=""><div class="place" style="left:${cx}px;top:${cy}px;scale:${small}${bare ? ';filter:none' : ''}"><div class="you ${bare || ''}" style="rotate:${turn}deg;background:linear-gradient(${95 + turn}deg,#fff ${44 + (cx % 13)}%,#ddd4c4 ${45.6 + (cx % 13)}%,#fff ${48 + (cx % 13)}%),url(assets/private-table-light.jpg) ${200 - cx}px ${125 - cy}px/1500px 2000px,url(assets/private-paper.jpg) 0 0/900px auto"><small>a place for</small>you</div></div>`; document.body.append(scene);
+  scene.innerHTML = `<img src="assets/private-table-${V.img || kind}.jpg" alt=""><div class="place" style="left:${cx}px;top:${cy}px;scale:${small}${bare ? ';filter:none' : ''}"><div class="you ${bare || ''}" style="rotate:${turn}deg;background:linear-gradient(${95 + turn}deg,#fff ${44 + (cx % 13)}%,#ddd4c4 ${45.6 + (cx % 13)}%,#fff ${48 + (cx % 13)}%),url(assets/private-table-light.jpg) ${200 - cx}px ${125 - cy}px/1500px 2000px,url(assets/private-paper.jpg) 0 0/900px auto"><small>a place for</small>you</div></div>`; if (pic) { scene.innerHTML = `<img src="assets/private-pic-${s.picture}.jpg" alt="">`; scene.style.cssText = 'left:0;width:auto;height:auto'; } document.body.append(scene);
   const head = (t, cap, h) => { const f = fit(t, 936, talk ? (status ? 270 : 214) : h, talk ? (status ? 140 : 112) : cap); return `<h1 style="font-size:${f.size}px">${f.lines.map(esc).join('<br>')}</h1>`; };
   const end = `<div class="end"><img src="assets/logo/legon-sda-primary--white.svg" alt="Legon Seventh-day Adventist Church"><span>${esc(b.handle)}</span></div>`;
   const days = Object.values(b.services).map(v => v.date).filter(Boolean).sort(), span = days.length ? `${when(days[0]).date} to ${when(days.at(-1)).date}` : '';
   let html;
   if (s) { const w = when(s.date); html = `<div class="name">${esc(s.name)}</div>${head(s.theme, status ? 164 : 140, status ? 340 : L.head || 264)}${s.sub ? `<div class="sub">${esc(s.sub)}</div>` : ''}${s.scripture && talk ? `<div class="read">${esc(s.scripture).replace(/([A-Za-z]) (\d)/g, '$1&nbsp;$2')}</div>` : ''}${status && s.verse && !talk ? `<div class="verse">“${esc(s.verse)}” <cite>${esc(s.verseRef)}</cite></div>` : ''}
     <div class="facts"><div><p class="one"><b>${w.day}, ${w.date}</b></p><div class="t">${time(s)}</div></div><div><p><b>${esc(s.venue)}</b></p>${s.note ? `<p>${esc(s.note)}</p>` : ''}${talk ? '' : `<p class="who one"><b>${esc(s.speaker)}</b></p>${s.role ? `<p>${esc(s.role)}</p>` : ''}<p style="text-wrap:balance">${esc(s.scripture).replace(/([A-Za-z]) (\d)/g, '$1&nbsp;$2')}</p>`}</div></div>${end}`; }
-  else html = `<div class="name">${span}</div>${head(b.title || 'This week at Legon', status ? 124 : 104, 130)}<div class="rows">${Object.entries(b.services).sort((a, c) => a[1].date < c[1].date ? -1 : 1).map(([k, v]) => { const w = when(v.date); return `<div class="row"><div class="day">${w.short}<small>${w.dm}</small></div><div><div class="n">${esc(v.theme)}</div><p>${esc(v.name)}</p><p>${esc(v.venue)}</p>${v.note ? `<p>${esc(v.note)}</p>` : ''}</div><div class="at">${time(v)}</div></div>`; }).join('')}</div>${end}`;
+  else html = `<div class="name">${span}</div>${head(b.title || 'This week at Legon', status ? 124 : 104, 130)}<div class="rows">${Object.entries(b.services).sort((a, c) => a[1].date < c[1].date ? -1 : 1).map(([k, v]) => { const w = when(v.date); return `<div class="row" style="--b:${BAR[k]}"><div class="day">${w.short}<small>${w.dm}</small></div><div><div class="n">${esc(v.theme)}</div><p>${esc(v.name)}</p><p>${esc(v.venue)}</p>${v.note ? `<p>${esc(v.note)}</p>` : ''}</div><div class="at">${time(v)}</div></div>`; }).join('')}</div>${end}`;
   const lift = document.createElement('div'); lift.className = 'lift'; lift.innerHTML = `<div class="sheet">${html}</div>`; const melt = document.createElement('div'), grain = document.createElement('div'); melt.className = 'melt'; grain.className = 'grain'; document.body.append(melt, grain, lift);
   const two = people.length > 1, prints = talk ? people.slice(0, 2).map((p, i) => { const e = document.createElement('div'); e.className = 'print'; const sample = p.photo === 'sample';
     e.innerHTML = `<div class="pic" style="background-image:url(assets/${sample ? 'speaker-placeholder.svg' : `private-speaker-${encodeURIComponent(p.photo)}.webp`});${sample ? 'background-position:50% 0' : ''}"></div><div class="cap"><b>${esc(p.name)}</b>${p.role ? `<span>${esc(p.role)}</span>` : ''}</div>`;
@@ -81,7 +90,14 @@ window.ready = (async () => {
   for (const e of lift.querySelectorAll('.one')) for (let z = parseFloat(getComputedStyle(e).fontSize); e.scrollWidth > e.clientWidth && z > 30; z -= .5) e.style.fontSize = z + 'px';
   const sheet = lift.firstChild; sheet.style.height = 'auto'; const need = sheet.getBoundingClientRect().height, foot = status ? 196 : 40, free = H - foot - need, top = Math.round(Math.min(status ? 930 : 730, free)), spare = H - foot - top - need;
   lift.style.top = top + 'px'; melt.style.top = top - 150 + 'px'; sheet.style.height = '100%'; const f0 = sheet.querySelector('.facts,.rows'); f0.style.marginTop = parseFloat(getComputedStyle(f0).marginTop) + spare + 'px';
+  if (pic) {      // fill the picture area, keep the subject in view, and move it aside for a speaker
+    if (status && pic.tall) pic.see = pic.tall; const [w, H0] = pic.size, side = s.side || (pic.cx / w > .55 ? 'left' : 'right'), win = top - (status ? 40 : 62), y0 = status ? 190 : 24, need = top + 75;
+    const k = Math.max(1080 / w * (cut ? 1.12 : 1), need / H0, Math.min((win - y0) / (pic.see[1] - pic.see[0]), 1080 / w * 1.25)), aim = cut ? (side === 'left' ? 800 : 300) : 540;
+    const x = Math.min(0, Math.max(1080 - w * k, aim - pic.cx * k)), y = Math.min(0, Math.max(need - H0 * k, (y0 + win) / 2 - (pic.see[0] + pic.see[1]) / 2 * k)), im = scene.firstChild; im.style.width = w * k + 'px'; scene.style.left = x + 'px'; scene.style.top = y + 'px';
+    if (cut) { const p = new Image(), size = Math.min((top - (status ? 215 : 34)) * 1.42, status ? 1180 : 900); p.className = 'who1'; p.src = people[0].photo === 'sample' ? 'assets/speaker-placeholder.svg' : `assets/private-speaker-${encodeURIComponent(people[0].photo)}-full.webp`; p.style.cssText = `width:${size}px;top:${status ? 205 : 26}px;left:${(side === 'left' ? 285 : 795) - size / 2}px`; scene.after(p); }
+  } else {
   const win = (top - 62) / S, [s0, s1] = V.see, from = s1 - s0 > win ? s0 - 12 : (s0 + s1 - win) / 2; scene.style.top = -Math.max(0, from) * S + 'px';
+  }
   const y0 = status ? 222 : 34, size = Math.min(two ? .9 : status ? 1.09 : 1, (top - 22 - y0) / 480);
   prints.forEach(e => { e.style.top = y0 + 'px'; e.style.zoom = 1; e.style.transform = `scale(${size})`; e.style.transformOrigin = '0 0'; if (e.getBoundingClientRect().bottom > top - 6) window.printLow = true; });
   await Promise.all([...document.images].map(i => i.decode()));

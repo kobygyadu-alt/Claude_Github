@@ -2,6 +2,12 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2026-12-29: Client rules for the service series
+- **The logo is the church's name.** Never repeat the full name as the venue; write "At church, Legon".
+- **Each service keeps one colour:** prayer green, Sabbath blue (or turquoise), Bible study purple, communion wine, foot washing turquoise.
+- **Change the picture, keep the lower half.** The coloured information area carries the identity, so pictures can vary weekly.
+- On scenes seen at eye level, a cut-out speaker rising from the colour works; on the overhead table, use a printed photo.
+
 ## 2026-12-29: The table (year-round template)
 - **Build a system on one place, not one layout.** The same table, camera and light make every service recognisable; the objects tell them apart.
 - **Keep the idea in the details too.** "Always a place for you" became the paper place card that carries the date and time.
