@@ -8,6 +8,7 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - **A background should say something.** Star trails turning round the clock's centre carry the idea of time passing, and match the night sky of the main flyer. Trace shadowed edges by hand before placing hands on a dark ground.
 - **The client prefers real, touchable surfaces** (slate, sand, handmade paper, kraft, concrete) to drawn backgrounds. Offer these first. A mark that belongs to the surface, such as chalk on slate or a finger line in sand, adds meaning.
 - **Make the headline belong to the photo.** Chalk letters that follow the slate's own grain looked written there; clean type looked pasted on. Keep small details as clean type.
+- **Match the mark to the surface:** chalk on slate, a finger or carving in sand, charcoal on concrete. Pressed-in letters need crisp, crumbling edges with one shaded wall and one lit wall; soft blur only looks out of focus.
 - **Automatic checks must test the bottom edge too.** Ours only tested the sides and missed a cut-off footer.
 - **Combine photos by turning them together,** each with its own real shadow, so the light agrees. Cut hands out properly and keep their original tones; colour thresholds alone eat into skin.
 

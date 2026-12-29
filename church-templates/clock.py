@@ -2,8 +2,8 @@
 Usage: python3 clock.py stones.jpg stones-cutout.png hands.jpg feed|status "word,word,..."   (11 words, from one o'clock)
 Both photos are turned by the same angle, with their own real shadows, so the light agrees.
 Add --night for a sky of star trails turning round the clock instead of the pale table.
-Or --ground=photo.jpg --name=sand to use a real surface; --ring=finger (a groove in sand) or --ring=chalk joins the stones.
---light=1 puts a soft light on the blank stone and the ground round it, never on the hands. --tight=1 makes a smaller clock with more room for the details.
+Or --ground=photo.jpg --name=sand to use a real surface; --ring=finger (a groove in sand) or --ring=chalk or charcoal joins the stones.
+--light=1 (less on pale ground) puts a soft light on the blank stone and the ground round it, never on the hands. --tight=1 makes a smaller clock with more room for the details.
 Writes assets/private-clock-[night-|name-]<size>.jpg      Needs: numpy scipy pillow opencv-python-headless"""
 import sys
 import cv2
@@ -24,7 +24,7 @@ opt = dict(v[2:].split('=', 1) for v in sys.argv[6:] if v.startswith('--') and '
 night = '--night' in sys.argv; ground = opt.get('ground'); real = night or bool(ground)
 if ground:
     gim = Image.open(ground).convert('RGB'); k0 = max(W * D / gim.width, H * D / gim.height); gim = gim.resize((round(gim.width * k0) + 1, round(gim.height * k0) + 1), Image.LANCZOS)
-    ox, oy = (gim.width - W * D) // 2, (gim.height - H * D) // 2; scene = np.array(gim.crop((ox, oy, ox + W * D, oy + H * D))).astype(float)
+    ox, oy = (gim.width - W * D) // 2, (gim.height - H * D) // 2; scene = np.array(gim.crop((ox, oy, ox + W * D, oy + H * D))).astype(float); scene = np.clip(scene * float(opt.get('lift', 1)), 0, 250)
     g = np.random.default_rng(12); th = np.arctan2(yy / D - cy, xx / D - 540); dist = np.hypot(xx / D - 540, yy / D - cy)
     wob = sum(a * np.sin(n * th + p) for n, a, p in ((1, 3.0, .4), (2, 3.4, 1.9), (3, 2.0, 4.1), (5, 1.3, .8), (9, .7, 2.2)))
     e = dist - R - 104 - wob * .8          # the rim of the clock, just outside the stones
@@ -32,11 +32,11 @@ if ground:
         rough = blur(g.standard_normal((H * D, W * D)), 5); rough /= rough.std(); e = e + rough * 1.5
         hgt = -9 * np.exp(-(e / 9.5) ** 2) + 3.4 * np.exp(-((np.abs(e) - 17) / 6.5) ** 2) + rough * .5 * np.exp(-(e / 24) ** 2)
         gy, gx = np.gradient(hgt, 1 / D); scene *= (1 + np.clip(gx * .78 * -.34 - gy * -.62 * .34 * -1, -.42, .22) - .10 * np.exp(-(e / 9) ** 2))[..., None]
-    if opt.get('ring') == 'chalk':         # broken, dusty line that catches on the slate's grain
+    if opt.get('ring') in ('chalk', 'charcoal'):         # broken, dusty line that catches on the slate's grain
         grain = scene.mean(-1) - blur(scene.mean(-1), 6); grain /= grain.std(); n2 = blur(g.standard_normal((H * D, W * D)), 1.1); n2 /= n2.std()
         press = .62 + .2 * np.sin(2 * th + 1) + .12 * np.sin(5 * th)
         line = np.exp(-(np.abs(e) / 3.6) ** 3) * np.clip(.5 + .33 * grain + .33 * n2, 0, 1) * press + .10 * np.exp(-(e / 17) ** 2)
-        scene = scene * (1 - line[..., None]) + np.array([238, 236, 228.]) * line[..., None]
+        scene = scene * (1 - line[..., None]) + np.array([238, 236, 228.] if opt['ring'] == 'chalk' else [30, 29, 28.]) * line[..., None]
 if night:
     # one long exposure: every star draws an arc round the centre of the clock, warmer as it nears twelve
     g = np.random.default_rng(2026); z = 3; sky = Image.new('RGB', (W * z, H * z)); dr = ImageDraw.Draw(sky); far = np.hypot(560, max(cy, H - cy)) + 20
@@ -138,7 +138,7 @@ if night: shade = shade * (1 - .25 * near)
 put(shade, np.maximum(soft, near[..., 0] * edge(1500 - y, 240)), hx, hy, k, TURN)
 if opt.get('light'):
     far = np.hypot(xx / D - 540, (yy / D - (cy - R)) * .82); fall = np.exp(-(far / 300) ** 2)[..., None]; rest = np.clip((far - 240) / 900, 0, 1)[..., None]
-    scene = scene * (1 + np.array([.46, .27, .12]) * fall - .42 * rest)
+    lt = float(opt['light']); scene = scene * (1 + lt * (np.array([.46, .27, .12]) * fall - .42 * rest))
     blank = Image.new('L', (w, h)); ImageDraw.Draw(blank).polygon([(px * u, py * u) for px, py in [(492, 930), (525, 800), (605, 690), (715, 655), (745, 690), (830, 700), (885, 648), (955, 655),
         (1005, 710), (1055, 780), (1150, 790), (1180, 860), (1165, 905), (1050, 960), (975, 1030), (975, 1085), (900, 1135), (760, 1160), (650, 1095), (585, 1025), (495, 960)]], fill=255)
     a = np.clip(a * (1 + np.array([.25, .19, .10]) * (blur(np.array(blank).astype(float) / 255, 9 * u))[..., None]), 0, 255)

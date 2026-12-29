@@ -19,6 +19,7 @@ body>*{position:absolute}
 .base{grid-column:1/-1;margin-top:calc(8px*var(--s));border-top:2px solid #F8F4EA3d;display:flex;justify-content:space-between;align-items:center;font-size:calc(35px*var(--s));font-weight:600}
 .base img{width:calc(312px*var(--s));margin:0 0 0 calc(-18px*var(--s));display:block}
 .status .base{margin-top:26px;padding-top:10px}
+.pale body{color:#17191C;background:#a9a399}.pale .shade{display:none}.pale .day{color:#74220F}.pale .base{border-color:#17191C55}
 </style>
 <img class="scene" id="scene" alt="Eleven stones in a chalk circle like a clock, each with a word, and two hands placing a blank stone at twelve">
 <canvas id="chalk" role="img"></canvas><div class="shade"></div>
@@ -29,14 +30,16 @@ body>*{position:absolute}
 </div>
 <script>
 const q = new URLSearchParams(location.search), size = q.get('size') === 'status' ? 'status' : 'feed';
-document.documentElement.className = size; const scene = document.getElementById('scene'); scene.src = `assets/private-clock-slate-light-${size}.jpg`;
+const ground = (q.get('colour') || '').split('-')[2] || 'slate', pale = ground !== 'slate';      // slate, sand or concrete
+document.documentElement.className = size + (pale ? ' pale' : '');
+if (pale) document.querySelector('.base img').src = 'assets/logo/legon-sda-primary--black.svg'; const scene = document.getElementById('scene'); scene.src = `assets/private-clock-${ground}-light-${size}.jpg`;
 // Chalk: the letters only take where the slate's own grain stands up, with soft dust round the edges.
 function chalk(lines) {
   const D = 2, W = 1080 * D, H = (size === 'status' ? 1920 : 1350) * D, mid = (size === 'status' ? 702 : 580) * D, px = (size === 'status' ? 112 : 101) * D;
   const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c.getContext('2d', { willReadFrequently: true }); };
   const t = mk(), g = mk(), b = mk(), dust = mk();
   t.font = `640 ${px}px Fraunces`; t.letterSpacing = `${-.022 * px}px`; t.textAlign = 'center'; t.textBaseline = 'alphabetic'; t.fillStyle = '#fff';
-  t.strokeStyle = '#fff'; t.lineWidth = 2.2 * D; t.lineJoin = 'round';      // thicken hairlines: chalk cannot draw them
+  t.strokeStyle = '#fff'; t.lineWidth = (ground === 'sand' ? 4 : 2.2) * D; t.lineJoin = 'round';      // thicken hairlines: chalk cannot draw them
   const lead = px * .93, top = mid - lead * (lines.length - 1) / 2 + px * .27;
   lines.forEach((l, i) => { t.fillText(l, W / 2, top + i * lead); t.strokeText(l, W / 2, top + i * lead); });
   g.drawImage(scene, 0, 0, W, H); b.filter = `blur(${5 * D}px)`; b.drawImage(scene, 0, 0, W, H); dust.filter = `blur(${7 * D}px)`; dust.drawImage(t.canvas, 0, 0);
@@ -44,12 +47,27 @@ function chalk(lines) {
   let seed = 12; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const n = 512, base = Float32Array.from({ length: n * n }, rnd), at = (x, y) => base[(y & 511) * n + (x & 511)];
   const soft = (x, y) => (at(x, y) + at(x + 1, y) + at(x, y + 1) + at(x + 1, y + 1)) / 4;
+  if (ground === 'sand') {                 // pressed in with a finger: a soft trough with pushed-up rims, lit from the lower left
+    const m = mk(); m.filter = `blur(${1.7 * D}px)`; m.drawImage(t.canvas, 0, 0);
+    const M = m.getImageData(0, 0, W, H).data, out = t.createImageData(W, H), o = out.data, A = new Float32Array(W * H), clamp = v => Math.max(0, Math.min(1, v));
+    for (let k = 0, i = 3; k < W * H; k++, i += 4) if (M[i]) { const x = k % W, y = (k / W) | 0; A[k] = clamp((M[i] / 255 - .42 + (soft(x >> 1, y >> 1) - .5) * .75) * 3.2); }      // crumbling edges
+    const s = 5 * D;
+    for (let y = s; y < H - s; y++) for (let x = s; x < W - s; x++) {
+      const k = y * W + x, i = k * 4, a = A[k], near = (A[k - s + s * W] + A[k - (s >> 1) + (s >> 1) * W]) / 2, far = (A[k + s - s * W] + A[k + (s >> 1) - (s >> 1) * W]) / 2;
+      if (!a && !near && !far) continue;
+      const wall = a * (1 - near), glow = a * (1 - far), rim = (1 - a) * far;      // shaded wall, lit wall, pushed-up rim
+      const f = (1 - .60 * a) * (1 - .42 * wall) * (1 + .42 * glow) * (1 + .17 * rim) * (1 - .16 * (1 - a) * near);
+      o[i] = Math.min(255, G[i] * f); o[i + 1] = Math.min(255, G[i + 1] * f * (1 - .07 * a)); o[i + 2] = Math.min(255, G[i + 2] * f * (1 - .16 * a)); o[i + 3] = 255;
+    }
+    const c = document.getElementById('chalk'); c.width = W; c.height = H; c.getContext('2d').putImageData(out, 0, 0); c.setAttribute('aria-label', lines.join(' ')); return;
+  }
+  const ink = ground === 'concrete' ? [26, 25, 25] : [244, 241, 232];
   for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) {
     const a = T.data[i + 3] / 255, d = U[i + 3] / 255; if (!d) continue;
     const grain = (G[i] + G[i + 1] + G[i + 2] - B[i] - B[i + 1] - B[i + 2]) / 48;
     const stroke = soft((x * .55 + y * .25) | 0, (y * .10 - x * .05 + 512) | 0) - .5;      // long marks from the stick
     const take = Math.min(1, Math.max(.52, .98 + .34 * grain + .9 * (soft(x, y) - .5) + .75 * stroke));
-    T.data[i] = 244; T.data[i + 1] = 241; T.data[i + 2] = 232; T.data[i + 3] = 255 * Math.min(1, a * take + (1 - a) * d * .10 * (.4 + rnd()));
+    T.data[i] = ink[0]; T.data[i + 1] = ink[1]; T.data[i + 2] = ink[2]; T.data[i + 3] = 255 * Math.min(1, a * take + (1 - a) * d * .10 * (.4 + rnd()));
   }
   const c = document.getElementById('chalk'); c.width = W; c.height = H; c.getContext('2d').putImageData(T, 0, 0); c.setAttribute('aria-label', lines.join(' '));
 }
