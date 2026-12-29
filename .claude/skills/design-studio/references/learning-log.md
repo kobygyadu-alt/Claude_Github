@@ -103,3 +103,8 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - **From the critique:** keep display tracking near -3.5% so letters touch but never fuse; give the whole poster one right edge; do not tighten small text; never state the meaning twice; put a venue under the date, not under a person's name; clear patterns away from small text.
 - **We declined one suggestion:** brightening a speaker's face. We do not lighten skin; we darken the clothing or background instead.
 - **Gap:** design galleries and most articles are blocked here, so study relies on search summaries and on images the client sends.
+
+## KOY Apparel New Year flyer (December 2026)
+- **Idea:** twelve shirt buttons as twelve months, January in gold. It came from the product, so it passes the swap test.
+- **Method:** a 3D shirt rendered with Blender (`pip install bpy`) gave real cloth, stitching and shadow without stock photos.
+- **Own mistake:** the first weave was too coarse and looked like pixels; threads must be about 2 px at post size.
