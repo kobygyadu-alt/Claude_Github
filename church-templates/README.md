@@ -121,3 +121,5 @@ Node.js with Playwright (`npm i -g playwright`), and Python with `rembg[cpu]` fo
 `node countdown.mjs briefs/private-countdown.json` makes a feed image and a WhatsApp status. The brief needs `badge` (3 lines), `date`, `postDate`, `theme`, `time`, `venue` (2 lines), `phone` and `photo` (a background-free PNG of the group). To make the next day's flyer, change only `postDate`. Font: Sofia Sans Extra Condensed (OFL).
 
 **Green version:** `countdown.html` (1080x1350, Olive & honey) reads the same brief. Render and check it with `node render-countdown.mjs`. Optional brief fields: `website`, `whatsapp`. It needs that small server to load the brief, so double-clicking the HTML file shows no text.
+
+**Bright version:** `countdown-bright.html`, from the same brief: `node render-countdown.mjs bright`. Its brighter greens were requested by the client for this event and are not in the church colour guide.
