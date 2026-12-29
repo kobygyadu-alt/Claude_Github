@@ -6,6 +6,8 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - **The logo is the church's name.** Never repeat the full name as the venue; write "At church, Legon".
 - **Each service keeps one colour:** prayer green, Sabbath blue (or turquoise), Bible study purple, communion wine, foot washing turquoise.
 - **Speaker frames:** the client rejected the arched window and the paper cut-out. Next try was a large frameless portrait on a single-colour scene. Keep texture off faces.
+- **Only the topic gets the serif headline lettering.** A speaker's name in the same type read as a second topic. Set names in plain type with a "Speaker" label.
+- **Weak photo? Show it small.** A head under about 260 px tall goes in a round portrait, not a large one.
 - **Change the picture, keep the lower half.** The coloured information area carries the identity, so pictures can vary weekly.
 - On scenes seen at eye level, a cut-out speaker rising from the colour works; on the overhead table, use a printed photo.
 

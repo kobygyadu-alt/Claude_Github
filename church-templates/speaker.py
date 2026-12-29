@@ -32,7 +32,8 @@ out = im.transform((N, N), Image.AFFINE, (1 / k, 0, left, 0, 1 / k, up), Image.B
 out.save(here / f'assets/private-speaker-{name}.webp', quality=95); print(f'Saved assets/private-speaker-{name}.webp')
 FW, FH = 1900, 1900; k2 = FH * .235 / (chin - top); full = im.transform((FW, FH), Image.AFFINE, (1 / k2, 0, cx - FW / 2 / k2, 0, 1 / k2, top - FH * .02 / k2), Image.BICUBIC)      # head and upper body, for picture backgrounds
 full.save(here / f'assets/private-speaker-{name}-full.webp', quality=94)
-if k > 2.2: print('Warning: the face is small in this photo, so it may look soft. Ask for the original.')
+sharp = chin - top                                                    # head height in the photo, in pixels
+print(f'Head is {sharp:.0f} px tall:', 'good for the large "hero" style' if sharp >= 380 else 'fair, usable large but better small' if sharp >= 260 else 'too soft to show large, use "speakerStyle": "small"')
 al = np.asarray(out)[..., 3]
 if al[-8:, N // 4:N * 3 // 4].mean() < 200: print('Warning: the photo stops above the shoulders. Ask for one showing the chest.')
 if al[:, :6].max() < 128 and al[-1].min() < 10: print('Note: check the shoulders in the preview.')
