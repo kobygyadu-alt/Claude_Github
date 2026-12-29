@@ -37,13 +37,19 @@ h1{font-family:Fraunces;font-weight:650;line-height:.98;letter-spacing:-.018em;w
 .row .n{font-weight:700;font-size:39px;line-height:1.12;letter-spacing:-.01em}.row p{font-size:33px;line-height:1.24}.row .at{font-weight:700;font-size:58px;line-height:1;letter-spacing:-.04em;color:var(--gold);text-align:right;white-space:nowrap}.row .at small{display:block;font-size:30px;letter-spacing:0;font-weight:600;margin-top:5px}
 .rows{margin-top:26px}
 .status{--m:70px}.status .name{font-size:42px}.status .sub{font-size:43px}.status .facts p{font-size:38px}.status .t{font-size:112px}.status .read{font-size:39px}.status .facts{margin-top:44px}.status .rows{margin-top:40px}.status .row{padding:26px 0}.status .row .n{font-size:41px}.status .row p{font-size:36px}
+/* the week: white ground, one solid block per service */
+.week{--ink:#12305A}.week .melt{background:linear-gradient(rgb(var(--f)/0),rgb(var(--f)/.05) 25px,rgb(var(--f)/.2) 55px,rgb(var(--f)/.48) 88px,rgb(var(--f)/.78) 118px,rgb(var(--f)/.95) 146px,rgb(var(--f)) 172px)}
+.week .grain{display:none}.week .name{color:#C2410C}.week h1{color:var(--ink)}
+.week .rows{display:grid;gap:13px;margin-top:33px}.week .row{border:0;border-radius:18px;background:var(--b);color:#fff;padding:17px 28px 18px!important;grid-template-columns:150px 1fr auto;column-gap:26px;box-shadow:0 5px 14px #12305a33}.week .row:before{display:none}
+.week .row .day{color:#fff}.week .row .day small{color:#fff}.week .row .at{color:#FFD257}.week .end{color:var(--ink);margin-top:20px}
+.status.week .rows{gap:22px;margin-top:42px}.status.week .row{padding:27px 30px 28px!important}
 </style>
 <body><script>
 // f: the service's deep colour (r g b). see: the part of the photo (top, bottom) that must show.
 const LOOK = {
   prayer:    { f: '10 72 50',  see: [690, 1440], you: [950, 1040, -5], head: 224, talk: { see: [905, 1500], you: [395, 1010, -4, '', .74], img: 'prayer-speaker' } }, worship: { f: '11 62 112', see: [735, 1225], you: [1030, 985, 6], talk: { see: [740, 1500], you: [470, 1345, -5, '', .74], img: 'worship-speaker' } },
   study:     { f: '62 34 104',  see: [430, 1320], you: [1058, 1080, 14, 'bare', .7], talk: { see: [405, 1200], you: [440, 1090, -7, '', .74], img: 'study-speaker' } }, communion: { f: '98 14 36', see: [305, 1110], you: [1110, 748, 5, '', .92], img: 'communion-top' },
-  washing:   { f: '4 86 96',  see: [205, 1180], you: [1085, 640, -6], img: 'washing-top', talk: { see: [205, 1090], you: [430, 985, -5, '', .74], img: 'washing-speaker' } }, week: { f: '44 24 10', see: [340, 925], you: [330, 650, -8, '', .8], img: 'hands' },
+  washing:   { f: '4 86 96',  see: [205, 1180], you: [1085, 640, -6], img: 'washing-top', talk: { see: [205, 1090], you: [430, 985, -5, '', .74], img: 'washing-speaker' } }, week: { f: '255 253 248', see: [340, 925], tall: [175, 820], you: [330, 650, -8, '', .8], img: 'hands' },
 };
 // Pictures that can change from week to week. size: the file; see: top and bottom of the subject; cx: its centre.
 const PICS = {
@@ -51,9 +57,9 @@ const PICS = {
   supper: { size: [941, 1672], see: [985, 1330], cx: 580 }, sunset: { size: [1024, 1536], see: [430, 1080], cx: 640 }, bible: { size: [833, 1000], see: [150, 505], cx: 415 },
   kneel: { size: [504, 626], see: [25, 590], cx: 215 }, dove: { size: [996, 1200], see: [355, 805], cx: 485 },
 };
-const BAR = { prayer: '#2FA875', worship: '#3C97E0', study: '#9A72E0', communion: '#D8405F', washing: '#1FB5C4' };
+const BAR = { prayer: '#0B7A4B', worship: '#0B5FB8', study: '#6A35B5', communion: '#A3123B', washing: '#067F8C' };      // brighter, for the blocks on the white week flyer
 const q = new URLSearchParams(location.search), kind = q.get('service'), status = q.get('size') === 'status', H = status ? 1920 : 1350, L = LOOK[kind];
-document.documentElement.className = status ? 'status' : 'feed'; document.documentElement.style.setProperty('--f', L.f); document.body.style.height = H + 'px';
+document.documentElement.className = (status ? 'status' : 'feed') + (kind === 'week' ? ' week' : ''); document.documentElement.style.setProperty('--f', L.f); document.body.style.height = H + 'px';
 const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const when = d => { if (!d) return { day: 'Day', short: 'Day', date: 'date', dm: 'date' }; const D = new Date(d + 'T00:00:00Z'), f = o => D.toLocaleDateString('en-GB', { timeZone: 'UTC', ...o }); return { day: f({ weekday: 'long' }), short: f({ weekday: 'short' }), date: f({ day: 'numeric', month: 'long' }), dm: f({ day: 'numeric', month: 'short' }) }; };
 const time = s => { const [t, ap] = s.time.split(' '); return `${esc(t)}<small>${esc(ap || '')}${s.online ? ' GMT' : ''}</small>`; };
@@ -74,7 +80,7 @@ window.ready = (async () => {
   const S = status ? .8 : .72, scene = document.createElement('div'), [cx, cy, turn, bare, small = 1] = V.you; scene.id = 'scene'; scene.style.cssText = `left:${status ? -58 : 0}px;transform:scale(${S})`;
   scene.innerHTML = `<img src="assets/private-table-${V.img || kind}.jpg" alt=""><div class="place" style="left:${cx}px;top:${cy}px;scale:${small}${bare ? ';filter:none' : ''}"><div class="you ${bare || ''}" style="rotate:${turn}deg;background:linear-gradient(${95 + turn}deg,#fff ${44 + (cx % 13)}%,#ddd4c4 ${45.6 + (cx % 13)}%,#fff ${48 + (cx % 13)}%),url(assets/private-table-light.jpg) ${200 - cx}px ${125 - cy}px/1500px 2000px,url(assets/private-paper.jpg) 0 0/900px auto"><small>a place for</small>you</div></div>`; if (pic) { scene.innerHTML = `<img src="assets/private-pic-${s.picture}.jpg" alt="">`; scene.style.cssText = 'left:0;width:auto;height:auto'; } document.body.append(scene);
   const head = (t, cap, h) => { const f = fit(t, 936, talk ? (status ? 270 : 214) : h, talk ? (status ? 140 : 112) : cap); return `<h1 style="font-size:${f.size}px">${f.lines.map(esc).join('<br>')}</h1>`; };
-  const end = `<div class="end"><img src="assets/logo/legon-sda-primary--white.svg" alt="Legon Seventh-day Adventist Church"><span>${esc(b.handle)}</span></div>`;
+  const end = `<div class="end"><img src="assets/logo/legon-sda-primary--${s ? 'white' : 'denim'}.svg" alt="Legon Seventh-day Adventist Church"><span>${esc(b.handle)}</span></div>`;
   const days = Object.values(b.services).map(v => v.date).filter(Boolean).sort(), span = days.length ? `${when(days[0]).date} to ${when(days.at(-1)).date}` : '';
   let html;
   if (s) { const w = when(s.date); html = `<div class="name">${esc(s.name)}</div>${head(s.theme, status ? 164 : 140, status ? 340 : L.head || 264)}${s.sub ? `<div class="sub">${esc(s.sub)}</div>` : ''}${s.scripture && talk ? `<div class="read">${esc(s.scripture).replace(/([A-Za-z]) (\d)/g, '$1&nbsp;$2')}</div>` : ''}${status && s.verse && !talk ? `<div class="verse">“${esc(s.verse)}” <cite>${esc(s.verseRef)}</cite></div>` : ''}
@@ -96,7 +102,7 @@ window.ready = (async () => {
     const x = Math.min(0, Math.max(1080 - w * k, aim - pic.cx * k)), y = Math.min(0, Math.max(need - H0 * k, (y0 + win) / 2 - (pic.see[0] + pic.see[1]) / 2 * k)), im = scene.firstChild; im.style.width = w * k + 'px'; scene.style.left = x + 'px'; scene.style.top = y + 'px';
     if (cut) { const p = new Image(), size = Math.min((top - (status ? 215 : 34)) * 1.42, status ? 1180 : 900); p.className = 'who1'; p.src = people[0].photo === 'sample' ? 'assets/speaker-placeholder.svg' : `assets/private-speaker-${encodeURIComponent(people[0].photo)}-full.webp`; p.style.cssText = `width:${size}px;top:${status ? 205 : 26}px;left:${(side === 'left' ? 285 : 795) - size / 2}px`; scene.after(p); }
   } else {
-  const win = (top - 62) / S, [s0, s1] = V.see, from = s1 - s0 > win ? s0 - 12 : (s0 + s1 - win) / 2; scene.style.top = -Math.max(0, from) * S + 'px';
+  const win = (top - 62) / S, [s0, s1] = status && V.tall || V.see, from = s1 - s0 > win ? s0 - 12 : (s0 + s1 - win) / 2; scene.style.top = -Math.max(0, from) * S + 'px';
   }
   const y0 = status ? 222 : 34, size = Math.min(two ? .9 : status ? 1.09 : 1, (top - 22 - y0) / 480);
   prints.forEach(e => { e.style.top = y0 + 'px'; e.style.zoom = 1; e.style.transform = `scale(${size})`; e.style.transformOrigin = '0 0'; if (e.getBoundingClientRect().bottom > top - 6) window.printLow = true; });
