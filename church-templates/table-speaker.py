@@ -14,3 +14,6 @@ for n, polys in clear.items():
     m = Image.new('L', (w, h)); d = ImageDraw.Draw(m)
     for p in polys: d.polygon([(x * u, y * u) for x, y in p], fill=255)
     m = blur(np.array(m).astype(float) / 255, 7 * u)[..., None]; Image.fromarray(np.clip(load(n) * (1 - m) + empty * m, 0, 255).astype('uint8')).save(A / f'private-table-{n}-speaker.jpg', quality=94); print('saved', n)
+# Communion without the risen loaf: only the cups stay
+src = load('communion-top'); m = Image.new('L', (w, h)); ImageDraw.Draw(m).polygon([(x * u, y * u) for x, y in [(0, 330), (560, 330), (668, 440), (690, 560), (735, 650), (880, 700), (880, 1200), (0, 1200)]], fill=255)
+m = blur(np.array(m).astype(float) / 255, 9 * u)[..., None]; Image.fromarray(np.clip(src * (1 - m) + empty * m, 0, 255).astype('uint8')).save(A / 'private-table-communion-cups.jpg', quality=94); print('saved communion cups')
