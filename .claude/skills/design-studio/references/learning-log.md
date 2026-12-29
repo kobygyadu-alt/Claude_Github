@@ -2,6 +2,12 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2026-12-29: 10 Days of Prayer
+- **Localising a world church campaign:** keep its theme line, dates and key picture so people recognise it; change the colour, lettering and layout to ours.
+- **Check supplied PDFs for layers.** The official advert held clean artwork without its lettering.
+- **Recolour by warmth, not one hue.** Cool parts became prayer green and warm parts gold, so the picture kept its depth.
+- **Ten stars, ten days:** a detail people can count.
+
 ## 2026-12-29: New service pictures
 - **The client chose:** kneeling man at a window (prayer), crown of thorns with cup (communion), hands round a Bible (study).
 - **Small photos can be enlarged** with the `@upscalerjs/esrgan-thick` 4x model through Node (`upscaler/node`). A 236 px photo became usable on a phone, but not for large prints.

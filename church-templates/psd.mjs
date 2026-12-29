@@ -8,7 +8,7 @@ import { fileURLToPath } from 'url';
 const need = createRequire(path.resolve(process.env.PSD_MODULES || 'node_modules', 'x.js')), require = createRequire(import.meta.url);
 const { writePsdBuffer } = need('ag-psd'), { PNG } = need('pngjs');
 let pw; try { pw = require('playwright'); } catch { pw = require(execSync('npm root -g').toString().trim() + '/playwright'); }
-const here = path.dirname(fileURLToPath(import.meta.url)), [briefFile, kind, size, out] = process.argv.slice(2), rel = path.relative(here, path.resolve(briefFile)), Z = 2, W = 1080, H = size === 'status' ? 1920 : 1350;
+const here = path.dirname(fileURLToPath(import.meta.url)), [briefFile, kind, size, out] = process.argv.slice(2), rel = path.relative(here, path.resolve(briefFile)), Z = 2, W = 1080, H = size === 'status' ? 1920 : size === 'a4' ? 1527 : 1350;
 const types = { '.html': 'text/html', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 const server = http.createServer((q, r) => {
   const f = path.join(here, decodeURIComponent(new URL(q.url, 'http://x').pathname));

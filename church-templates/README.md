@@ -164,3 +164,6 @@ The weekday comes from the date, the headline finds its own size and line breaks
 - **Guide:** `node brand-guide.mjs` prints `brand-guide.html` to `output/private-brand-guide.pdf`. It uses small copies of the finished flyers in `output/private-guide/`.
 - **Photoshop:** `node psd.mjs briefs/private-week.json prayer feed out/Name.psd` (or `status`) rebuilds a flyer as a layered 2160 px file: live text, solid colour layers with masks, separate pictures and logo. First run `npm i ag-psd pngjs` in any folder and set `PSD_MODULES` to its `node_modules`. It supports flyers with no speaker photo and the `hero` and `small` speaker styles. The paper grain is left out.
 - **Fonts for Photoshop:** `python3 kit-fonts.py out-folder` makes installable copies. Install them before opening the files.
+
+## Special events on the service layout
+`tendays` (green) and `tendaysviolet` are extra services in `table.html` for 10 Days of Prayer. In any service, `dayText`, `big` and `bigSmall` replace the weekday and time with a date range ("6–16", "January"). Add `a4` for a poster, e.g. `node table.mjs briefs/private-tendays.json tendays a4 hd`; `psd.mjs` accepts `a4` too.
