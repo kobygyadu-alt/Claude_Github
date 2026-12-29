@@ -69,7 +69,9 @@ const LOOK = {
 // Pictures that can change from week to week. size: the file; see: top and bottom of the subject; cx: its centre.
 const PICS = {
   candle: { size: [1728, 2304], see: [1385, 2060], cx: 1090 }, seedling: { size: [984, 1200], see: [385, 865], tall: [240, 860], cx: 522 }, tablets: { size: [1200, 1543], see: [575, 1230], cx: 640 },
-  supper: { size: [941, 1672], see: [985, 1330], cx: 580 }, sunset: { size: [1024, 1536], see: [430, 1080], cx: 640 }, bible: { size: [833, 1000], see: [150, 505], cx: 415 },
+  supper: { size: [941, 900], see: [60, 640], cx: 470, status: ['supper-tall', [941, 1120], [0, 765]] }, cup: { size: [941, 900], see: [60, 640], cx: 470, status: ['cup-tall', [941, 1120], [0, 765]] },
+  window: { size: [2188, 2614], see: [850, 2040], tall: [330, 2060], cx: 1178 }, group: { size: [944, 1416], see: [370, 960], tall: [100, 1150], cx: 470 }, hands: { size: [960, 640], see: [250, 610], cx: 490 }, redcup: { size: [1080, 1330], see: [85, 420], cx: 800 },
+  sunset: { size: [1024, 1536], see: [430, 1080], cx: 640 }, bible: { size: [833, 1000], see: [150, 505], cx: 415 },
   kneel: { size: [504, 626], see: [25, 590], cx: 215 }, dove: { size: [996, 1200], see: [355, 805], cx: 485 },
 };
 const BAR = { prayer: '#0B7A4B', worship: '#0B5FB8', study: '#6A35B5', communion: '#A3123B', washing: '#067F8C' };      // brighter, for the blocks on the white week flyer
@@ -90,11 +92,12 @@ function fit(text, maxW, maxH, cap) {      // the line breaks that allow the lar
 window.ready = (async () => {
   const b = await (await fetch(q.get('brief'))).json(), s = b.services[kind];
   await Promise.all([document.fonts.load('650 100px Fraunces'), document.fonts.load('600 30px Outfit'), document.fonts.load('700 30px Outfit'), document.fonts.load('100px Reenie')]);
-  const pic = PICS[s?.picture], people = (s?.speakers || []).filter(p => p.photo), mini = s?.speakerStyle === 'small' && kind !== 'communion' && people.length > 0, cut = pic && !mini && people.length === 1, talk = !pic && !mini && kind !== 'communion' && people.length > 0, V = people.length > 1 && !mini ? { see: [300, 1000], you: [1252, 860, 6, '', .66], img: 'empty' } : talk ? { ...L, ...L.talk } : L;
+  const pic = PICS[s?.picture] && { ...PICS[s.picture], file: s.picture }; if (pic && status && pic.status) [pic.file, pic.size, pic.see] = pic.status;
+  const people = (s?.speakers || []).filter(p => p.photo), mini = s?.speakerStyle === 'small' && kind !== 'communion' && people.length > 0, cut = pic && !mini && people.length === 1, talk = !pic && !mini && kind !== 'communion' && people.length > 0, V = people.length > 1 && !mini ? { see: [300, 1000], you: [1252, 860, 6, '', .66], img: 'empty' } : talk ? { ...L, ...L.talk } : L;
   const style = people.length === 1 && kind !== 'communion' && ['arch', 'paper', 'hero'].includes(s?.speakerStyle) ? s.speakerStyle : '';
   if (s?.speakers) s.speaker = s.speakers.map(p => p.name).join(' and ');
   const S = status ? .8 : .72, scene = document.createElement('div'), [cx, cy, turn, bare, small = 1] = V.you; scene.id = 'scene'; scene.style.cssText = `left:${status ? -58 : 0}px;transform:scale(${S})`;
-  scene.innerHTML = `<img src="assets/private-table-${V.img || kind}.jpg" alt=""><div class="place" style="left:${cx}px;top:${cy}px;scale:${small}${bare ? ';filter:none' : ''}"><div class="you ${bare || ''}" style="rotate:${turn}deg;background:linear-gradient(${95 + turn}deg,#fff ${44 + (cx % 13)}%,#ddd4c4 ${45.6 + (cx % 13)}%,#fff ${48 + (cx % 13)}%),url(assets/private-table-light.jpg) ${200 - cx}px ${125 - cy}px/1500px 2000px,url(assets/private-paper.jpg) 0 0/900px auto"><small>a place for</small>you</div></div>`; if (pic) { scene.innerHTML = `<img src="assets/private-pic-${s.picture}.jpg" alt="">`; scene.style.cssText = 'left:0;width:auto;height:auto'; } document.body.append(scene);
+  scene.innerHTML = `<img src="assets/private-table-${V.img || kind}.jpg" alt=""><div class="place" style="left:${cx}px;top:${cy}px;scale:${small}${bare ? ';filter:none' : ''}"><div class="you ${bare || ''}" style="rotate:${turn}deg;background:linear-gradient(${95 + turn}deg,#fff ${44 + (cx % 13)}%,#ddd4c4 ${45.6 + (cx % 13)}%,#fff ${48 + (cx % 13)}%),url(assets/private-table-light.jpg) ${200 - cx}px ${125 - cy}px/1500px 2000px,url(assets/private-paper.jpg) 0 0/900px auto"><small>a place for</small>you</div></div>`; if (pic) { scene.innerHTML = `<img src="assets/private-pic-${pic.file}.jpg" alt="">`; scene.style.cssText = 'left:0;width:auto;height:auto'; } document.body.append(scene);
   const head = (t, cap, h) => { const f = fit(t, 936, talk ? (status ? 270 : 214) : h, talk ? (status ? 140 : 112) : cap); return `<h1 style="font-size:${f.size}px">${f.lines.map(esc).join('<br>')}</h1>`; };
   const end = `<div class="end"><img src="assets/logo/legon-sda-primary--${s ? 'white' : 'denim'}.svg" alt="Legon Seventh-day Adventist Church"><span>${esc(b.handle)}</span></div>`;
   const days = Object.values(b.services).map(v => v.date).filter(Boolean).sort(), span = days.length ? `${when(days[0]).date} to ${when(days.at(-1)).date}` : '';

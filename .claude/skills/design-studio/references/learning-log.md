@@ -2,6 +2,12 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2026-12-29: New service pictures
+- **The client chose:** kneeling man at a window (prayer), crown of thorns with cup (communion), hands round a Bible (study).
+- **Small photos can be enlarged** with the `@upscalerjs/esrgan-thick` 4x model through Node (`upscaler/node`). A 236 px photo became usable on a phone, but not for large prints.
+- **Zoom in after removing anything.** Copying nearby background left a ghost of the cup that was invisible at full view.
+- **Tall scenes:** where two subjects sit far apart on black, bring them together rather than cropping one out.
+
 ## 2026-12-29: Design guide and Photoshop kit
 - **The guide is `church-templates/brand-guide.html`.** For the weekly services its colours replace the earlier five-palette guide.
 - **Test live text, not only the preview.** A PSD can look perfect while its editable text is wrong. Redrawing the words from the stored font, size and position caught names that would have jumped 220 px.
