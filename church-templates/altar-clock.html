@@ -19,6 +19,9 @@ h1{left:240px;width:600px;top:var(--mid);transform:translateY(-50%);text-align:c
 .base{grid-column:1/-1;margin-top:18px;border-top:2px solid #172F4940;display:flex;justify-content:space-between;align-items:center;font-size:32px;font-weight:600}
 .base img{width:330px;margin-left:-25px;display:block}
 .status .base{margin-top:32px;padding-top:12px}
+/* night: star trails */
+.night body{color:#F8F4EA;background:#0b1626}.night h1{text-shadow:0 0 34px #12233a,0 0 12px #12233a}
+.night .what b{color:#F3BE50}.night .base{border-color:#F8F4EA3d}
 </style>
 <img class="scene" id="scene" alt="Eleven stones in a ring like a clock, each with a word, and two hands placing a blank stone at twelve">
 <h1 id="ask"></h1>
@@ -29,7 +32,9 @@ h1{left:240px;width:600px;top:var(--mid);transform:translateY(-50%);text-align:c
 </div>
 <script>
 const size = new URLSearchParams(location.search).get('size') === 'status' ? 'status' : 'feed';
-document.documentElement.className = size; document.getElementById('scene').src = `assets/private-clock-${size}.jpg`;
+const night = new URLSearchParams(location.search).get('colour') === 'altar-night';
+document.documentElement.className = size + (night ? ' night' : ''); document.getElementById('scene').src = `assets/private-clock-${night ? 'night-' : ''}${size}.jpg`;
+if (night) document.querySelector('.base img').src = 'assets/logo/legon-sda-primary--white.svg';
 window.ready = (async () => {
   const b = await (await fetch('briefs/private-altar.json')).json();
   const put = (id, t) => document.getElementById(id).innerText = t || '';

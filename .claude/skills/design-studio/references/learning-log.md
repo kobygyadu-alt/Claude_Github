@@ -5,6 +5,7 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 ## 2026-12-29: The clock of stones
 - **Client feedback:** "It can be better." The first reminder was a good photo with words under it, not an idea. Before showing work, ask what the picture says without the words.
 - **Look for a second meaning in the objects.** Twelve stones, a year ending and a pair of hands made a clock. The blank stone at twelve answers the question in the headline.
+- **A background should say something.** Star trails turning round the clock's centre carry the idea of time passing, and match the night sky of the main flyer. Trace shadowed edges by hand before placing hands on a dark ground.
 - **Combine photos by turning them together,** each with its own real shadow, so the light agrees. Cut hands out properly and keep their original tones; colour thresholds alone eat into skin.
 
 ## 2026-12-29: Back to the Altar
