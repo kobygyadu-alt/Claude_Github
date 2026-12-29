@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Countdown flyer</title>
+<!-- All wording comes from briefs/private-countdown.json. Render with: node render-countdown.mjs -->
+<style>
+@font-face{font-family:Sofia;src:url(fonts/sofia/sofia-sans-extra-condensed-latin-wght-normal.woff2);font-weight:1 1000}
+:root{--forest:#244C42;--ivory:#F8F4EA;--gold:#F3BE50;--sage:#CDDAC9;--ink:#172F49;--dark:#10241F}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Sofia;font-weight:900;color:var(--ivory);
+  background:linear-gradient(#FCFAF5 45%,#8A9D94 56%,#2C4A41 65%,var(--dark) 75%)}
+body>*{position:absolute}
+.fill{inset:0}
+/* background */
+.wedge{background:var(--forest)}
+.wedge:after{content:"";position:absolute;inset:0;background:url(assets/grain.png);mix-blend-mode:overlay;opacity:.6}
+.wl{clip-path:polygon(0 0,27% 0,0 8.5%)}
+.wr{clip-path:polygon(89% 0,100% 0,100% 18%)}
+.frame{inset:0 0 auto;height:675px;clip-path:polygon(0 18.4%,28.5% 0,88% 0,100% 38%,100% 100%,0 100%);
+  -webkit-mask:linear-gradient(#000 55%,transparent 88%);mask:linear-gradient(#000 55%,transparent 88%)}
+.frame img{position:absolute;top:86px;left:0;width:1080px;filter:grayscale(1);opacity:.35}
+.blobs{left:0;bottom:0}
+/* centrepiece */
+.shadow{filter:drop-shadow(0 12px 20px #10241f55)}
+.back,.front{position:absolute;inset:0}
+.back{background:var(--ivory);clip-path:polygon(33% 23.3%,76% 21.5%,77% 58.4%,20% 64.5%,14.5% 37.3%,20% 34.7%,29% 29.4%)}
+.front{background:var(--forest);clip-path:polygon(20% 29.8%,26.5% 29.4%,70% 24.6%,74.5% 49.6%,63% 55.7%,58% 60.6%,21% 62.3%)}
+.num,.togo{left:222px;width:460px;text-align:center;line-height:.8;white-space:nowrap}
+.num{top:403px;font-size:410px;letter-spacing:-.03em;color:var(--gold)}
+.togo{top:718px;font-size:99px;letter-spacing:-.02em;text-transform:uppercase}
+.badge{left:704px;top:598px;text-transform:uppercase;line-height:1;filter:drop-shadow(0 7px 12px #10241f66)}
+.badge div{width:max-content;border-radius:10px;padding:5px 21px 9px;font-size:78px;letter-spacing:-.015em;background:var(--ivory);color:var(--forest)}
+.badge div:nth-child(1){transform:rotate(-5deg)}
+.badge div:nth-child(2){transform:rotate(-2deg);margin:-7px 0 0 12px;background:var(--gold);color:var(--ink);position:relative}
+.badge div:nth-child(3){transform:rotate(3deg);margin:-6px 0 0 4px;font-size:52px;letter-spacing:.02em}
+/* details */
+.logo{top:0;left:367px;width:346px}
+.theme{top:899px;left:90px;width:900px;text-align:center;text-transform:uppercase;line-height:1}
+.theme b{display:block;color:var(--gold);font-weight:800;font-size:36px;letter-spacing:.08em}
+.theme span{display:block;font-size:80px;line-height:.86;letter-spacing:.01em}
+.cards{top:1022px;left:90px;width:900px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.card{height:170px;border-radius:16px;display:flex;align-items:center;gap:22px;padding:0 26px;text-transform:uppercase;font-size:50px;line-height:.92;white-space:nowrap}
+.card small{display:block;font-size:40px;font-weight:800;letter-spacing:.03em;margin-top:8px}
+.card svg{flex:none;width:62px}
+.when{background:var(--forest);box-shadow:inset 0 0 0 2px #4d7569}.when svg{color:var(--gold)}
+.where{white-space:normal;background:var(--sage);color:var(--ink)}.where svg{width:54px}
+.foot{top:1229px;left:0;width:1080px;display:flex;justify-content:center;gap:40px;font-weight:700;font-size:46px;line-height:1;letter-spacing:.04em}
+.foot div{display:flex;align-items:center;gap:12px}.foot svg{width:38px;color:var(--gold)}
+</style>
+
+<div class="fill wedge wl"></div><div class="fill wedge wr"></div>
+<div class="frame"><img id="photo" alt=""></div>
+<svg class="blobs" width="1080" height="330" viewBox="0 0 1080 330" fill="#F3BE50" stroke="#F3BE50" stroke-width="44" stroke-linejoin="round">
+  <path d="M-60 232 56 206 196 390-60 390z"/>
+  <path d="M1140 232 1024 206 884 390 1140 390z"/></svg>
+<img class="logo" src="assets/logo/legon-sda-primary--denim.svg" alt="Legon Seventh-day Adventist Church">
+<div class="fill shadow"><div class="back"></div></div>
+<div class="fill"><div class="front"></div></div>
+<div class="num" id="num"></div><div class="togo" id="togo"></div>
+<div class="badge" id="badge"></div>
+<div class="theme"><b>Theme:</b><span id="theme"></span></div>
+<div class="cards">
+  <div class="card when"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><rect x="5" y="9" width="38" height="34" rx="5"/><path d="M5 19h38M15 4v9M33 4v9"/><path stroke-width="4.6" stroke-linecap="butt" d="M14 27h4M22 27h4M30 27h4M14 35h4M22 35h4"/></svg><div><span id="date"></span><small id="time"></small></div></div>
+  <div class="card where"><svg viewBox="0 0 48 48" fill="currentColor"><path fill-rule="evenodd" d="M24 2C15 2 8 9 8 18c0 11 16 25 16 25s16-14 16-25c0-9-7-16-16-16zm0 22a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"/></svg><div><span id="venue"></span><small id="place"></small></div></div>
+</div>
+<div class="foot" id="foot"></div>
+
+<script>
+const phone = 'M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z';
+const icons = {
+  website: '<g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 9h18M3 15h18"/></g>',
+  phone: `<path fill="currentColor" d="${phone}"/>`,
+  whatsapp: `<path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M2.5 21.5l1.4-5A9.5 9.5 0 1 1 7.5 20.2z"/><path fill="currentColor" transform="translate(6.2 6.2) scale(.49)" d="${phone}"/>`,
+};
+window.ready = (async () => {
+  const b = await (await fetch('briefs/private-countdown.json')).json();
+  const put = (id, t) => document.getElementById(id).textContent = t;
+  const day = new Date(b.date + 'T00:00:00Z');
+  const left = Math.round((day - new Date(b.postDate + 'T00:00:00Z')) / 864e5);
+  if (!(left >= 1 && left <= 99)) throw new Error('postDate must be 1 to 99 days before date');
+  const n = day.getUTCDate(), f = o => day.toLocaleDateString('en-GB', { timeZone: 'UTC', ...o });
+  const ord = n > 10 && n < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th';
+  put('num', String(left).padStart(2, '0')); put('togo', left === 1 ? 'Day to go' : 'Days to go');
+  put('theme', b.theme); put('date', `${n}${ord} ${f({ month: 'long' })}`); put('time', `${f({ weekday: 'long' })}, ${b.time}`);
+  put('venue', b.venue[0]); put('place', b.venue[1] || '');
+  for (const t of b.badge) document.getElementById('badge').append(Object.assign(document.createElement('div'), { textContent: t }));
+  for (const k of ['website', 'phone', 'whatsapp']) if (b[k]) {
+    const d = document.createElement('div'); d.innerHTML = `<svg viewBox="0 0 24 24">${icons[k]}</svg><span></span>`;
+    d.lastChild.textContent = b[k]; document.getElementById('foot').append(d);
+  }
+  const p = document.getElementById('photo'); p.src = b.photo; await p.decode(); await document.fonts.ready;
+})();
+</script></html>
