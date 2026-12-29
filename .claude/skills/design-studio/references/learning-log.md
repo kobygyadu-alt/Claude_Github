@@ -8,6 +8,8 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - **Share the light.** Multiplying the table's own sunbeams over the paper and the letters makes added pieces look photographed.
 - **Keep words off the picture, then blend.** Headlines on wood grain were hard to read. A torn paper sheet was clear but looked stuck on (7.8). Melting the photo into one deep colour gave clarity and unity (8.2), with cream and gold text at 6:1 or better.
 - **Start fades below hands,** or they look cut off.
+- **A portrait on an overhead table is a print, not a cut-out.** A print is flat, so a front-facing face looks right from above. Use cream borders and colour, never black borders, monochrome or a lamp beside it, which can read as a funeral notice.
+- **One line, one place.** "a place for you" on the card replaced a label up top and a slogan in the footer.
 - **Limit of this series:** the "you" card is a font on added paper. A real handwritten card in the photo would lift it most.
 - **Give each service its own positions** for headline and card, in photo units, and let a script check for overlaps.
 
