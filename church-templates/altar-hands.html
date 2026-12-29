@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>What will you bring to the altar?</title>
+<!-- Companion to back-to-the-altar.html; same brief, briefs/private-altar.json. Picture: hands.py.
+     Render: node render-countdown.mjs altar-hands [status] -->
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/pairs/FrauncesFull.woff2);font-weight:100 900}
+@font-face{font-family:Outfit;src:url(fonts/pairs/Outfit.woff2);font-weight:100 900}
+:root{--navy:#172F49;--table:#C9C5BB;--h:1350px;--w:1382px;--x:-170px;--ask:838px;--foot:1088px}
+.status{--h:1920px;--w:1843px;--x:-330px;--ask:1124px;--foot:1404px}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:var(--h);position:relative;overflow:hidden;font-family:Outfit;color:var(--navy);background:var(--table)}
+body>*{position:absolute}
+.photo{left:var(--x);top:0;width:var(--w);-webkit-mask:linear-gradient(#000 76%,transparent 99%);mask:linear-gradient(#000 76%,transparent 99%)}
+h1{left:68px;top:var(--ask);width:960px;font-family:Fraunces;font-weight:640;font-size:120px;line-height:.92;letter-spacing:-.035em}
+.foot{left:74px;right:74px;top:var(--foot);display:grid;grid-template-columns:1fr auto;column-gap:40px}
+.foot b{display:block;font-weight:700}
+.what b{font-size:46px;line-height:1;letter-spacing:-.02em}.what span,.when span{display:block;font-size:33px;line-height:1.2;margin-top:9px}
+.when{text-align:right}.when b{font-size:64px;line-height:.73;letter-spacing:-.03em}.when b small{font-size:34px;letter-spacing:0;margin-left:8px;font-weight:600}.when span{margin-top:12px}
+.base{grid-column:1/-1;margin-top:22px;padding-top:4px;border-top:2px solid #172F4940;display:flex;justify-content:space-between;align-items:center;font-size:32px;font-weight:600}
+.base img{width:330px;margin-left:-25px;display:block}
+.status .base{margin-top:32px;padding-top:12px}
+</style>
+<img class="photo" src="assets/private-hands.jpg" alt="Two hands setting down a stone carved 2026">
+<h1 id="ask"></h1>
+<div class="foot">
+  <div class="what"><b id="event"></b><span id="date"></span></div>
+  <div class="when"><b id="time"></b><span id="venue"></span></div>
+  <div class="base"><img src="assets/logo/legon-sda-primary--denim.svg" alt="Legon Seventh-day Adventist Church"><span id="title"></span></div>
+</div>
+<script>
+if (new URLSearchParams(location.search).get('size') === 'status') document.documentElement.className = 'status';
+window.ready = (async () => {
+  const b = await (await fetch('briefs/private-altar.json')).json();
+  const put = (id, t) => document.getElementById(id).innerText = t || '';
+  const day = new Date(b.date + 'T00:00:00Z'), f = o => day.toLocaleDateString('en-GB', { timeZone: 'UTC', ...o });
+  put('ask', b.ask); put('event', b.event); put('date', `${f({ weekday: 'long' })}, ${f({ day: 'numeric', month: 'long', year: 'numeric' })}`);
+  const [t, ap] = b.time.split(' '); put('time', t); document.getElementById('time').append(Object.assign(document.createElement('small'), { textContent: ap }));
+  put('venue', b.venue); put('title', b.title.replace(/\n/g, ' '));
+  await Promise.all([...[...document.images].map(i => i.decode()), document.fonts.ready]);
+})();
+</script></html>

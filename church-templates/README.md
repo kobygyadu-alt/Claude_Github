@@ -135,3 +135,5 @@ On the day itself, `post=` the event date gives a plain stone at sunrise with "T
 
 ## Back to the Altar (31st Night)
 `back-to-the-altar.html`: twelve stones for twelve months, with the fire of 1 Kings 18 above December. First run `python3 altar.py stones.png candle.jpg` (12 cut-out stones; a flame on black), then `node render-countdown.mjs altar` (add `status` for WhatsApp). Wording: `briefs/private-altar.json` with `title`, `sub`, `event`, `date`, `time`, `venue`, `verse`, `verseRef`, `social`.
+
+**Reminder flyer:** `altar-hands.html`, "What will you bring to the altar?" First run `python3 hands.py hands.jpg 2026` to carve the year, then `node render-countdown.mjs altar-hands` (add `status`). It uses the same brief, plus `ask` for the question. `hands.py` is set to the stone's position in this one photo.
