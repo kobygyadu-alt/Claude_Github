@@ -38,7 +38,7 @@ body{position:relative;width:1080px;overflow:hidden;font-family:Outfit;color:var
 .lift{position:absolute;left:0;right:0;bottom:0}
 .sheet{width:100%;height:100%;padding:0 var(--m);display:flex;flex-direction:column}
 .name{font-weight:700;font-size:37px;line-height:1.1;color:var(--gold)}
-h1{font-family:Fraunces;font-weight:650;line-height:.98;letter-spacing:-.018em;word-spacing:.03em;white-space:nowrap;margin:8px 0 0 -4px}
+h1{font-family:Fraunces;font-weight:650;line-height:.98;letter-spacing:-.018em;white-space:nowrap;margin:8px 0 0 -4px}h1,.row .day{font-variation-settings:'opsz' 144}
 .sub{font-size:39px;line-height:1.2;font-weight:500;margin-top:26px;text-wrap:balance}
 .verse{font-size:35px;line-height:1.32;margin-top:26px;padding-left:24px;border-left:5px solid var(--gold);text-wrap:balance}.verse cite{font-style:normal;font-weight:600;color:var(--gold);white-space:nowrap}
 .facts{display:grid;grid-template-columns:426px minmax(0,1fr);column-gap:36px;margin-top:26px;padding-top:22px;border-top:3px solid #FBF6EA59}
@@ -79,7 +79,7 @@ const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const when = d => { if (!d) return { day: 'Day', short: 'Day', date: 'date', dm: 'date' }; const D = new Date(d + 'T00:00:00Z'), f = o => D.toLocaleDateString('en-GB', { timeZone: 'UTC', ...o }); return { day: f({ weekday: 'long' }), short: f({ weekday: 'short' }), date: f({ day: 'numeric', month: 'long' }), dm: f({ day: 'numeric', month: 'short' }) }; };
 const time = s => { const [t, ap] = s.time.split(' '); return `${esc(t)}<small>${esc(ap || '')}${s.online ? ' GMT' : ''}</small>`; };
 function fit(text, maxW, maxH, cap) {      // the line breaks that allow the largest letters, preferring fewer lines
-  const w = text.split(/\s+/), n = w.length, c = document.createElement('canvas').getContext('2d'); c.font = '650 100px Fraunces'; c.letterSpacing = '-1.8px'; c.wordSpacing = '3px'; let best = { score: 0 };
+  const w = text.split(/\s+/), n = w.length, c = document.createElement('canvas').getContext('2d'); c.font = '650 100px Fraunces'; c.letterSpacing = '-1.8px'; let best = { score: 0 };
   for (let m = 0; m < 1 << (n - 1); m++) {
     const lines = [w[0]]; for (let i = 1; i < n; i++) m >> (i - 1) & 1 ? lines.push(w[i]) : lines[lines.length - 1] += ' ' + w[i];
     const wide = lines.map(l => c.measureText(l).width), size = Math.min(cap, maxW / Math.max(...wide) * 100, maxH / (lines.length * .98)), even = Math.min(...wide) / Math.max(...wide), score = size * .86 ** lines.length * (.94 + .06 * even);

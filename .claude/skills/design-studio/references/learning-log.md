@@ -2,6 +2,11 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2026-12-29: Design guide and Photoshop kit
+- **The guide is `church-templates/brand-guide.html`.** For the weekly services its colours replace the earlier five-palette guide.
+- **Test live text, not only the preview.** A PSD can look perfect while its editable text is wrong. Redrawing the words from the stored font, size and position caught names that would have jumped 220 px.
+- **Lock variable fonts** (`opsz` for Fraunces) so web and Photoshop versions match.
+
 ## 2026-12-29: Client rules for the service series
 - **The logo is the church's name.** Never repeat the full name as the venue; write "At church, Legon".
 - **Each service keeps one colour:** prayer green, Sabbath blue (or turquoise), Bible study purple, communion wine, foot washing turquoise.
