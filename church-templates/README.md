@@ -129,3 +129,5 @@ Node.js with Playwright (`npm i -g playwright`), and Python with `rembg[cpu]` fo
 **WhatsApp status (1080x1920):** add `status`, e.g. `node render-countdown.mjs plum status`. Works with `bright`, `blue`, `clay`, `plum` and `midnight`.
 
 **More colours:** `coral`, `moss`, `ice` and `orange` come from palettes the client sent; they are not in the church colour guide. **Another day:** add `post=`, e.g. `node render-countdown.mjs moss status post=2026-12-30`; the number and "Day/Days to go" update themselves.
+
+**The stone of help:** `countdown-stone.html`, for the day before an event whose theme is Ebenezer (1 Samuel 7:12). The "1" is a carved stone made by `stone.py`. Render: `node render-countdown.mjs stone post=2026-12-30` (add `status` for WhatsApp). The brief also takes `verse` and `verseRef`.

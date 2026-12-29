@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url);
 let pw; try { pw = require('playwright'); } catch { pw = require(execSync('npm root -g').toString().trim() + '/playwright'); }
 const here = path.dirname(fileURLToPath(import.meta.url));
 const name = process.argv[2] || 'green';
-if (!['green', 'bright', 'blue', 'clay', 'plum', 'midnight', 'coral', 'moss', 'ice', 'orange'].includes(name)) throw new Error('Unknown version: ' + name);
+if (!['green', 'bright', 'blue', 'clay', 'plum', 'midnight', 'coral', 'moss', 'ice', 'orange', 'stone'].includes(name)) throw new Error('Unknown version: ' + name);
 const bright = name !== 'green', status = process.argv.includes('status');
 const post = (process.argv.find(a => a.startsWith('post=')) || '').slice(5); // post=2026-12-30 overrides postDate
 if ((status || post) && !bright) throw new Error('The status size and post= are not available for green');
@@ -24,11 +24,12 @@ await new Promise(r => server.once('listening', r));
 const browser = await pw.chromium.launch();
 try {
   const page = await browser.newPage({ viewport: { width: 1080, height: status ? 1920 : 1350 }, deviceScaleFactor: 2 });
-  await page.goto(`http://127.0.0.1:${server.address().port}/${bright ? 'countdown-bright' : 'countdown'}.html?colour=${name}${status ? '&size=status' : ''}${post ? '&post=' + post : ''}`);
+  await page.goto(`http://127.0.0.1:${server.address().port}/${name === 'stone' ? 'countdown-stone' : bright ? 'countdown-bright' : 'countdown'}.html?colour=${name}${status ? '&size=status' : ''}${post ? '&post=' + post : ''}`);
   await page.evaluate(() => window.ready);
   const b = JSON.parse(fs.readFileSync(path.join(here, 'briefs/private-countdown.json'), 'utf8'));
   const { text, bad } = await page.evaluate(() => ({ text: document.body.textContent,
-    bad: [...document.querySelectorAll('.card,.num,.togo,.theme,.badge div,.foot')].filter(e => { const r = e.getBoundingClientRect(); return e.scrollWidth > e.clientWidth + 1 || r.left < 0 || r.right > 1080; }).map(e => e.textContent.trim()) }));
+    bad: [...document.querySelectorAll('.card,.num,.togo,.theme,.badge div,.foot,.say,.name,.theme h1,.theme p,.facts')].filter(e => { const r = e.getBoundingClientRect(); return e.scrollWidth > e.clientWidth + 1 || r.left < 0 || r.right > 1080; }).map(e => e.textContent.trim()) }));
+  if (name === 'stone') b.badge = [b.badge.join(' ')];
   const missing = [...b.badge, ...b.venue, b.theme, b.time, b.phone, b.website, b.whatsapp].filter(t => t && !text.includes(t));
   console.log('Missing words:', missing, '| Too wide:', bad);
   const out = path.join(here, `output/private-countdown-${post ? post + '-' : ''}${name === 'plum' ? 'plum-new' : name}${status ? '-status' : ''}.jpg`);

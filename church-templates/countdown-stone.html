@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Countdown flyer: the stone of help</title>
+<!-- "One day to go" only: the 1 is the standing stone of 1 Samuel 7:12, made by stone.py.
+     Wording comes from briefs/private-countdown.json. Render: node render-countdown.mjs stone [status] post=2026-12-30 -->
+<style>
+@font-face{font-family:Inter Tight;src:url(fonts/InterTight.ttf);font-weight:100 900}
+:root{--plum:#502C49;--ivory:#F8F4EA;--brass:#E3B662;--ink:#302136;--heather:#E5D7E1;
+  --h:1350px;--stone:66px;--logo:40px;--say:180px;--name:548px;--ground:990px}
+.status{--h:1920px;--stone:362px;--logo:236px;--say:474px;--name:842px;--ground:1286px}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:var(--h);position:relative;overflow:hidden;font-family:Inter Tight;color:var(--ivory);background:var(--plum)}
+body>*{position:absolute}
+.dawn{inset:0;background:radial-gradient(circle 620px at 300px calc(var(--ground) - 170px),#E3B662cc,#c08a6a88 34%,#8a566055 62%,transparent),
+  linear-gradient(#302136 0,transparent 46%)}
+.grain{inset:0;background:url(assets/grain.png);mix-blend-mode:overlay;opacity:.3}
+.stone{left:46px;top:var(--stone);width:380px;filter:drop-shadow(20px 14px 22px #1c1020aa)}
+.choir{left:0;top:calc(var(--ground) - 270px);width:1080px;height:270px;overflow:hidden}
+.choir img{width:1080px;display:block;filter:grayscale(1);}
+.choir:after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(transparent,#30213688)}
+.logo{left:458px;top:var(--logo);width:340px}
+.say{left:480px;top:var(--say);font-weight:850;font-size:178px;line-height:.88;letter-spacing:-.035em}
+.name{left:484px;top:var(--name);font-weight:700;font-size:56px;line-height:1;letter-spacing:-.02em;color:var(--brass);white-space:nowrap}
+.info{left:0;right:0;top:var(--ground);bottom:0;background:var(--ivory);color:var(--ink)}
+.info>*{position:absolute}
+.theme{left:72px;top:42px;width:480px}
+.label{font-weight:600;font-size:30px;line-height:1;color:var(--plum)}
+.theme h1{font-weight:850;font-size:98px;line-height:1;letter-spacing:-.035em;margin:6px 0 16px -5px;color:var(--plum)}
+.theme p{font-weight:500;font-size:34px;line-height:1.22;text-wrap:balance}.theme cite{display:block;font-style:normal;font-weight:700;font-size:29px;margin-top:10px;color:var(--plum)}
+.rule{left:566px;top:46px;bottom:52px;width:2px;background:#502C4938}
+.facts{left:604px;top:42px;width:420px;font-weight:600;font-size:34px;line-height:1.2}
+.facts strong{display:block;font-weight:800;font-size:46px;line-height:1.08;letter-spacing:-.02em;white-space:nowrap}
+.facts div+div{margin-top:20px}
+.status .info>*{margin-top:22px}.status .rule{bottom:auto;height:264px}
+</style>
+<div class="dawn"></div><div class="grain"></div>
+<img class="stone" src="assets/stone-one.png" alt="1">
+<div class="choir"><img id="photo" alt=""></div>
+<img class="logo" id="logo" alt="Legon Seventh-day Adventist Church">
+<div class="say" id="say"></div><div class="name" id="name"></div>
+<div class="info">
+  <div class="theme"><div class="label">Theme</div><h1 id="theme"></h1><p id="verse"></p></div>
+  <div class="rule"></div>
+  <div class="facts"><div><strong id="date"></strong><span id="time"></span></div><div><strong id="venue"></strong><span id="place"></span></div><div id="call"></div></div>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+if (q.get('size') === 'status') document.documentElement.className = 'status';
+window.ready = (async () => {
+  const b = await (await fetch('briefs/private-countdown.json')).json();
+  const day = new Date(b.date + 'T00:00:00Z'), post = new Date((q.get('post') || b.postDate) + 'T00:00:00Z');
+  if (day - post !== 864e5) throw new Error('The stone design is only for one day to go: post must be the day before the event');
+  const put = (id, t) => document.getElementById(id).textContent = t || '';
+  const n = day.getUTCDate(), f = o => day.toLocaleDateString('en-GB', { timeZone: 'UTC', ...o });
+  const ord = n > 10 && n < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th';
+  document.getElementById('say').innerHTML = 'day<br>to go';
+  put('name', b.badge.join(' ')); put('theme', b.theme); put('date', `${n}${ord} ${f({ month: 'long' })}`);
+  put('time', `${f({ weekday: 'long' })}, ${b.time}`); put('venue', b.venue[0]); put('place', b.venue[1]);
+  put('call', b.phone && `Call ${b.phone}`); put('verse', b.verse);
+  if (b.verseRef) document.getElementById('verse').append(Object.assign(document.createElement('cite'), { textContent: b.verseRef }));
+  const p = document.getElementById('photo'), l = document.getElementById('logo'); p.src = b.photo; l.src = 'assets/logo/legon-sda-primary--white.svg';
+  await Promise.all([p.decode(), l.decode(), document.querySelector('.stone').decode(), document.fonts.ready]);
+})();
+</script></html>
