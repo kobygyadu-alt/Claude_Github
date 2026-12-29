@@ -10,7 +10,12 @@
 .clay{--green:#AC4933;--cream:#EAC4AD;--lime:#EAC4AD;--pale:#F7EDDF;--num:#F7EDDF;--white:#F7EDDF;--ink:#172F49;--dark:#172F49;--wedge:#AC4933;--strip1:#EAC4AD;--strip2:#F7EDDF;--tag1:#172F49;--tag2:#172F49;--shape1:#EAC4AD;--shape2:#EAC4AD}
 .plum{--green:#502C49;--cream:#E5D7E1;--lime:#E3B662;--pale:#E5D7E1;--num:#E3B662;--ink:#302136;--dark:#302136;--wedge:#502C49;--strip1:#E5D7E1;--strip2:#F8F4EA;--tag1:#F8F4EA;--tag2:#F8F4EA;--tagtext:#502C49;--shape1:#E3B662;--shape2:#E3B662}
 .midnight{--green:#285563;--cream:#A6E0D7;--lime:#F3BE50;--pale:#F8F4EA;--num:#F3BE50;--ink:#172F49;--dark:#172F49;--wedge:#285563;--strip1:#A6E0D7;--strip2:#F8F4EA;--tag1:#172F49;--tag2:#172F49;--shape1:#A6E0D7;--shape2:#A6E0D7}
-.blue,.clay,.plum,.midnight{--mid1:color-mix(in srgb,var(--dark) 45%,#fff);--mid2:color-mix(in srgb,var(--dark) 86%,#fff)}
+ /* From palettes the client sent; not in the church colour guide */
+.coral{--green:#344C4B;--cream:#8CBEBF;--lime:#E5765C;--pale:#DFE0C3;--num:#FFFFFF;--ink:#1B2A29;--dark:#1B2A29;--wedge:#344C4B;--strip1:#8CBEBF;--strip2:#DFE0C3;--tag1:#DFE0C3;--tag2:#DFE0C3;--tagtext:#1B2A29;--shape1:#E5765C;--shape2:#E5765C}
+.moss{--green:#2E6B4E;--cream:#DCEBDD;--lime:#F5C451;--pale:#DCEBDD;--num:#F5C451;--ink:#15181E;--dark:#15181E;--wedge:#1F4D37;--strip1:#DCEBDD;--strip2:#F6F3EC;--tag1:#1F4D37;--tag2:#1F4D37;--shape1:#F26B4D;--shape2:#F26B4D}
+.ice{--green:#343844;--cream:#93D5E1;--lime:#93D5E1;--pale:#EFF3FF;--num:#93D5E1;--ink:#0F1221;--dark:#0F1221;--wedge:#343844;--strip1:#93D5E1;--strip2:#EFF3FF;--tag1:#0F1221;--tag2:#0F1221;--shape1:#93D5E1;--shape2:#93D5E1}
+.orange{--green:#121713;--card:#636B7B;--cream:#FFC63E;--lime:#FF7A2D;--pale:#EFF1F0;--num:#FF7A2D;--ink:#121713;--dark:#121713;--wedge:#636B7B;--strip1:#FFC63E;--strip2:#EFF1F0;--tag1:#636B7B;--tag2:#636B7B;--shape1:#FF7A2D;--shape2:#FFC63E}
+.blue,.clay,.plum,.midnight,.coral,.moss,.ice,.orange{--mid1:color-mix(in srgb,var(--dark) 45%,#fff);--mid2:color-mix(in srgb,var(--dark) 86%,#fff)}
 *{box-sizing:border-box;margin:0}
 body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Sofia;font-weight:900;color:var(--white);
   background:linear-gradient(#FFF 40%,var(--mid1) 56%,var(--mid2) 66%,var(--dark) 76%)}
@@ -48,7 +53,7 @@ body>*{position:absolute}
 .card{height:170px;border-radius:16px;display:flex;align-items:center;gap:22px;padding:0 26px;text-transform:uppercase;font-size:58px;line-height:.9;white-space:nowrap}
 .card small{display:block;font-size:36px;font-weight:800;letter-spacing:.05em;margin-top:9px}
 .card svg{flex:none;width:62px}
-.when{background:var(--green)}.when svg{width:78px}.when span{display:block;width:min-content;white-space:normal}
+.when{background:var(--card,var(--green))}.when svg{width:78px}.when span{display:block;width:min-content;white-space:normal}
 .where{white-space:normal;background:var(--pale);color:var(--ink)}.where svg{width:70px}
 .foot{top:1221px;left:0;width:1080px;display:flex;justify-content:center;gap:40px;font-weight:700;font-size:46px;line-height:1;letter-spacing:.04em}
 .foot div{display:flex;align-items:center;gap:12px}.foot svg{width:38px;color:var(--lime)}.foot:has(div+div){left:50%;width:max-content;transform:translateX(-50%);background:var(--dark);border-radius:40px;padding:12px 34px;margin-top:-12px;gap:32px;font-size:42px}
@@ -92,6 +97,7 @@ document.documentElement.className = `${q.get('colour') || ''} ${q.get('size') |
 window.ready = (async () => {
   const b = await (await fetch('briefs/private-countdown.json')).json();
   const put = (id, t) => document.getElementById(id).textContent = t;
+  b.postDate = q.get('post') || b.postDate;
   const day = new Date(b.date + 'T00:00:00Z');
   const left = Math.round((day - new Date(b.postDate + 'T00:00:00Z')) / 864e5);
   if (!(left >= 1 && left <= 99)) throw new Error('postDate must be 1 to 99 days before date');

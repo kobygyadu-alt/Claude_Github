@@ -127,3 +127,5 @@ Node.js with Playwright (`npm i -g playwright`), and Python with `rembg[cpu]` fo
 **Other colours, same bright layout:** `node render-countdown.mjs blue` (or `clay`, `plum`, `midnight`). These use the church colour guide.
 
 **WhatsApp status (1080x1920):** add `status`, e.g. `node render-countdown.mjs plum status`. Works with `bright`, `blue`, `clay`, `plum` and `midnight`.
+
+**More colours:** `coral`, `moss`, `ice` and `orange` come from palettes the client sent; they are not in the church colour guide. **Another day:** add `post=`, e.g. `node render-countdown.mjs moss status post=2026-12-30`; the number and "Day/Days to go" update themselves.
