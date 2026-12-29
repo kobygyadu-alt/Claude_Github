@@ -123,3 +123,5 @@ Node.js with Playwright (`npm i -g playwright`), and Python with `rembg[cpu]` fo
 **Green version:** `countdown.html` (1080x1350, Olive & honey) reads the same brief. Render and check it with `node render-countdown.mjs`. Optional brief fields: `website`, `whatsapp`. It needs that small server to load the brief, so double-clicking the HTML file shows no text.
 
 **Bright version:** `countdown-bright.html`, from the same brief: `node render-countdown.mjs bright`. Its brighter greens were requested by the client for this event and are not in the church colour guide.
+
+**Other colours, same bright layout:** `node render-countdown.mjs blue` (or `clay`, `plum`, `midnight`). These use the church colour guide.

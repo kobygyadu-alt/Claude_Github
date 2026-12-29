@@ -3,14 +3,21 @@
 <!-- All wording comes from briefs/private-countdown.json. Render with: node render-countdown.mjs bright -->
 <style>
 @font-face{font-family:Sofia;src:url(fonts/sofia/sofia-sans-extra-condensed-latin-wght-normal.woff2);font-weight:1 1000}
-:root{--green:#2F8452;--cream:#F8F5C0;--white:#FFFFFF;--lime:#A9D156;--pale:#DFF4AF;--num:#E6EE9C;--ink:#10252A;--dark:#10282A}
+:root{--green:#2F8452;--cream:#F8F5C0;--white:#FFFFFF;--lime:#A9D156;--pale:#DFF4AF;--num:#E6EE9C;--ink:#10252A;--dark:#10282A;
+  --wedge:#2E8F80;--strip1:#8FD08A;--strip2:#DDF3CF;--tag1:#0E7A5F;--tag2:#1B8A5C;--tagtext:#FFFFFF;--shape1:#B4D95F;--shape2:#8FBE48;--mid1:#8E9C9B;--mid2:#2F4F4E}
+/* Colourways from the church colour guide */
+.blue{--green:#385477;--cream:#DCE5E8;--lime:#F3BE50;--pale:#F8F4EA;--num:#F3BE50;--ink:#172F49;--dark:#172F49;--wedge:#385477;--strip1:#DCE5E8;--strip2:#F8F4EA;--tag1:#172F49;--tag2:#172F49;--shape1:#F3BE50;--shape2:#F3BE50}
+.clay{--green:#AC4933;--cream:#EAC4AD;--lime:#EAC4AD;--pale:#F7EDDF;--num:#F7EDDF;--white:#F7EDDF;--ink:#172F49;--dark:#172F49;--wedge:#AC4933;--strip1:#EAC4AD;--strip2:#F7EDDF;--tag1:#172F49;--tag2:#172F49;--shape1:#EAC4AD;--shape2:#EAC4AD}
+.plum{--green:#502C49;--cream:#E5D7E1;--lime:#E3B662;--pale:#E5D7E1;--num:#E3B662;--ink:#302136;--dark:#302136;--wedge:#502C49;--strip1:#E5D7E1;--strip2:#F8F4EA;--tag1:#F8F4EA;--tag2:#F8F4EA;--tagtext:#502C49;--shape1:#E3B662;--shape2:#E3B662}
+.midnight{--green:#285563;--cream:#A6E0D7;--lime:#F3BE50;--pale:#F8F4EA;--num:#F3BE50;--ink:#172F49;--dark:#172F49;--wedge:#285563;--strip1:#A6E0D7;--strip2:#F8F4EA;--tag1:#172F49;--tag2:#172F49;--shape1:#A6E0D7;--shape2:#A6E0D7}
+.blue,.clay,.plum,.midnight{--mid1:color-mix(in srgb,var(--dark) 45%,#fff);--mid2:color-mix(in srgb,var(--dark) 86%,#fff)}
 *{box-sizing:border-box;margin:0}
 body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Sofia;font-weight:900;color:var(--white);
-  background:linear-gradient(#FFF 40%,#8E9C9B 56%,#2F4F4E 66%,var(--dark) 76%)}
+  background:linear-gradient(#FFF 40%,var(--mid1) 56%,var(--mid2) 66%,var(--dark) 76%)}
 body>*{position:absolute}
 .fill{inset:0}
 /* background */
-.wedge{background:#2E8F80}.wr{background:linear-gradient(#8FD08A,#DDF3CF 70%)!important}
+.wedge{background:var(--wedge)}.wr{background:linear-gradient(var(--strip1),var(--strip2) 70%)!important}
 .wedge:after{content:"";position:absolute;inset:0;background:url(assets/grain.png);mix-blend-mode:overlay;opacity:.6}
 .wl{clip-path:polygon(0 0,34% 0,0 7.4%)}
 .wr{clip-path:polygon(86% 0,100% 0,100% 50%)}
@@ -28,7 +35,7 @@ body>*{position:absolute}
 .num{top:403px;font-size:410px;letter-spacing:-.03em;color:var(--num)}
 .togo{top:718px;font-size:99px;letter-spacing:-.02em;text-transform:uppercase}
 .badge{left:704px;top:598px;text-transform:uppercase;line-height:1;filter:drop-shadow(0 7px 12px #10241f66)}
-.badge div{width:max-content;border-radius:10px;padding:5px 21px 9px;font-size:78px;letter-spacing:-.015em;color:#fff;background:linear-gradient(115deg,#ffffff1c 0 28%,#0000 28% 55%,#00000018 55% 78%,#0000 78%),linear-gradient(90deg,#0E7A5F,#1B8A5C)}
+.badge div{width:max-content;border-radius:10px;padding:5px 21px 9px;font-size:78px;letter-spacing:-.015em;color:var(--tagtext);background:linear-gradient(115deg,#ffffff1c 0 28%,#0000 28% 55%,#00000018 55% 78%,#0000 78%),linear-gradient(90deg,var(--tag1),var(--tag2))}
 .badge div:nth-child(1){transform:rotate(-5deg)}
 .badge div:nth-child(2){transform:rotate(-2deg);margin:-7px 0 0 12px;background:linear-gradient(115deg,#ffffff30 0 30%,#0000 30% 62%,#00000010 62%),var(--lime);color:var(--ink);position:relative}
 .badge div:nth-child(3){transform:rotate(3deg);margin:-6px 0 0 4px;font-size:52px;letter-spacing:.02em}
@@ -48,9 +55,9 @@ body>*{position:absolute}
 </style>
 
 <div class="fill wedge wl"></div><div class="fill wedge wr"></div>
-<svg class="leaves" width="1080" height="1350" viewBox="0 0 1080 1350" aria-hidden="true"><g fill="none" stroke="#2E8F80" opacity=".13" stroke-width="16"><circle cx="130" cy="560" r="150"/><circle cx="130" cy="560" r="300"/><circle cx="1010" cy="880" r="240"/></g></svg>
+<svg class="leaves" width="1080" height="1350" viewBox="0 0 1080 1350" aria-hidden="true"><g fill="none" stroke="var(--wedge)" opacity=".13" stroke-width="16"><circle cx="130" cy="560" r="150"/><circle cx="130" cy="560" r="300"/><circle cx="1010" cy="880" r="240"/></g></svg>
 <div class="frame"><img id="under" alt=""><img id="photo" alt=""></div>
-<svg class="leaves" width="1080" height="1350" viewBox="0 0 1080 1350" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1050" x2="0" y2="1350" gradientUnits="userSpaceOnUse"><stop stop-color="#B4D95F"/><stop offset="1" stop-color="#8FBE48"/></linearGradient></defs>
+<svg class="leaves" width="1080" height="1350" viewBox="0 0 1080 1350" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1050" x2="0" y2="1350" gradientUnits="userSpaceOnUse"><stop stop-color="var(--shape1)"/><stop offset="1" stop-color="var(--shape2)"/></linearGradient></defs>
 <g fill="url(#lg)"><path d="M-90 1096H10.0A150.0 150.0 0 0 1 160 1246.0V1346H60.0A150.0 150.0 0 0 1 -90 1196.0Z" transform="rotate(-8 35.0 1221.0)"/><path d="M328 1150V1210.0A90.0 90.0 0 0 1 238.0 1300H178V1240.0A90.0 90.0 0 0 1 268.0 1150Z" transform="rotate(-8 253.0 1225.0)"/><path d="M-30 1352V1356.0A6.0 6.0 0 0 1 -36.0 1362H-40V1358.0A6.0 6.0 0 0 1 -34.0 1352Z" transform="rotate(0 -35.0 1357.0)"/><path d="M196 1312H264.0A102.0 102.0 0 0 1 366 1414.0V1482H298.0A102.0 102.0 0 0 1 196 1380.0Z" transform="rotate(-8 281.0 1397.0)"/><path d="M1175 1072V1172.0A150.0 150.0 0 0 1 1025.0 1322H925V1222.0A150.0 150.0 0 0 1 1075.0 1072Z" transform="rotate(8 1050.0 1197.0)"/><path d="M752 1150H812.0A90.0 90.0 0 0 1 902 1240.0V1300H842.0A90.0 90.0 0 0 1 752 1210.0Z" transform="rotate(8 827.0 1225.0)"/><path d="M884 1312V1380.0A102.0 102.0 0 0 1 782.0 1482H714V1414.0A102.0 102.0 0 0 1 816.0 1312Z" transform="rotate(8 799.0 1397.0)"/><path d="M930 1340H998.0A102.0 102.0 0 0 1 1100 1442.0V1510H1032.0A102.0 102.0 0 0 1 930 1408.0Z" transform="rotate(8 1015.0 1425.0)"/><path d="M150 1364V1432.0A102.0 102.0 0 0 1 48.0 1534H-20V1466.0A102.0 102.0 0 0 1 82.0 1364Z" transform="rotate(-8 65.0 1449.0)"/></g></svg>
 <img class="logo" src="assets/logo/legon-sda-primary--denim.svg" alt="Legon Seventh-day Adventist Church">
 <div class="fill shadow"><div class="back"></div></div>
@@ -71,6 +78,7 @@ const icons = {
   phone: `<path fill="currentColor" d="${phone}"/>`,
   whatsapp: `<path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M2.5 21.5l1.4-5A9.5 9.5 0 1 1 7.5 20.2z"/><path fill="currentColor" transform="translate(6.2 6.2) scale(.49)" d="${phone}"/>`,
 };
+document.documentElement.className = new URLSearchParams(location.search).get('colour') || '';
 window.ready = (async () => {
   const b = await (await fetch('briefs/private-countdown.json')).json();
   const put = (id, t) => document.getElementById(id).textContent = t;
