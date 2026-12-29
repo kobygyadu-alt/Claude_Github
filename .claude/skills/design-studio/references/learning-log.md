@@ -2,6 +2,10 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2026-12-29: A series that ends
+- **Let the last flyer answer the first question.** The blank stone asked "What will you bring to the altar?"; on the day it says "me" (Romans 12:1). Plan a series so the final post resolves it.
+- **Put a flame on a dark ground.** On a lit surface it looks see-through.
+
 ## 2026-12-29: The clock of stones
 - **Client feedback:** "It can be better." The first reminder was a good photo with words under it, not an idea. Before showing work, ask what the picture says without the words.
 - **Look for a second meaning in the objects.** Twelve stones, a year ending and a pair of hands made a clock. The blank stone at twelve answers the question in the headline.

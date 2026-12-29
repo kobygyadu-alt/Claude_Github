@@ -145,3 +145,5 @@ On the day itself, `post=` the event date gives a plain stone at sunrise with "T
 **The same on sand or concrete:** make the pictures with `--name=sand-light --ring=finger --light=.42` or `--name=concrete-light --ring=charcoal --light=.5 --lift=1.2` (both with `--tight=1`), then render `altar-tomorrow-sand` or `altar-tomorrow-concrete`. The question is pressed into the sand, or drawn in charcoal on the concrete.
 
 **Final files:** add `hd` to any render command for a 3240 px wide image, e.g. `node render-countdown.mjs altar hd`.
+
+**Tonight (the end of the story):** make the picture with `clock.py ... "<11 words>,me" --ground=slate.jpg --name=tonight --ring=chalk --final=1` for `feed` and `status`, then `node render-countdown.mjs altar-tonight [status] [hd]`. The twelfth stone is in place and says "me" (Romans 12:1), with the flame in the middle.

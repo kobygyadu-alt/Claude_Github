@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Tonight: Back to the Altar</title>
+<!-- The end of the story: the twelfth stone is in place and says "me" (Romans 12:1), and the fire is lit.
+     Wording: briefs/private-altar.json. Picture: clock.py --final=1 --name=tonight. Render: node render-countdown.mjs altar-tonight [status] [hd] -->
+<style>
+@font-face{font-family:Outfit;src:url(fonts/pairs/Outfit.woff2);font-weight:100 900}
+:root{--h:1350px;--cy:548px;--foot:1034px;--s:1;--f:500px}
+.status{--h:1920px;--cy:752px;--foot:1306px;--s:1.12;--f:550px}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:var(--h);position:relative;overflow:hidden;font-family:Outfit;color:#F8F4EA;background:#0c0d0f}
+body>*{position:absolute}
+.scene{inset:0;width:1080px;height:var(--h)}
+.glow{left:540px;top:calc(var(--cy) + 20px);width:1000px;height:1000px;transform:translate(-50%,-50%);mix-blend-mode:screen;background:radial-gradient(closest-side,#ffa63c40,#e07f2a26 34%,#7a3a1014 66%,transparent)}
+.pool{left:540px;top:calc(var(--cy) + var(--f)*.40);width:330px;height:120px;transform:translate(-50%,-50%);mix-blend-mode:screen;background:radial-gradient(closest-side,#ffca70c4,#ff9a3c45 48%,transparent)}
+.flame{left:552px;top:calc(var(--cy) + 4px);height:var(--f);transform:translate(-50%,-50%);mix-blend-mode:screen;filter:saturate(1.25) brightness(1.1)}
+.shade{inset:0;background:linear-gradient(transparent 68%,#08090bb8 84%)}
+.foot{left:70px;right:70px;top:var(--foot);display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:calc(12px*var(--s))}
+.day,.time{font-weight:700;font-size:calc(94px*var(--s));line-height:1;letter-spacing:-.035em}
+.day{color:#F3BE50}.time{text-align:right}.time small{font-size:.44em;letter-spacing:0;margin-left:.14em;font-weight:600}
+.line{font-weight:500;font-size:calc(36px*var(--s));line-height:1.16}.line.r{text-align:right;align-self:start}
+.base{grid-column:1/-1;margin-top:calc(4px*var(--s));border-top:2px solid #F8F4EA3d;display:flex;justify-content:space-between;align-items:center;font-size:calc(35px*var(--s));font-weight:600}
+.base img{width:calc(290px*var(--s));margin-left:calc(-16px*var(--s));display:block}
+.status .base{margin-top:24px;padding-top:10px}
+</style>
+<img class="scene" id="scene" alt="Twelve stones in a chalk circle like a clock; the last one, at twelve, says me">
+<div class="glow"></div><div class="pool"></div><img class="flame" src="assets/private-flame.png" alt="A flame burning in the centre">
+<div class="shade"></div>
+<div class="foot">
+  <div class="day">Tonight</div><div class="time" id="time"></div>
+  <div class="line"><b id="event"></b><br><span id="date"></span></div><div class="line r" id="venue"></div>
+  <div class="base"><img src="assets/logo/legon-sda-primary--white.svg" alt="Legon Seventh-day Adventist Church"><span id="title"></span></div>
+</div>
+<script>
+const size = new URLSearchParams(location.search).get('size') === 'status' ? 'status' : 'feed';
+document.documentElement.className = size; document.getElementById('scene').src = `assets/private-clock-tonight-${size}.jpg`;
+window.ready = (async () => {
+  const b = await (await fetch('briefs/private-altar.json')).json(), put = (id, t) => document.getElementById(id).textContent = t || '';
+  const f = o => new Date(b.date + 'T00:00:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', ...o }), [t, ap] = b.time.split(' ');
+  put('event', b.event); put('date', `${f({ weekday: 'long' })}, ${f({ day: 'numeric', month: 'long' })}`); put('venue', b.venue); put('title', b.title.replace(/\n/g, ' '));
+  put('time', t); document.getElementById('time').append(Object.assign(document.createElement('small'), { textContent: ap }));
+  await Promise.all([...[...document.images].map(i => i.decode()), document.fonts.ready]);
+})();
+</script></html>
