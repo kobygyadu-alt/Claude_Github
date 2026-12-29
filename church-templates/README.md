@@ -149,9 +149,9 @@ On the day itself, `post=` the event date gives a plain stone at sunrise with "T
 **Tonight (the end of the story):** make the picture with `clock.py ... "<11 words>,me" --ground=slate.jpg --name=tonight --ring=chalk --final=1` for `feed` and `status`, then `node render-countdown.mjs altar-tonight [status] [hd]`. The twelfth stone is in place and says "me" (Romans 12:1), with the flame in the middle.
 
 ## The table: the year-round template
-One wooden table, always a place for you. Each service lays something different on it, and the details sit on a paper card in the empty place.
+One wooden table, always a place for you. Each service lays something different on it, a handwritten card marks the empty place, and the table melts into one deep colour that carries all the information.
 
 1. Copy `briefs/table-example.json` to `briefs/private-week.json` and fill in the week. Services: `prayer`, `worship`, `study`, `communion`, `washing`. Leave out any not needed. Optional: `sub`, `note`, `verse`, `verseRef`; `"online": true` adds GMT to the time.
 2. `node table.mjs briefs/private-week.json [service] [hd]` makes a feed post and WhatsApp status for each service, plus a "This week" summary of them all.
 
-The weekday comes from the date, the headline finds its own size and line breaks, and the script reports missing words, overlaps and text near an edge. The photos are private: `assets/private-table-<service>.jpg`, `private-table-empty.jpg` and `private-paper.jpg`. After changing the empty table, run `python3 table-light.py`.
+The weekday comes from the date, the headline finds its own size and line breaks, and the script reports missing words, overlaps and text near an edge. The photos are private: `assets/private-table-<service>.jpg`, `private-table-empty.jpg` and `private-paper.jpg`. After changing the empty table, run `python3 table-light.py`. After changing the communion or washing photo, run `python3 table-move.py`, which brings the cup and towel up into view.

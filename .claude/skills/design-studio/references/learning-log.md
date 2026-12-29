@@ -6,6 +6,9 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - **Build a system on one place, not one layout.** The same table, camera and light make every service recognisable; the objects tell them apart.
 - **Keep the idea in the details too.** "Always a place for you" became the paper place card that carries the date and time.
 - **Share the light.** Multiplying the table's own sunbeams over the paper and the letters makes added pieces look photographed.
+- **Keep words off the picture, then blend.** Headlines on wood grain were hard to read. A torn paper sheet was clear but looked stuck on (7.8). Melting the photo into one deep colour gave clarity and unity (8.2), with cream and gold text at 6:1 or better.
+- **Start fades below hands,** or they look cut off.
+- **Limit of this series:** the "you" card is a font on added paper. A real handwritten card in the photo would lift it most.
 - **Give each service its own positions** for headline and card, in photo units, and let a script check for overlaps.
 
 ## 2026-12-29: A series that ends

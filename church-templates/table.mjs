@@ -26,15 +26,15 @@ try {
     const tops = await page.evaluate(() => window.ready);
     const { text, bad } = await page.evaluate(() => {
       const norm = e => e.textContent, out = [], R = e => e.getBoundingClientRect(), hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-      const all = [...document.querySelectorAll('.name,h1,.more,.card,.foot')];
-      for (const e of all) { const r = R(e); if (r.left < 20 || r.right > 1070 || r.bottom > innerHeight - 10 || e.scrollWidth > e.clientWidth + 2) out.push('edge: ' + norm(e).slice(0, 30)); }
-      const c = [...document.querySelectorAll('.card')]; for (const e of document.querySelectorAll('.name,h1,.more')) for (const k of c) if (hit(R(e), R(k))) out.push('overlap: ' + norm(e).slice(0, 30));
+      const all = [...document.querySelectorAll('.name,h1,.sub,.verse,.facts,.facts p,.t,.row,.row > div,.end')];
+      for (const e of all) { const r = R(e); if (r.left < 20 || r.right > 1070 || r.bottom > innerHeight - (innerHeight > 1500 ? 190 : 26) || e.scrollWidth > e.clientWidth + 2) out.push('edge: ' + norm(e).slice(0, 30)); }
+      const c = [...document.querySelector('.sheet').children]; c.forEach((e, i) => { if (i && R(e).top < R(c[i - 1]).bottom - 4 && c[i - 1].tagName !== 'H1') out.push('overlap: ' + norm(e).slice(0, 30)); });
       return { text: document.body.innerText.replace(/\s+/g, ' '), bad: out };
     });
-    const v = brief.services[s], want = v ? [v.name, v.theme, v.sub, v.speaker, v.scripture, v.venue, v.note, v.verse, v.verseRef, v.time] : Object.values(brief.services).flatMap(x => [x.name, x.theme, x.time, x.venue]);
-    const missing = want.filter(t => t && !text.replace(/ /g, '').includes(t.replace(/\s/g, '')));
+    const v = brief.services[s], want = v ? ['you', v.name, v.theme, v.sub, v.speaker, v.scripture, v.venue, v.note, ...(size === 'status' ? [v.verse, v.verseRef] : []), v.time] : Object.values(brief.services).flatMap(x => [x.name, x.theme, x.time, x.short || x.venue]);
+    const missing = want.filter(t => t && !text.replace(/\s/g, '').includes(t.replace(/\s/g, '')));
     const out = path.join(here, `output/private-table-${s}${size === 'status' ? '-status' : ''}${hd ? '-hd' : ''}.jpg`);
     await page.screenshot({ path: out, type: 'jpeg', quality: hd ? 95 : 93 }); await page.close();
-    console.log(path.basename(out), '| missing:', missing, '| problems:', bad, '| card starts at photo y', tops);
+    console.log(path.basename(out), '| missing:', missing, '| problems:', bad, '| content ends at', tops);
   }
 } finally { await browser.close(); server.close(); }

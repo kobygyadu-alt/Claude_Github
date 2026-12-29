@@ -1,89 +1,76 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><title>The table</title>
-<!-- One table, always a place for you. The year-round template for every service.
-     Wording: a week file in briefs/. Render: node table.mjs briefs/private-week.json   Positions below are in photo units (1500 x 2000). -->
+<!-- One table, always a place for you. The picture carries one word, "you", on the place card; the table then melts into one deep colour that carries all the information.
+     Wording: a week file in briefs/. Render: node table.mjs briefs/private-week.json   Picture crops are in photo units (1500 x 2000). -->
 <style>
 @font-face{font-family:Fraunces;src:url(fonts/pairs/FrauncesFull.woff2);font-weight:100 900}
+@font-face{font-family:Reenie;src:url(fonts/ReenieBeanie.ttf)}
 @font-face{font-family:Outfit;src:url(fonts/pairs/Outfit.woff2);font-weight:100 900}
+:root{--ink:#FBF6EA;--gold:#FFC64D;--m:74px}
 *{box-sizing:border-box;margin:0}
-body{position:relative;width:1080px;overflow:hidden;font-family:Outfit;background:#1a120b;color:#F8F4EA}
-body>*{position:absolute}
-#photo{transform-origin:0 0}
-.shade{background:radial-gradient(closest-side,#160c05d9,#160c05a6 45%,transparent);filter:blur(12px)}
-.name{font-weight:600;font-size:34px;line-height:1.1;color:#F3BE50;text-shadow:0 1px 10px #1a0d04}
-h1{font-family:Fraunces;font-weight:650;line-height:.92;letter-spacing:-.03em;white-space:nowrap;padding-bottom:.18em;color:transparent;
-  background-blend-mode:multiply;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 5px #1a0d04a0)}
-.more{font-size:35px;line-height:1.2;font-weight:500;text-shadow:0 1px 10px #1a0d04,0 0 3px #1a0d04}
-.more,.more q{text-wrap:balance}.more q{display:block;quotes:none;margin-top:22px;font-weight:400;font-size:31px;line-height:1.26}.more cite{display:block;margin-top:8px;font-style:normal;font-weight:600;font-size:28px;color:#F3BE50}
-.card{color:#172F49;padding:30px 34px 20px;background-blend-mode:multiply;box-shadow:3px 4px 3px #1a0d0480,14px 18px 22px #1a0d048c,30px 40px 60px #1a0d0470}
-.card .d{font-weight:600;font-size:36px;line-height:1.1}.card .t{font-weight:700;font-size:84px;line-height:1;letter-spacing:-.04em;color:var(--c);margin:2px 0 4px -3px;white-space:nowrap}
-.t small{font-size:.42em;letter-spacing:0;margin-left:.16em;font-weight:600}
-.card p{font-size:31px;line-height:1.24}.card b{font-weight:700}
-.card .who{padding-top:14px;margin-top:14px;border-top:2px solid #172F4930}
-.end{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.end img{width:282px;margin:0 0 0 -16px;display:block}
-.end span{font-weight:600;font-size:28px;color:var(--c);text-align:right;line-height:1.15}
-.wide .cols{display:grid;grid-template-columns:1.12fr 1fr;column-gap:30px}.card .d{white-space:nowrap}.tall .d{font-size:34px}.wide .who{border-top:0;border-left:2px solid #172F4930;margin:4px 0;padding:0 0 0 32px}
-.tall .end{display:block}.tall .end span{display:block;text-align:left;margin:-2px 0 8px}
-.mini{padding:22px 32px 24px;display:grid;grid-template-columns:172px 1fr;column-gap:26px;align-items:center}
-.mini .day{font-family:Fraunces;font-weight:650;font-size:66px;line-height:.92;letter-spacing:-.04em;color:var(--c)}.mini .day small{display:block;font:600 29px/1.1 Outfit;letter-spacing:0;margin-top:9px;color:#172F49}
-.mini .in{border-left:2px solid #172F4930;padding-left:26px}.mini p{font-size:30px;line-height:1.2}.mini h2{font-weight:700;font-size:37px;line-height:1.08;margin:3px 0 5px;letter-spacing:-.015em}.mini .n{font-weight:600;color:var(--c)}
-.foot{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:31px;text-shadow:0 1px 10px #1a0d04}.foot img{width:320px;margin-left:-18px}
+body{position:relative;width:1080px;overflow:hidden;font-family:Outfit;color:var(--ink);background:rgb(var(--f))}
+#scene{position:absolute;width:1500px;height:2000px;transform-origin:0 0}#scene img{display:block;width:1500px}
+.place{position:absolute;filter:drop-shadow(2px 3px 2px #1a0d04a6) drop-shadow(7px 10px 9px #1a0d0480)}
+.you{width:290px;height:184px;margin:-92px 0 0 -145px;display:grid;place-items:center;font:180px/1 Reenie;color:#15304f;-webkit-text-stroke:1.5px #15304f;padding:0 0 44px 4px;background-blend-mode:multiply;clip-path:polygon(.6% 1.6%,34% .4%,70% 1.4%,99.2% .5%,100% 38%,99.3% 72%,99.8% 99%,61% 99.4%,28% 98.6%,.4% 99.6%,0 60%,.7% 30%)}
+.you.bare{background:none!important;clip-path:none;color:#333946;-webkit-text-stroke-color:#333946;font-size:168px}
+.melt{position:absolute;left:0;right:0;bottom:0;background:radial-gradient(1000px 420px at 24% 520px,#ffffff14,transparent 72%),linear-gradient(rgb(var(--f)/0),rgb(var(--f)/.06) 25px,rgb(var(--f)/.22) 55px,rgb(var(--f)/.48) 88px,rgb(var(--f)/.74) 120px,rgb(var(--f)/.91) 152px,rgb(var(--f)/.98) 185px,rgb(var(--f)) 220px,color-mix(in srgb,rgb(var(--f)),#000 24%) 100%)}
+.grain{position:absolute;inset:0;background:url(assets/grain.png);mix-blend-mode:overlay;opacity:.16;pointer-events:none}
+.lift{position:absolute;left:0;right:0;bottom:0}
+.sheet{width:100%;height:100%;padding:0 var(--m);display:flex;flex-direction:column}
+.name{font-weight:700;font-size:37px;line-height:1.1;color:var(--gold)}
+h1{font-family:Fraunces;font-weight:650;line-height:.98;letter-spacing:-.018em;word-spacing:.03em;white-space:nowrap;margin:8px 0 0 -4px}
+.sub{font-size:39px;line-height:1.2;font-weight:500;margin-top:26px;text-wrap:balance}
+.verse{font-size:35px;line-height:1.32;margin-top:26px;padding-left:24px;border-left:5px solid var(--gold);text-wrap:balance}.verse cite{font-style:normal;font-weight:600;color:var(--gold);white-space:nowrap}
+.facts{display:grid;grid-template-columns:426px minmax(0,1fr);column-gap:36px;margin-top:26px;padding-top:22px;border-top:3px solid #FBF6EA59}
+.facts p{font-size:35px;line-height:1.24}.facts b{font-weight:700}.who{margin-top:20px}.one{white-space:nowrap}
+.t{font-weight:700;font-size:108px;line-height:.92;letter-spacing:-.045em;color:var(--gold);margin:4px 0 6px -4px;white-space:nowrap}.t small{font-size:.35em;letter-spacing:0;margin-left:.16em;font-weight:600}
+.end{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:33px;font-weight:500}.end b{font-size:38px;font-weight:700;color:var(--gold)}.end img{width:400px;aspect-ratio:778.49/253.57;margin:-12px 0 -14px -30px;display:block}.end span{text-align:right;line-height:1.2}
+.row{display:grid;grid-template-columns:168px 1fr auto;column-gap:26px;align-items:center;border-top:3px solid #FBF6EA59;padding:18px 0}
+.row .day{font-family:Fraunces;font-weight:650;font-size:70px;line-height:.9;letter-spacing:-.04em;color:var(--gold)}.row .day small{display:block;font:600 32px/1.1 Outfit;letter-spacing:0;margin-top:8px;color:var(--ink)}
+.row .n{font-weight:700;font-size:39px;line-height:1.12;letter-spacing:-.01em}.row p{font-size:33px;line-height:1.24}.row .at{font-weight:700;font-size:58px;line-height:1;letter-spacing:-.04em;color:var(--gold);text-align:right;white-space:nowrap}.row .at small{display:block;font-size:30px;letter-spacing:0;font-weight:600;margin-top:5px}
+.rows{margin-top:26px}
+.status{--m:70px}.status .name{font-size:42px}.status .sub{font-size:43px}.status .facts p{font-size:38px}.status .t{font-size:118px}.status .facts{margin-top:44px}.status .rows{margin-top:40px}.status .row{padding:26px 0}.status .row .n{font-size:41px}.status .row p{font-size:36px}
 </style>
 <body><script>
-// head / more / card: where each lies on the table, in the space that service leaves empty
-const PLACE = {
-  prayer:    { c: '#244C42', head: [612, 212, 1275, 660], more: [700, 0, 1275], card: ['tall', 612, 1275] },
-  worship:   { c: '#8E3420', head: [612, 212, 1275, 740], more: [822, 790, 1290], card: ['wide', 180, 1290] },
-  study:     { c: '#25456B', head: [800, 212, 1275, 790], more: [800, 0, 1275], card: ['wide', 180, 1290] },
-  communion: { c: '#502C49', head: [815, 690, 1290, 1120], more: [815, 0, 1290], card: ['tall', 200, 775] },
-  washing:   { c: '#285563', head: [860, 212, 1275, 700], more: [860, 0, 1275], card: ['tall', 200, 850] },
-  week:      { c: '#25456B', head: [612, 205, 1275, 470] },
+// f: the service's deep colour (r g b). see: the part of the photo (top, bottom) that must show.
+const LOOK = {
+  prayer:    { f: '12 58 46',  see: [690, 1480], you: [935, 1075, -5], head: 218 }, worship: { f: '112 32 20', see: [745, 1225], you: [1025, 985, 6] },
+  study:     { f: '16 52 92',  see: [430, 1320], you: [1040, 1080, 14, 'bare'] }, communion: { f: '86 24 64', see: [305, 1110], you: [1105, 735, 7], img: 'communion-top' },
+  washing:   { f: '10 74 88',  see: [205, 1180], you: [1080, 655, -6], img: 'washing-top' }, week: { f: '44 24 10', see: [340, 925], you: [345, 725, -8], img: 'hands' },
 };
-const q = new URLSearchParams(location.search), kind = q.get('service'), status = q.get('size') === 'status', H = status ? 1920 : 1350;
-const S = status ? .96 : .72, OX = status ? 131 : 0, OY = status ? 0 : 44;                    // photo unit -> page pixel
-const X = v => v * S - OX, Y = v => v * S - OY, el = (cls, html = '', tag = 'div') => { const e = document.createElement(tag); e.className = cls; e.innerHTML = html; document.body.append(e); return e; };
+const q = new URLSearchParams(location.search), kind = q.get('service'), status = q.get('size') === 'status', H = status ? 1920 : 1350, L = LOOK[kind];
+document.documentElement.className = status ? 'status' : 'feed'; document.documentElement.style.setProperty('--f', L.f); document.body.style.height = H + 'px';
 const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const lit = (e, map, base) => {      // lay the table's own sunlight over a piece
-  const r = e.getBoundingClientRect(), k = +e.style.zoom || 1, z = `${1500 * S / k}px ${2000 * S / k}px`, at = `${(-OX - r.left) / k}px ${(-OY - r.top) / k}px`;
-  e.style.backgroundImage = `url(assets/private-table-${map}.jpg),${base}`; e.style.backgroundSize = `${z},${base.startsWith('url') ? '1100px auto' : 'auto'}`; e.style.backgroundPosition = `${at},0 0`;
-};
 const when = d => { if (!d) return { day: 'Day', short: 'Day', date: 'date', dm: 'date' }; const D = new Date(d + 'T00:00:00Z'), f = o => D.toLocaleDateString('en-GB', { timeZone: 'UTC', ...o }); return { day: f({ weekday: 'long' }), short: f({ weekday: 'short' }), date: f({ day: 'numeric', month: 'long' }), dm: f({ day: 'numeric', month: 'short' }) }; };
-const time = (s, tag = 'small') => { const [t, ap] = s.time.split(' '); return `${esc(t)}<${tag}>${esc(ap || '')}${s.online ? ' GMT' : ''}</${tag}>`; };
-function headline(text, [x0, y0, x1, y1], cap = 150) {      // choose the line breaks that allow the largest letters
-  const w = text.split(/\s+/), n = w.length, maxW = Math.min(X(x1), 1018) - X(x0), maxH = (y1 - y0) * S, c = document.createElement('canvas').getContext('2d'); c.font = '650 100px Fraunces'; c.letterSpacing = '-3px';
-  let best = { size: 0 };
+const time = s => { const [t, ap] = s.time.split(' '); return `${esc(t)}<small>${esc(ap || '')}${s.online ? ' GMT' : ''}</small>`; };
+function fit(text, maxW, maxH, cap) {      // the line breaks that allow the largest letters, preferring fewer lines
+  const w = text.split(/\s+/), n = w.length, c = document.createElement('canvas').getContext('2d'); c.font = '650 100px Fraunces'; c.letterSpacing = '-1.8px'; c.wordSpacing = '3px'; let best = { score: 0 };
   for (let m = 0; m < 1 << (n - 1); m++) {
     const lines = [w[0]]; for (let i = 1; i < n; i++) m >> (i - 1) & 1 ? lines.push(w[i]) : lines[lines.length - 1] += ' ' + w[i];
-    const size = Math.min(cap, maxW / Math.max(...lines.map(l => c.measureText(l).width)) * 100, maxH / (lines.length * .92));
-    if (size * .94 ** lines.length > (best.score || 0)) best = { size, lines, score: size * .94 ** lines.length };      // fewer lines unless more are clearly bigger
+    const wide = lines.map(l => c.measureText(l).width), size = Math.min(cap, maxW / Math.max(...wide) * 100, maxH / (lines.length * .98)), even = Math.min(...wide) / Math.max(...wide), score = size * .86 ** lines.length * (.94 + .06 * even);
+    if (score > best.score) best = { size, lines, score };
   }
-  const h = el('', best.lines.map(esc).join('<br>'), 'h1'); h.style.cssText = `left:${X(x0)}px;top:${Y(y0)}px;font-size:${best.size}px`; return h;
+  return best;
 }
 window.ready = (async () => {
-  const b = await (await fetch(q.get('brief'))).json(), P = PLACE[kind], s = b.services[kind], C = kind === 'week' ? null : P.card;
-  document.body.style.height = H + 'px'; document.documentElement.style.setProperty('--c', P.c);
-  await Promise.all([document.fonts.load('650 100px Fraunces'), document.fonts.load('600 30px Outfit')]);
-  const ph = el('', '', 'img'); ph.id = 'photo'; ph.src = `assets/private-table-${kind === 'week' ? 'empty' : kind}.jpg`; ph.style.cssText = `left:${-OX}px;top:${-OY}px;width:${1500 * S}px`;
-  const [hx, hy, hx1] = P.head, drop = status && hy < 300 ? 60 : 0, box = [hx, hy + 62 + drop, hx1, P.head[3] + drop * .4];
-  const sh = el('shade'), nm = el('name', esc(kind === 'week' ? b.invite : s.name)); nm.style.cssText = `left:${X(hx) + 3}px;top:${Y(hy + drop)}px;max-width:${Math.min(X(hx1), 1018) - X(hx)}px`;
-  if (nm.offsetHeight > 50) box[1] += 44 / S;
-  const h = headline(kind === 'week' ? (b.title || 'This week') : s.theme, box, status ? 178 : 150); let end = h.getBoundingClientRect().bottom - parseFloat(h.style.fontSize) * .1;
-  if (C && (s.sub || s.verse)) { const m = el('more', `${esc(s.sub)}${s.verse ? `<q>“${esc(s.verse)}”</q><cite>${esc(s.verseRef)}</cite>` : ''}`), [mx, my, mx1] = P.more; m.style.cssText = `left:${X(my ? mx : hx) + 3}px;top:${my ? Y(my) : end + 6}px;width:${Math.min(X(mx1), 1024) - X(my ? mx : hx)}px`; end = m.getBoundingClientRect().bottom; }
-  const r = h.getBoundingClientRect(); sh.style.cssText = `left:${X(hx) - 170}px;top:${Y(hy) - 130}px;width:${Math.max(r.width, 300) + 340}px;height:${end - Y(hy) + 260}px`;
-  lit(h, 'paint', 'linear-gradient(#FFFBF0,#FFFBF0)');
-  const cards = [];
-  if (C) {
-    const [shape, x0, x1] = C, w = when(s.date), L = Math.max(X(x0), 56), k = el(`card ${shape}`, `<div class="cols"><div><div class="d">${w.day}, ${w.date}</div><div class="t">${time(s)}</div><p><b>${esc(s.venue)}</b>${s.note ? `<br>${esc(s.note)}` : ''}</p></div>
-      <div class="who"><p><b>${esc(s.speaker)}</b></p><p>${esc(s.scripture)}</p></div></div><div class="end"><img src="assets/logo/legon-sda-primary--denim.svg" alt="Legon Seventh-day Adventist Church"><span>${esc(b.invite)}<br>${esc(b.handle)}</span></div>`);
-    const z = status ? 1.12 : 1; k.style.cssText = `zoom:${z};left:${L / z}px;width:${(Math.min(X(x1), 1024) - L) / z}px;bottom:${(status ? 200 : 62) / z}px`; cards.push(k);
-  } else {
-    const list = Object.entries(b.services).sort((a, c) => a[1].date < c[1].date ? -1 : 1); const z = status ? 1.14 : 1.08; let y = Y(status ? 560 : 495); const gap = status ? 50 : 26;
-    list.forEach(([key, v], i) => { const w = when(v.date), k = el('card mini', `<div class="day">${w.short}<small>${w.dm}</small></div><div class="in"><p class="n">${esc(v.name)}</p><h2>${esc(v.theme)}</h2><p>${esc(v.time)}${v.online ? ' GMT' : ''}, ${esc(v.venue)}</p>${v.note ? `<p>${esc(v.note)}</p>` : ''}</div>`);
-      k.style.cssText = `--c:${PLACE[key].c};zoom:${z};left:${(status ? i % 2 ? 100 : 56 : i % 2 ? 136 : 92) / z}px;width:${(status ? 924 : 856) / z}px;top:${y / z}px`; y += k.getBoundingClientRect().height + gap; cards.push(k); });
-    const f = el('foot', `<img src="assets/logo/legon-sda-primary--white.svg" alt="Legon Seventh-day Adventist Church"><span>${esc(b.handle)}</span>`); f.style.cssText = `left:${status ? 60 : 96}px;width:${status ? 960 : 892}px;top:${status ? y + 6 : y - 12}px`;
-  }
-  cards.forEach((k, i) => { lit(k, 'light', 'url(assets/private-paper.jpg)'); k.style.transform = `rotate(${[-.9, .8, -.6][i]}deg)`; });
+  const b = await (await fetch(q.get('brief'))).json(), s = b.services[kind];
+  await Promise.all([document.fonts.load('650 100px Fraunces'), document.fonts.load('600 30px Outfit'), document.fonts.load('700 30px Outfit'), document.fonts.load('100px Reenie')]);
+  const S = status ? .8 : .72, scene = document.createElement('div'), [cx, cy, turn, bare] = L.you; scene.id = 'scene'; scene.style.cssText = `left:${status ? -58 : 0}px;transform:scale(${S})`;
+  scene.innerHTML = `<img src="assets/private-table-${L.img || kind}.jpg" alt=""><div class="place" style="left:${cx}px;top:${cy}px${bare ? ';filter:none' : ''}"><div class="you ${bare || ''}" style="rotate:${turn}deg;background:linear-gradient(${95 + turn}deg,#fff ${44 + (cx % 13)}%,#ddd4c4 ${45.6 + (cx % 13)}%,#fff ${48 + (cx % 13)}%),url(assets/private-table-light.jpg) ${145 - cx}px ${92 - cy}px/1500px 2000px,url(assets/private-paper.jpg) 0 0/900px auto">you</div></div>`; document.body.append(scene);
+  const head = (t, cap, h) => { const f = fit(t, 936, h, cap); return `<h1 style="font-size:${f.size}px">${f.lines.map(esc).join('<br>')}</h1>`; };
+  const end = `<div class="end"><img src="assets/logo/legon-sda-primary--white.svg" alt="Legon Seventh-day Adventist Church"><span>${s ? `<b>${esc(b.invite)}</b><br>` : ''}${esc(b.handle)}</span></div>`;
+  let html;
+  if (s) { const w = when(s.date); html = `<div class="name">${esc(s.name)}</div>${head(s.theme, status ? 164 : 140, status ? 340 : L.head || 264)}${s.sub ? `<div class="sub">${esc(s.sub)}</div>` : ''}${status && s.verse ? `<div class="verse">“${esc(s.verse)}” <cite>${esc(s.verseRef)}</cite></div>` : ''}
+    <div class="facts"><div><p class="one"><b>${w.day}, ${w.date}</b></p><div class="t">${time(s)}</div></div><div><p><b>${esc(s.venue)}</b></p>${s.note ? `<p>${esc(s.note)}</p>` : ''}<p class="who one"><b>${esc(s.speaker)}</b></p><p style="text-wrap:balance">${esc(s.scripture).replace(/([A-Za-z]) (\d)/g, "$1&nbsp;$2")}</p></div></div>${end}`; }
+  else html = `<div class="name">${esc(b.invite)}</div>${head(b.title || 'This week at Legon', status ? 124 : 104, 130)}<div class="rows">${Object.entries(b.services).sort((a, c) => a[1].date < c[1].date ? -1 : 1).map(([k, v]) => { const w = when(v.date); return `<div class="row"><div class="day">${w.short}<small>${w.dm}</small></div><div><div class="n">${esc(v.theme)}</div><p>${esc(v.name)}</p><p>${esc(v.venue)}</p>${v.note ? `<p>${esc(v.note)}</p>` : ''}</div><div class="at">${time(v)}</div></div>`; }).join('')}</div>${end}`;
+  const lift = document.createElement('div'); lift.className = 'lift'; lift.innerHTML = `<div class="sheet">${html}</div>`; const melt = document.createElement('div'), grain = document.createElement('div'); melt.className = 'melt'; grain.className = 'grain'; document.body.append(melt, grain, lift);
+  // the words take the room they need; the picture takes the rest
   await Promise.all([...document.images].map(i => i.decode()));
-  return cards.map(k => Math.round((k.getBoundingClientRect().top + OY) / S));
+  for (const e of lift.querySelectorAll('.one')) for (let z = parseFloat(getComputedStyle(e).fontSize); e.scrollWidth > e.clientWidth && z > 30; z -= .5) e.style.fontSize = z + 'px';
+  const sheet = lift.firstChild; sheet.style.height = 'auto'; const need = sheet.getBoundingClientRect().height, foot = status ? 196 : 40, free = H - foot - need, top = Math.round(Math.min(status ? 930 : 730, free)), spare = H - foot - top - need;
+  lift.style.top = top + 'px'; melt.style.top = top - 150 + 'px'; sheet.style.height = '100%'; const f0 = sheet.querySelector('.facts,.rows'); f0.style.marginTop = parseFloat(getComputedStyle(f0).marginTop) + spare + 'px';
+  const win = (top - 62) / S, [s0, s1] = L.see, from = s1 - s0 > win ? s0 - 12 : (s0 + s1 - win) / 2; scene.style.top = -Math.max(0, from) * S + 'px';
+  await Promise.all([...document.images].map(i => i.decode()));
+  return [Math.round(document.querySelector('.end').getBoundingClientRect().bottom), 'picture', top];
 })();
 </script></body></html>
