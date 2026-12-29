@@ -28,6 +28,7 @@ try {
       const norm = e => e.textContent, out = [], R = e => e.getBoundingClientRect(), hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
       const all = [...document.querySelectorAll('.name,h1,.sub,.verse,.facts,.facts p,.t,.row,.row > div,.end')];
       for (const e of all) { const r = R(e); if (r.left < 20 || r.right > 1070 || r.bottom > innerHeight - (innerHeight > 1500 ? 190 : 26) || e.scrollWidth > e.clientWidth + 2) out.push('edge: ' + norm(e).slice(0, 30)); }
+      const st = document.querySelector('.strip'); if (st && (R(st).right > 1062 || R(st).left < 18)) out.push('name strip too close to the edge');
       const c = [...document.querySelector('.sheet').children]; c.forEach((e, i) => { if (i && R(e).top < R(c[i - 1]).bottom - 4 && c[i - 1].tagName !== 'H1') out.push('overlap: ' + norm(e).slice(0, 30)); });
       if (window.printLow) out.push('photo print runs into the words');
       return { text: document.body.innerText.replace(/\s+/g, ' '), bad: out };
