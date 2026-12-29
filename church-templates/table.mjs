@@ -33,7 +33,7 @@ try {
       if (window.printLow) out.push('photo print runs into the words');
       return { text: document.body.innerText.replace(/\s+/g, ' '), bad: out };
     });
-    const v = brief.services[s], want = v ? [...(v.picture ? [] : ['a place for', 'you']), v.name, v.theme, v.sub, ...(v.speakers ? v.speakers.map(p => p.name) : [v.speaker]), v.scripture, v.venue, v.note, ...(size === 'status' && !v.speakers?.some(p => p.photo) ? [v.verse, v.verseRef] : []), v.time] : Object.values(brief.services).flatMap(x => [x.name, x.theme, x.time, x.short || x.venue]);
+    const v = brief.services[s], want = v ? [...(v.picture || v.speakerStyle === 'hero' ? [] : ['a place for', 'you']), v.name, v.theme, v.sub, ...(v.speakers ? v.speakers.map(p => p.name) : [v.speaker]), v.scripture, v.venue, v.note, ...(size === 'status' && !v.speakers?.some(p => p.photo) ? [v.verse, v.verseRef] : []), v.time] : Object.values(brief.services).flatMap(x => [x.name, x.theme, x.time, x.short || x.venue]);
     const missing = want.filter(t => t && !text.replace(/\s/g, '').includes(t.replace(/\s/g, '')));
     const out = path.join(here, `output/private-table-${s}${tag ? '-' + tag : ''}${size === 'status' ? '-status' : ''}${hd ? '-hd' : ''}.jpg`);
     await page.screenshot({ path: out, type: 'jpeg', quality: hd ? 95 : 93 }); await page.close();

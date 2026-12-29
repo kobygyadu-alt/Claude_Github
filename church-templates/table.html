@@ -22,6 +22,11 @@ body{position:relative;width:1080px;overflow:hidden;font-family:Outfit;color:var
 .arch .in img{position:absolute;filter:drop-shadow(0 6px 18px #0006)}.arch .line{position:absolute;inset:-15px -15px 0;border:4px solid #FFC64D;border-bottom:0;border-radius:999px 999px 0 0}
 .paper{position:absolute;filter:drop-shadow(2px 3px 2px #1a0d0499) drop-shadow(12px 18px 16px #1a0d0480)}.paper .edge{filter:url(#paperedge)}.paper img{display:block;width:100%}
 .strip{position:absolute;left:50%;translate:-50% 0;background:#FFC64D;color:#1B1740;font-weight:700;font-size:37px;line-height:1.05;letter-spacing:-.01em;padding:13px 26px 15px;white-space:nowrap;text-align:center;clip-path:polygon(0 4%,99.4% 0,100% 52%,99% 100%,.8% 97%,.2% 50%)}.strip small{display:block;font-size:28px;font-weight:500;margin-top:3px}
+/* hero: no frame. The scene becomes one tone of the service colour; the speaker stays in natural colour. */
+.tone{position:absolute;inset:0}.tone i{position:absolute;inset:0}.tone .hue{background:rgb(var(--f));mix-blend-mode:color}.tone .deep{background:linear-gradient(90deg,rgb(var(--f)/.86),rgb(var(--f)/.66) 45%,rgb(var(--f)/.40))}
+.tone .sun{background:radial-gradient(closest-side,#ffe3a8b0,#ffc64d52 42%,transparent);mix-blend-mode:screen}
+.hero{position:absolute}.heroname{position:absolute;font-family:Fraunces;font-weight:650;line-height:.98;letter-spacing:-.018em;white-space:nowrap}
+.heroname:before{content:"";display:block;width:84px;height:7px;background:var(--gold);margin-bottom:22px}.heroname small{display:block;font:500 34px/1.2 Outfit;letter-spacing:0;margin-top:14px}
 .who1{position:absolute;filter:drop-shadow(0 10px 22px #0007)}
 .read{font-size:35px;line-height:1.25;margin-top:9px;color:#FBF6EAE0;text-wrap:balance}h1+.read{margin-top:26px}
 .melt{position:absolute;left:0;right:0;bottom:0;background:radial-gradient(1000px 420px at 24% 520px,#ffffff14,transparent 72%),linear-gradient(rgb(var(--f)/0),rgb(var(--f)/.06) 25px,rgb(var(--f)/.22) 55px,rgb(var(--f)/.48) 88px,rgb(var(--f)/.74) 120px,rgb(var(--f)/.91) 152px,rgb(var(--f)/.98) 185px,rgb(var(--f)) 220px,color-mix(in srgb,rgb(var(--f)),#000 12%) 100%)}
@@ -42,6 +47,7 @@ h1{font-family:Fraunces;font-weight:650;line-height:.98;letter-spacing:-.018em;w
 .row .n{font-weight:700;font-size:39px;line-height:1.12;letter-spacing:-.01em}.row p{font-size:33px;line-height:1.24}.row .at{font-weight:700;font-size:58px;line-height:1;letter-spacing:-.04em;color:var(--gold);text-align:right;white-space:nowrap}.row .at small{display:block;font-size:30px;letter-spacing:0;font-weight:600;margin-top:5px}
 .rows{margin-top:26px}
 .status{--m:70px}.status .name{font-size:42px}.status .sub{font-size:43px}.status .facts p{font-size:38px}.status .t{font-size:112px}.status .read{font-size:39px}.status .facts{margin-top:44px}.status .rows{margin-top:40px}.status .row{padding:26px 0}.status .row .n{font-size:41px}.status .row p{font-size:36px}
+h1+.facts{margin-top:44px}
 /* the week: white ground, one solid block per service */
 .week{--ink:#12305A}.week .melt{background:linear-gradient(rgb(var(--f)/0),rgb(var(--f)/.05) 25px,rgb(var(--f)/.2) 55px,rgb(var(--f)/.48) 88px,rgb(var(--f)/.78) 118px,rgb(var(--f)/.95) 146px,rgb(var(--f)) 172px)}
 .week .grain{display:none}.week .name{color:#C2410C}.week h1{color:var(--ink)}
@@ -81,7 +87,7 @@ window.ready = (async () => {
   const b = await (await fetch(q.get('brief'))).json(), s = b.services[kind];
   await Promise.all([document.fonts.load('650 100px Fraunces'), document.fonts.load('600 30px Outfit'), document.fonts.load('700 30px Outfit'), document.fonts.load('100px Reenie')]);
   const pic = PICS[s?.picture], people = (s?.speakers || []).filter(p => p.photo), cut = pic && people.length === 1, talk = !pic && kind !== 'communion' && people.length > 0, V = people.length > 1 ? { see: [300, 1000], you: [1252, 860, 6, '', .66], img: 'empty' } : talk ? { ...L, ...L.talk } : L;
-  const style = people.length === 1 && kind !== 'communion' && ['arch', 'paper'].includes(s?.speakerStyle) ? s.speakerStyle : '';
+  const style = people.length === 1 && kind !== 'communion' && ['arch', 'paper', 'hero'].includes(s?.speakerStyle) ? s.speakerStyle : '';
   if (s?.speakers) s.speaker = s.speakers.map(p => p.name).join(' and ');
   const S = status ? .8 : .72, scene = document.createElement('div'), [cx, cy, turn, bare, small = 1] = V.you; scene.id = 'scene'; scene.style.cssText = `left:${status ? -58 : 0}px;transform:scale(${S})`;
   scene.innerHTML = `<img src="assets/private-table-${V.img || kind}.jpg" alt=""><div class="place" style="left:${cx}px;top:${cy}px;scale:${small}${bare ? ';filter:none' : ''}"><div class="you ${bare || ''}" style="rotate:${turn}deg;background:linear-gradient(${95 + turn}deg,#fff ${44 + (cx % 13)}%,#ddd4c4 ${45.6 + (cx % 13)}%,#fff ${48 + (cx % 13)}%),url(assets/private-table-light.jpg) ${200 - cx}px ${125 - cy}px/1500px 2000px,url(assets/private-paper.jpg) 0 0/900px auto"><small>a place for</small>you</div></div>`; if (pic) { scene.innerHTML = `<img src="assets/private-pic-${s.picture}.jpg" alt="">`; scene.style.cssText = 'left:0;width:auto;height:auto'; } document.body.append(scene);
@@ -90,7 +96,7 @@ window.ready = (async () => {
   const days = Object.values(b.services).map(v => v.date).filter(Boolean).sort(), span = days.length ? `${when(days[0]).date} to ${when(days.at(-1)).date}` : '';
   let html;
   if (s) { const w = when(s.date); html = `<div class="name">${esc(s.name)}</div>${head(s.theme, status ? 164 : 140, status ? 340 : L.head || 264)}${s.sub ? `<div class="sub">${esc(s.sub)}</div>` : ''}${s.scripture && talk ? `<div class="read">${esc(s.scripture).replace(/([A-Za-z]) (\d)/g, '$1&nbsp;$2')}</div>` : ''}${status && s.verse && !talk ? `<div class="verse">“${esc(s.verse)}” <cite>${esc(s.verseRef)}</cite></div>` : ''}
-    <div class="facts"><div><p class="one"><b>${w.day}, ${w.date}</b></p><div class="t">${time(s)}</div></div><div><p><b>${esc(s.venue)}</b></p>${s.note ? `<p>${esc(s.note)}</p>` : ''}${(talk && style !== 'arch') || style === 'paper' ? '' : `<p class="who one"><b>${esc(s.speaker)}</b></p>${people[0]?.role || s.role ? `<p>${esc(people[0]?.role || s.role)}</p>` : ''}`}${talk ? '' : `<p style="text-wrap:balance">${esc(s.scripture).replace(/([A-Za-z]) (\d)/g, '$1&nbsp;$2')}</p>`}</div></div>${end}`; }
+    <div class="facts"><div><p class="one"><b>${w.day}, ${w.date}</b></p><div class="t">${time(s)}</div></div><div><p><b>${esc(s.venue)}</b></p>${s.note ? `<p>${esc(s.note)}</p>` : ''}${(talk && style !== 'arch') || style === 'paper' || style === 'hero' ? '' : `<p class="who one"><b>${esc(s.speaker)}</b></p>${people[0]?.role || s.role ? `<p>${esc(people[0]?.role || s.role)}</p>` : ''}`}${talk ? '' : `<p style="text-wrap:balance">${esc(s.scripture).replace(/([A-Za-z]) (\d)/g, '$1&nbsp;$2')}</p>`}</div></div>${end}`; }
   else html = `<div class="name">${span}</div>${head(b.title || 'This week at Legon', status ? 124 : 104, 130)}<div class="rows">${Object.entries(b.services).sort((a, c) => a[1].date < c[1].date ? -1 : 1).map(([k, v]) => { const w = when(v.date); return `<div class="row" style="--b:${BAR[k]}"><div class="day">${w.short}<small>${w.dm}</small></div><div><div class="n">${esc(v.theme)}</div><p>${esc(v.name)}</p><p>${esc(v.venue)}</p>${v.note ? `<p>${esc(v.note)}</p>` : ''}</div><div class="at">${time(v)}</div></div>`; }).join('')}</div>${end}`;
   const lift = document.createElement('div'); lift.className = 'lift'; lift.innerHTML = `<div class="sheet">${html}</div>`; const melt = document.createElement('div'), grain = document.createElement('div'); melt.className = 'melt'; grain.className = 'grain'; document.body.append(melt, grain, lift);
   const two = people.length > 1, prints = talk && !style ? people.slice(0, 2).map((p, i) => { const e = document.createElement('div'); e.className = 'print'; const sample = p.photo === 'sample';
@@ -110,9 +116,16 @@ window.ready = (async () => {
   } else {
   const win = (top - 62) / S, [s0, s1] = status && V.tall || V.see, from = s1 - s0 > win ? s0 - 12 : (s0 + s1 - win) / 2; scene.style.top = -Math.max(0, from) * S + 'px';
   }
+  if (people.length) document.querySelector('.grain').style.cssText = `top:${top - 60}px;-webkit-mask:linear-gradient(transparent,#000 190px);mask:linear-gradient(transparent,#000 190px)`;      // no texture over faces
   if (style) {
     const p = people[0], file = p.photo === 'sample' ? 'assets/speaker-placeholder.svg' : `assets/private-speaker-${encodeURIComponent(p.photo)}-full.webp`, mid = pic && (s.side || (pic.cx / pic.size[0] > .55 ? 'left' : 'right')) === 'left' ? 285 : 806, e = document.createElement('div'); e.className = style;
-    if (style === 'arch') {
+    if (style === 'hero') {
+      const y = status ? 222 : 34, z = (top + 30 - y) * (status ? 1.66 : 1.72), cx = status ? 742 : 762, f = fit(p.name, status ? 470 : 480, 240, status ? 78 : 74), t = document.createElement('div'), n = document.createElement('div');
+      t.className = 'tone'; t.innerHTML = `<i class="hue"></i><i class="deep"></i><i class="sun" style="inset:auto;left:${cx - 430}px;top:${y - 210}px;width:860px;height:860px"></i>`;
+      e.style.cssText = `left:${cx - z / 2}px;top:${y}px;width:${z}px`; e.innerHTML = `<img alt="${esc(p.name)}" src="${file}" style="display:block;width:100%">`;
+      n.className = 'heroname'; n.style.cssText = `left:74px;top:${status ? 300 : 84}px;font-size:${f.size}px`; n.innerHTML = f.lines.map(esc).join('<br>') + (p.role ? `<small>${esc(p.role)}</small>` : '');
+      scene.querySelector('.place')?.remove(); scene.after(t, e, n);
+    } else if (style === 'arch') {
       const y = status ? 232 : 44, w = Math.min(status ? 440 : 392, (top - y) * .78), z = w * 2.3;
       e.style.cssText = `left:${mid - w / 2}px;top:${y}px;width:${w}px;height:${top + 40 - y}px`; e.innerHTML = `<div class="line"></div><div class="in"><img alt="${esc(p.name)}" src="${file}" style="width:${z}px;left:${(w - z) / 2}px;top:${w * .13}px"></div>`; scene.after(e);
     } else {
