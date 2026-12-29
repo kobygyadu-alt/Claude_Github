@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><title>Countdown flyer: the stone of help</title>
-<!-- "One day to go" only: the 1 is the standing stone of 1 Samuel 7:12, made by stone.py.
+<!-- The day before: the 1 is the standing stone of 1 Samuel 7:12. On the day: a plain stone and "Today". Both made by stone.py.
      Wording comes from briefs/private-countdown.json. Render: node render-countdown.mjs stone [status] post=2026-12-30 -->
 <style>
 @font-face{font-family:Inter Tight;src:url(fonts/InterTight.ttf);font-weight:100 900}
@@ -12,6 +12,8 @@ body{width:1080px;height:var(--h);position:relative;overflow:hidden;font-family:
 body>*{position:absolute}
 .dawn{inset:0;background:radial-gradient(circle 620px at 300px calc(var(--ground) - 170px),#E3B662cc,#c08a6a88 34%,#8a566055 62%,transparent),
   linear-gradient(#302136 0,transparent 46%)}
+.today .dawn{background:radial-gradient(circle 800px at 230px calc(var(--ground) - 230px),#F8E3B0 0,#E3B662 22%,#C08455 42%,#8a5660aa 66%,transparent),linear-gradient(#302136 0,transparent 40%)}
+.today .name{color:var(--ivory)}
 .grain{inset:0;background:url(assets/grain.png);mix-blend-mode:overlay;opacity:.3}
 .stone{left:46px;top:var(--stone);width:380px;filter:drop-shadow(20px 14px 22px #1c1020aa)}
 .choir{left:0;top:calc(var(--ground) - 270px);width:1080px;height:270px;overflow:hidden}
@@ -33,7 +35,7 @@ body>*{position:absolute}
 .status .info>*{margin-top:22px}.status .rule{bottom:auto;height:264px}
 </style>
 <div class="dawn"></div><div class="grain"></div>
-<img class="stone" src="assets/stone-one.png" alt="1">
+<img class="stone" id="stone" alt="">
 <div class="choir"><img id="photo" alt=""></div>
 <img class="logo" id="logo" alt="Legon Seventh-day Adventist Church">
 <div class="say" id="say"></div><div class="name" id="name"></div>
@@ -44,20 +46,23 @@ body>*{position:absolute}
 </div>
 <script>
 const q = new URLSearchParams(location.search);
-if (q.get('size') === 'status') document.documentElement.className = 'status';
+if (q.get('size') === 'status') document.documentElement.classList.add('status');
 window.ready = (async () => {
   const b = await (await fetch('briefs/private-countdown.json')).json();
   const day = new Date(b.date + 'T00:00:00Z'), post = new Date((q.get('post') || b.postDate) + 'T00:00:00Z');
-  if (day - post !== 864e5) throw new Error('The stone design is only for one day to go: post must be the day before the event');
+  const today = +day === +post;
+  if (!today && day - post !== 864e5) throw new Error('The stone design is only for the day before the event, or the day itself');
+  if (today) document.documentElement.classList.add('today');
   const put = (id, t) => document.getElementById(id).textContent = t || '';
   const n = day.getUTCDate(), f = o => day.toLocaleDateString('en-GB', { timeZone: 'UTC', ...o });
   const ord = n > 10 && n < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th';
-  document.getElementById('say').innerHTML = 'day<br>to go';
+  const say = document.getElementById('say'); say.innerText = today ? `Today\n${b.time}` : 'day\nto go';
+  const stone = document.getElementById('stone'); stone.src = `assets/stone-${today ? 'plain' : 'one'}.png`; stone.alt = today ? '' : '1';
   put('name', b.badge.join(' ')); put('theme', b.theme); put('date', `${n}${ord} ${f({ month: 'long' })}`);
   put('time', `${f({ weekday: 'long' })}, ${b.time}`); put('venue', b.venue[0]); put('place', b.venue[1]);
   put('call', b.phone && `Call ${b.phone}`); put('verse', b.verse);
   if (b.verseRef) document.getElementById('verse').append(Object.assign(document.createElement('cite'), { textContent: b.verseRef }));
   const p = document.getElementById('photo'), l = document.getElementById('logo'); p.src = b.photo; l.src = 'assets/logo/legon-sda-primary--white.svg';
-  await Promise.all([p.decode(), l.decode(), document.querySelector('.stone').decode(), document.fonts.ready]);
+  await Promise.all([p.decode(), l.decode(), stone.decode(), document.fonts.ready]);
 })();
 </script></html>

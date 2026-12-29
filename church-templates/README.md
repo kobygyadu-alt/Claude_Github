@@ -131,3 +131,4 @@ Node.js with Playwright (`npm i -g playwright`), and Python with `rembg[cpu]` fo
 **More colours:** `coral`, `moss`, `ice` and `orange` come from palettes the client sent; they are not in the church colour guide. **Another day:** add `post=`, e.g. `node render-countdown.mjs moss status post=2026-12-30`; the number and "Day/Days to go" update themselves.
 
 **The stone of help:** `countdown-stone.html`, for the day before an event whose theme is Ebenezer (1 Samuel 7:12). The "1" is a carved stone made by `stone.py`. Render: `node render-countdown.mjs stone post=2026-12-30` (add `status` for WhatsApp). The brief also takes `verse` and `verseRef`.
+On the day itself, `post=` the event date gives a plain stone at sunrise with "Today" and the time (`python3 stone.py EBENEZER plain` makes that stone).
