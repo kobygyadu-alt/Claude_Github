@@ -16,6 +16,11 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - [ ] Motion for status and reels
 - [ ] Print: bleed, colour, paper, distance
 
+## 2026-12-29: Restaurant New Year flyer (client corrections)
+- **"Crowded", then "it can be better":** adding every recommendation crowded it; removing things made it calm but ordinary. What moved it was a new idea (the plate as the year's first sunrise), not more polish.
+- **For food, the dish is the hero.** Give it a third or more of the surface before placing any type.
+- **Script descenders:** set the next line below the tail (about 0.29 of the type size) plus clear space. We hit this three times in one job.
+
 ## 2026-12-28: The topic as one block (client correction)
 - Loose letters and a wide gap beside one line threw the whole layout off balance. Tighten the letters first, then let both lines share one width.
 - Give the linking word a job. For "Pray without ceasing", the ribbon never breaks, so the design says the message.
