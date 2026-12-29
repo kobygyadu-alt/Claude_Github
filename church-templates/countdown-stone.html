@@ -16,13 +16,14 @@ body>*{position:absolute}
 .today .name{color:var(--ivory)}
 .grain{inset:0;background:url(assets/grain.png);mix-blend-mode:overlay;opacity:.3}
 .stone{left:46px;top:var(--stone);width:380px;filter:drop-shadow(20px 14px 22px #1c1020aa)}
-.choir{left:0;top:calc(var(--ground) - 270px);width:1080px;height:270px;overflow:hidden}
+.choir{left:0;top:calc(var(--ground) - 292px);width:1080px;height:330px;overflow:hidden}
 .choir img{width:1080px;display:block;filter:grayscale(1);}
-.choir:after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(transparent,#30213688)}
+/* soft melt from picture to panel; starts below the lowest chin */
+.melt{left:0;right:0;top:calc(var(--ground) - 108px);height:138px;background:linear-gradient(#F8F4EA00,#F8F4EA0d 12%,#F8F4EA38 30%,#F8F4EA85 50%,#F8F4EAcc 69%,#F8F4EAf2 85%,#F8F4EA)}
 .logo{left:458px;top:var(--logo);width:340px}
 .say{left:480px;top:var(--say);font-weight:850;font-size:178px;line-height:.88;letter-spacing:-.035em}
 .name{left:484px;top:var(--name);font-weight:700;font-size:56px;line-height:1;letter-spacing:-.02em;color:var(--brass);white-space:nowrap}
-.info{left:0;right:0;top:var(--ground);bottom:0;background:var(--ivory);color:var(--ink)}
+.info{left:0;right:0;top:var(--ground);bottom:0;background:linear-gradient(transparent 29px,var(--ivory) 29px);color:var(--ink)}
 .info>*{position:absolute}
 .theme{left:72px;top:42px;width:480px}
 .label{font-weight:600;font-size:30px;line-height:1;color:var(--plum)}
@@ -37,6 +38,7 @@ body>*{position:absolute}
 <div class="dawn"></div><div class="grain"></div>
 <img class="stone" id="stone" alt="">
 <div class="choir"><img id="photo" alt=""></div>
+<div class="melt"></div>
 <img class="logo" id="logo" alt="Legon Seventh-day Adventist Church">
 <div class="say" id="say"></div><div class="name" id="name"></div>
 <div class="info">
