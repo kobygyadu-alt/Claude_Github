@@ -132,3 +132,6 @@ Node.js with Playwright (`npm i -g playwright`), and Python with `rembg[cpu]` fo
 
 **The stone of help:** `countdown-stone.html`, for the day before an event whose theme is Ebenezer (1 Samuel 7:12). The "1" is a carved stone made by `stone.py`. Render: `node render-countdown.mjs stone post=2026-12-30` (add `status` for WhatsApp). The brief also takes `verse` and `verseRef`.
 On the day itself, `post=` the event date gives a plain stone at sunrise with "Today" and the time (`python3 stone.py EBENEZER plain` makes that stone).
+
+## Back to the Altar (31st Night)
+`back-to-the-altar.html`: twelve stones for twelve months, with the fire of 1 Kings 18 above December. First run `python3 altar.py stones.png candle.jpg` (12 cut-out stones; a flame on black), then `node render-countdown.mjs altar` (add `status` for WhatsApp). Wording: `briefs/private-altar.json` with `title`, `sub`, `event`, `date`, `time`, `venue`, `verse`, `verseRef`, `social`.

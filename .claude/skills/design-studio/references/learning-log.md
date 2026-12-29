@@ -2,6 +2,12 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2026-12-29: Back to the Altar
+- **Read the verses around the verse.** 1 Kings 18:30 names the altar; verse 31 has twelve stones, which matched twelve months and gave us the idea.
+- **Stack in overlapping courses.** Four neat columns looked like balancing stones; courses of five, four and three looked like an altar.
+- **Turn the photo to match the light.** Stones lit from the left, laid on their side, appear lit by the fire above.
+- **Critic's score before the last fixes:** 7/10.
+
 ## 2026-12-29: Countdown flyers
 - **Let the number carry the message.** For "1 day to go" with the theme Ebenezer, the 1 became the standing stone of 1 Samuel 7:12. The idea came from the scripture, not from a style.
 - **Own mistake:** we said all jewellery was hidden after looking at the front row only. Zoom into every wrist, hand and ear in the original photo before saying so.

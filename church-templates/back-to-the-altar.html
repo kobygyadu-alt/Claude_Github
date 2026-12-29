@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Back to the Altar</title>
+<!-- 1 Kings 18: twelve stones for twelve months, and the fire that falls from above. Wording: briefs/private-altar.json.
+     Pictures: altar.py. Render: node render-countdown.mjs altar [status] -->
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/pairs/FrauncesFull.woff2);font-weight:100 900}
+@font-face{font-family:Outfit;src:url(fonts/pairs/Outfit.woff2);font-weight:100 900}
+:root{--navy:#172F49;--ivory:#F8F4EA;--gold:#F3BE50;--glass:#A6E0D7;--h:1350px;--logo:28px;--title:150px;--altar:446px;--foot:1072px}
+.status{--h:1920px;--logo:206px;--title:384px;--altar:760px;--foot:1396px}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:var(--h);position:relative;overflow:hidden;font-family:Outfit;color:var(--ivory);background:linear-gradient(#0b1726,var(--navy) 46%,#0d1a2b 82%)}
+body>*{position:absolute}
+.beam{left:750px;top:-80px;width:520px;height:calc(var(--altar) + 560px);transform:translateX(-50%);background:radial-gradient(ellipse 34% 50% at 50% 50%,#ffd07a70,#f3be5038 38%,#f3be5012 70%,transparent)}
+.glow{left:750px;top:calc(var(--altar) + 60px);width:1300px;height:1000px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#ffb84d88,#c7712a4d 32%,#7a452a22 62%,transparent)}
+.grain{inset:0;background:url(assets/grain.png);mix-blend-mode:overlay;opacity:.22}
+.altar{left:0;top:var(--altar);width:1080px}
+.ground{left:-60px;right:-60px;top:calc(var(--altar) + 555px);height:90px;background:radial-gradient(closest-side,#050b14e6,#050b1400)}
+.flame{left:750px;top:calc(var(--altar) - 332px);width:345px;transform:translateX(-50%);mix-blend-mode:screen;filter:saturate(1.25) brightness(1.08)}
+.touch{left:750px;top:calc(var(--altar) + 206px);width:420px;height:150px;transform:translate(-50%,-50%);mix-blend-mode:screen;background:radial-gradient(closest-side,#ffc561b3,#ff9a3c40 45%,transparent)}
+.logo{left:46px;top:var(--logo);width:340px}
+h1{left:68px;top:var(--title);font-family:Fraunces;font-weight:640;font-size:152px;line-height:.87;letter-spacing:-.045em}
+.sub{left:74px;top:calc(var(--title) + 421px);font-size:33px;line-height:1.2;font-weight:400;color:var(--ivory)}
+.foot{left:74px;right:74px;top:var(--foot);display:grid;grid-template-columns:1fr auto;column-gap:40px}
+.foot b{display:block;font-weight:700}
+.what b{font-size:50px;line-height:1;letter-spacing:-.02em;color:var(--gold)}.what span,.when span{display:block;font-size:33px;line-height:1.2;margin-top:9px}
+.when{text-align:right}.when b{font-size:68px;line-height:.75;letter-spacing:-.03em}.when b small{font-size:36px;letter-spacing:0;margin-left:8px;font-weight:600}.when span{margin-top:12px}
+.verse{grid-column:1/-1;margin-top:24px;padding-top:20px;border-top:2px solid #F8F4EA33;display:grid;gap:14px;font-size:29px;line-height:1.2}
+.verse q{quotes:none}.verse cite{font-style:normal;font-weight:600;color:var(--gold);margin-left:10px}
+.social{display:flex;gap:14px;align-items:center}.social i{font-style:normal;order:1;margin-left:4px}.social svg{width:32px;height:32px}
+.status .verse{margin-top:34px;padding-top:26px}
+</style>
+<div class="beam"></div><div class="glow"></div><div class="grain"></div>
+<img class="altar" src="assets/private-altar.png" alt="An altar of twelve stones, one for each month">
+<div class="ground"></div>
+<div class="touch"></div><img class="flame" src="assets/private-flame.png" alt="">
+<img class="logo" src="assets/logo/legon-sda-primary--white.svg" alt="Legon Seventh-day Adventist Church">
+<h1 id="title"></h1><p class="sub" id="sub"></p>
+<div class="foot">
+  <div class="what"><b id="event"></b><span id="date"></span></div>
+  <div class="when"><b id="time"></b><span id="venue"></span></div>
+  <div class="verse"><span><q id="verse"></q><cite id="ref"></cite></span><span class="social" aria-label="Facebook, Instagram, TikTok"><i id="handle"></i>
+    <svg viewBox="0 0 24 24"><path fill="#F8F4EA" d="M24 12a12 12 0 1 0-13.900 11.900v-8.400H7.100V12h3V9.400c0-3 1.800-4.700 4.500-4.700 1.300 0 2.700.2 2.700.2v3h-1.500c-1.500 0-2 .9-2 1.900V12h3.400l-.5 3.500h-2.900v8.400A12 12 0 0 0 24 12z"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#F8F4EA" stroke-width="2.200"><rect x="1.500" y="1.500" width="21" height="21" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".8" fill="#F8F4EA"/></svg>
+    <svg viewBox="0 0 24 24"><path fill="#F8F4EA" d="M16.600 0h-4v16.200a3.400 3.400 0 1 1-3.400-3.400c.4 0 .7.1 1 .2V8.900a7.500 7.500 0 1 0 6.400 7.400V8a9.200 9.200 0 0 0 5.400 1.700v-4A5.400 5.400 0 0 1 16.600 0z"/></svg></span></div>
+</div>
+<script>
+if (new URLSearchParams(location.search).get('size') === 'status') document.documentElement.className = 'status';
+window.ready = (async () => {
+  const b = await (await fetch('briefs/private-altar.json')).json();
+  const put = (id, t) => document.getElementById(id).innerText = t || '';
+  const day = new Date(b.date + 'T00:00:00Z'), f = o => day.toLocaleDateString('en-GB', { timeZone: 'UTC', ...o });
+  put('title', b.title); put('sub', b.sub); put('event', b.event); put('date', `${f({ weekday: 'long' })}, ${f({ day: 'numeric', month: 'long', year: 'numeric' })}`);
+  const [t, ap] = b.time.split(' '); put('time', t); document.getElementById('time').append(Object.assign(document.createElement('small'), { textContent: ap }));
+  put('venue', b.venue); put('verse', b.verse); put('ref', b.verseRef); put('handle', b.social);
+  await Promise.all([...[...document.images].map(i => i.decode()), document.fonts.ready]);
+})();
+</script></html>
