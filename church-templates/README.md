@@ -170,3 +170,6 @@ The weekday comes from the date, the headline finds its own size and line breaks
 
 **10 Days of Prayer set:** `ten-days-art.py d1 ... d11 c5 ... c1` makes the pictures (each day something rises from the open Bible and one more star is lit; the countdown shows it closed). It uses private cut-outs and fixed scratch paths, so change those at the top first. Flyers: `node table.mjs briefs/private-ten-all.json day1 count5 celebration`. Quote and prayer point cards: `node ten-cards.mjs [hd] [day ...]`, wording in `briefs/private-ten-cards.json`.
 `ten-prayer-card.html` prints four name cards on one A4 sheet. In a brief, `lines`, `statusLines` and `cap` hold titles to the same height across a series.
+
+## Happy New Year (open door)
+`python3 new-year.py photo.jpg 2027 Outfit-Bold.ttf` relights a photo of the aisle and open doors, and lays the year on the floor as sunlight; then `node new-year.mjs [hd]`. Measurements in the script fit one photo. The client set this design aside as not thankful or uplifting enough.

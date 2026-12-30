@@ -2,6 +2,10 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2026-12-30: New Year, the open door (set aside)
+- **Client feedback:** not uplifting enough, does not speak gratitude; wants a white, heavenly, thanksgiving feel.
+- **Ask for the feeling before the idea.** A critic gave it 8/10, but the mood was wrong for the occasion. Agree on one word (thankful, hopeful, solemn) first.
+
 ## 2026-12-29: 10 Days of Prayer set
 - **Read the whole study pack before designing.** The idea (a sealed book opens) came from the Day 8 reading, not from the poster.
 - **Final review scored it 7/10** and found what we had missed: mirrored sky, a ghost Bible, an object that read as a barrel, stars under WhatsApp's buttons. Get the review before calling a set finished.
