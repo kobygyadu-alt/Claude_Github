@@ -7,6 +7,7 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - **Avoid shiny 3D gold numbers:** they looked like party balloons. Flat gold lettering beside one real object looked far better.
 - **White designs need one dark, one warm:** navy words and gold wheat keep a white page strong on a phone.
 - **Client feedback: a short fade reads as a line.** Melt a picture into white over about 620px, with a smooth curve, an uneven misty edge, and the picture itself brightening on the way down.
+- **Client feedback: background birds must not star.** Keep them small (3 to 7% of the width), one flock on one curved path from a clear source (the doorway), lit like the room, no outlines or drop shadows, and put the light rays on after them. Too faint turns into smudges.
 - **Size loops need a floor and a real width.** A heading set to full width never measures smaller, so the loop hung.
 
 ## 2026-12-30: New Year, the open door (set aside)

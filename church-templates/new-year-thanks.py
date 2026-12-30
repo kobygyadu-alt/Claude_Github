@@ -32,16 +32,24 @@ def doves(o, flock, glow=.30, shade=.22):
     for n, x, y, w, turn, fl in flock:
         f = np.zeros((H, W, 3), np.float32); f = put(f, dv[n], x, y, w, turn, fl, 1, np.array([9., 9, 9])).max(-1); o = scr(o, (blur(f, 14 * Q) * glow)[..., None]); o = o * (1 - (blur(np.roll(f, round(5 * Q), 0), 5 * Q) * shade)[..., None] * np.array([.6, .75, 1])); o = put(o, dv[n], x, y, w, turn, fl, 1, np.array([1.12, 1.13, 1.18]))
     return o
+def flock(o, birds):      # doves that live in the room: far ones smaller, paler and softer, lit like the wall behind them, no outlines or shadows
+    for n, x, y, w, turn, fl in birds:
+        near = np.clip((w - 40) / 60, 0, 1); f = np.zeros((H, W, 3), np.float32); a = np.zeros((H, W, 3), np.float32); put(f, dv[n], x, y, w, turn, fl); put(a, dv[n], x, y, w, turn, fl, 1, np.array([999., 999, 999]))
+        X, Y, R = round(x * Q), round(y * Q), round(w * Q * 1.1); t = (slice(max(0, Y - R), min(H, Y + R)), slice(max(0, X - R), min(W, X + R))); sb = (.35 + .45 * (1 - near)) * Q; m = np.clip(blur(a[..., 0][t], sb), 0, 1)[..., None]; c = np.stack([blur(f[..., k][t], sb) for k in range(3)], -1) / np.maximum(m, .02)
+        room = np.median(o[t].reshape(-1, 3), 0); l = c.mean(-1, keepdims=True); c = l + (c - l) * .6; c = c ** .9 * np.array([1.03, 1.012, .985]) * (1.06 if room.mean() < .84 else .98); haze = .24 - .14 * near; c = c * (1 - haze) + room * haze      # paler with distance
+        m = m * (.92 + .06 * near); o[t] = o[t] * (1 - m) + np.clip(c, 0, 1) * m
+    return o
 # ── 1. crown
 o = load(church); l = o.mean(-1, keepdims=True); o = np.clip(l + (o - l) * (.82 - .35 * ((yy > 395) & (yy < 580) & (abs(xx - 780) < 260))[..., None]), 0, 1) ** .9 * np.array([1.035, 1.0, .955])
 r = np.hypot(xx - 800, yy - 860); o = scr(o, (.46 * np.exp(-(r / 250) ** 1.5) + .18 * np.exp(-r / 520))[..., None] * np.array([1, .93, .78]))
 # take the wreath off the floor (it is needed for the year) and lift the dark corners
 hide = np.clip(1.5 - np.hypot((xx - 800) / 330, (yy - 1665) / 215), 0, 1)[..., None]; clean = np.stack([blur(np.where(hide[..., 0] > .05, .86, o[..., c]), 40 * Q) for c in range(3)], -1); o = o * (1 - np.clip(hide * 2, 0, 1)) + clean * np.clip(hide * 2, 0, 1)
 o = o + (1 - o) * (.10 + .30 * np.clip((yy - 760) / 420, 0, 1))[..., None] * np.clip(1.25 - o, 0, 1)
+# one loose flock, all heading the same way: out of the bright doorway, up past the balcony, then turning into the falling light
+o = flock(o, (('ny_dC', 852, 905, 44, 10, False), ('ny_dA', 935, 878, 54, 18, True), ('ny_dD', 1085, 905, 66, 6, False), ('ny_dB', 1150, 822, 82, 14, True), ('ny_dC', 1300, 742, 96, 10, False), ('ny_dD', 1232, 640, 78, 20, False), ('ny_dA', 1120, 545, 104, -8, False), ('ny_dB', 938, 492, 88, -14, False), ('ny_dC', 800, 545, 60, -6, True), ('ny_dA', 742, 440, 70, -16, False)))
 # light coming down from above, through the middle of the church
 an = np.arctan2(xx - 800, yy + 420); n1 = np.interp(np.linspace(0, 1, 4000), np.linspace(0, 1, 90), blur(np.random.default_rng(8).random(90), .9)); n1 = (n1 - n1.min()) / (n1.max() - n1.min()); ray = n1[np.clip(((an + .75) / 1.5 * 3999).astype(int), 0, 3999)] ** 1.7
 ray = blur(ray * np.exp(-(an / .34) ** 2) * np.clip((yy + 60) / 300, 0, 1) * np.exp(-np.clip(yy - 700, 0, None) / 620), 4 * Q); o = scr(o, (ray * .62)[..., None] * np.array([1, .955, .84])); o = scr(o, (.20 * np.exp(-(((xx - 800) / 330) ** 2 + ((yy - 420) / 520) ** 2)))[..., None] * np.array([1, .96, .86]))
-o = doves(o, (('ny_dB', 800, 735, 235, -3, True), ('ny_dC', 455, 655, 185, 3, False), ('ny_dA', 1150, 610, 165, 5, False), ('ny_dD', 640, 470, 112, 0, True), ('ny_dC', 965, 425, 100, -4, True), ('ny_dA', 1290, 860, 128, 2, True), ('ny_dD', 770, 250, 84, 3, False)), .34, .34)
 save(o, 'crown', dict(feed=(.70, 350, 900), status=(.78, 130, 1235)), 620)
 # the harvest wreath, seen from above in the photo, turned to face us: it becomes the zero of the year
 wr = Image.open(C / 'ny_wreath.png').convert('RGBA'); big = Image.open(sys.argv[5]).convert('RGB') if len(sys.argv) > 5 else wr.convert('RGB').resize((wr.width * 4, wr.height * 4), Image.LANCZOS)
