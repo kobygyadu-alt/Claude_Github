@@ -2,6 +2,11 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2026-12-31: Church name too small (reviewer)
+- **The church is the sender, so its name must read on a phone.** A corner logo about a third of the page wide was too small. For greetings, centre it at about half the width, in the headline navy.
+- **Never bold or redraw the official logo.** Make it stronger with size, colour contrast and empty space. Its file already includes the clear space: keep other things out of that box.
+- **Match the logo to the layout:** a centred design needs a centred logo.
+
 ## 2026-12-30: New Year, 365 mornings
 - **Make the meaning countable.** 365 real suns and 52 gold Sabbaths say "every morning" better than any symbol, and people look for their own birthday.
 - **An idea needs a person.** The pattern alone was clever; one joyful woman lifting her handkerchief made it gratitude.

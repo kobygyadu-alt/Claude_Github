@@ -16,10 +16,19 @@ p{font-size:37px;line-height:1.28;font-weight:500;text-wrap:balance}p b{font-wei
 .crown h1{margin-bottom:20px}.status.crown .year{top:846px;height:360px;font-size:392px}.status .year img{height:356px}
 .foot{position:absolute;left:74px;right:74px;bottom:36px;display:flex;justify-content:space-between;align-items:center;font-size:33px;font-weight:600}.foot img{width:390px;aspect-ratio:778.49/253.57;margin:-14px 0 -14px -28px}
 .status{height:1920px}.status .words{bottom:344px}.status .foot{bottom:202px}.status .eye{font-size:44px}.status p{font-size:41px}
-</style><body><img class="pic" id="pic" alt=""><div class="year" aria-label="2027"><b>2</b><img id="w" alt=""><b>27</b></div><div class="words"><div class="eye" id="eye"></div><h1 id="h"></h1><p id="v"></p></div>
+/* where the church's name goes: ?brand=sign (centred signature), top (nameboard), band (navy foot). The logo file carries its own clear space: nothing may enter its box */
+.sign .foot,.top .foot,.band .foot{justify-content:center}.sign .foot span,.top .foot span,.band .foot span{display:none}
+.sign .foot img,.band .foot img{width:640px;margin:0}
+.sign .foot{bottom:0}.sign .words{bottom:214px}.crown.sign .year{top:456px}
+.top .foot{bottom:auto;top:0}.top .foot img{width:640px;margin:0;position:relative}.top .veil{position:absolute;left:0;right:0;top:0;height:380px;background:linear-gradient(#FFFDF8 0,#FFFDF8 48%,#FFFDF8E0 60%,#FFFDF800 100%)}.top .words{bottom:62px}.crown.top .year{top:596px}
+.band .foot{left:0;right:0;bottom:0;height:196px;background:#12305A}.band .foot img{width:600px}.band .words{bottom:222px}.crown.band .year{top:448px}
+.status.sign .foot{bottom:170px}.status.sign .words{bottom:392px}.crown.status.sign .year{top:792px}
+.status.top .foot{top:176px}.status.top .veil{height:600px}.status.top .words{bottom:226px}.crown.status.top .year{top:950px}
+.status.band .foot{height:420px;align-items:flex-start;padding-top:12px}.status.band .words{bottom:462px}.crown.status.band .year{top:726px}
+</style><body><img class="pic" id="pic" alt=""><div class="veil"></div><div class="year" aria-label="2027"><b>2</b><img id="w" alt=""><b>27</b></div><div class="words"><div class="eye" id="eye"></div><h1 id="h"></h1><p id="v"></p></div>
 <div class="foot"><img src="assets/logo/legon-sda-primary--denim.svg" alt="Legon Seventh-day Adventist Church"><span>@LegonSDA</span></div>
 <script>
 const D={crown:{alt:'The white church with its doors open to the light, and the year 2027 with a harvest wreath as its zero',eye:'Happy New Year',h:'Thank You, Lord',v:'“Thou crownest the year with thy goodness.”',r:'Psalm 65:11 (KJV)'},praise:{alt:'A congregation in white waving handkerchiefs as doves rise into the light',eye:'Happy New Year 2027',h:'With Grateful Hearts',v:'“Enter into his gates with thanksgiving.”',r:'Psalm 100:4 (KJV)'}};
-const q=new URLSearchParams(location.search),k=q.get('design')||'crown',z=q.get('size')==='status'?'status':'feed',d=D[k],$=i=>document.getElementById(i);document.body.className=z+' '+k;$('eye').textContent=d.eye;$('h').textContent=d.h;$('v').innerHTML=`${d.v} <b>${d.r}</b>`;$('pic').alt=d.alt;if(k==='crown')$('w').src='assets/private-ny-wreath.png';else document.querySelector('.year').remove();$('pic').src=`assets/private-ny-${k}-${z}.jpg`;
+const q=new URLSearchParams(location.search),k=q.get('design')||'crown',z=q.get('size')==='status'?'status':'feed',d=D[k],$=i=>document.getElementById(i);const br=q.get('brand')||'';document.body.className=z+' '+k+' '+br;if(br){const g=document.querySelector('.foot img');g.src=`assets/logo/legon-sda-primary--${br==='band'?'white':'navy'}.svg`}$('eye').textContent=d.eye;$('h').textContent=d.h;$('v').innerHTML=`${d.v} <b>${d.r}</b>`;$('pic').alt=d.alt;if(k==='crown')$('w').src='assets/private-ny-wreath.png';else document.querySelector('.year').remove();$('pic').src=`assets/private-ny-${k}-${z}.jpg`;
 window.ready=Promise.all([...[...document.images].map(i=>i.decode()),document.fonts.load('650 100px Fraunces'),document.fonts.load('500 30px Outfit'),document.fonts.load('700 30px Outfit'),document.fonts.load('600 30px Outfit')]).then(()=>{let s=150;do $('h').style.fontSize=(s-=1)+'px';while(s>60&&$('h').offsetWidth>940);return s});
 </script></body></html>
