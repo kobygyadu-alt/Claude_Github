@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Happy New Year: 365 mornings</title>
+<!-- One small sunrise for every morning of the year that is ending: twelve arcs, one for each month (January outside), Sabbaths in gold, all around the first sun of the new year.
+     ?size=feed|status. window.draw(t): t from 0 to 1 plays the year; 1 is the finished flyer. -->
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/pairs/FrauncesFull.woff2);font-weight:100 900}
+@font-face{font-family:Outfit;src:url(fonts/pairs/Outfit.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Outfit;color:#12305A;background:#FFFDF8}
+canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.words{position:absolute;left:74px;right:60px;top:686px}
+.eye{font-weight:700;font-size:46px;line-height:1.1;color:#8F5F0C}
+h1{font-family:Fraunces;font-weight:650;font-size:136px;line-height:.93;letter-spacing:-.026em;white-space:nowrap;font-variation-settings:'opsz' 144;margin:20px 0 24px -5px}
+.key{font-size:37px;line-height:1.25;font-weight:600}
+.verse{font-size:35px;line-height:1.28;font-weight:500;margin-top:14px}.verse b{font-weight:700;color:#8F5F0C;white-space:nowrap}
+.foot{position:absolute;left:74px;right:74px;bottom:34px;display:flex;justify-content:space-between;align-items:center;font-size:33px;font-weight:600}.foot img{width:380px;aspect-ratio:778.49/253.57;margin:-14px 0 -14px -28px}
+.status{height:1920px}.status .words{top:1022px;left:70px}.status .eye{font-size:47px}.status h1{font-size:148px;margin:26px 0 32px -5px}.status .key{font-size:39px}.status .verse{font-size:39px;margin-top:20px}.status .foot{bottom:202px;left:70px;right:70px}
+.mon{position:absolute;left:70px;top:1130px;opacity:0}.mon b{display:block;font-weight:700;font-size:52px;color:#8F5F0C}.mon span{display:block;font-family:Fraunces;font-weight:650;font-size:148px;line-height:1.1;letter-spacing:-.024em;font-variation-settings:'opsz' 144;margin-left:-5px}
+</style><body><canvas id="c"></canvas>
+<div class="mon" id="mon"><b>2026</b><span></span></div><div class="words"><div class="eye">Happy New Year 2027</div><h1>Thank You for<br>Every Morning</h1><div class="key">365 little suns: one for each morning of 2026</div><div class="verse">“They are new every morning: great is thy faithfulness.” <b>Lamentations 3:23 (KJV)</b></div></div>
+<div class="foot"><img src="assets/logo/legon-sda-primary--denim.svg" alt="Legon Seventh-day Adventist Church"><span>@LegonSDA</span></div>
+<script>
+const q=new URLSearchParams(location.search),Z=q.get('size')==='status'?'status':'feed',PH=Z==='status'?1920:1350,R=+(q.get('res')||devicePixelRatio);document.body.className=Z;
+const YEAR=2026,CX=540,CY=Z==='status'?742:506,WK=Z==='status'?.80:.64,A0=8*Math.PI/180,SPAN=Math.PI-2*A0,STEP=SPAN/30,G=1+STEP,R0=(Z==='status'?486:468)/G**11,cv=document.getElementById('c');cv.width=1080*R;cv.height=PH*R;const x=cv.getContext('2d');
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),css=(c,a=1)=>`rgba(${c.map(Math.round)},${a})`,ramp=(s,t)=>{const n=(s.length-1)*Math.min(.9999,Math.max(0,t)),i=n|0;return mix(s[i],s[i+1],n-i)},ease=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
+const rnd=(n)=>{const v=Math.sin(n*127.1+3.7)*43758.5453;return v-Math.floor(v)};
+const days=[];for(let m=0;m<12;m++){const n=new Date(Date.UTC(YEAR,m+1,0)).getUTCDate();for(let d=0;d<n;d++){const a=Math.PI-A0-SPAN*d/(n-1),r=R0*G**(11-m);days.push({m,x:CX+Math.cos(a)*r,y:CY-Math.sin(a)*r,r:r*STEP*.425,sab:new Date(Date.UTC(YEAR,m,d+1)).getUTCDay()===6,i:days.length})}}
+window.count=[days.length,days.filter(d=>d.sab).length];
+function sun(d,k){const s=d.r*(d.sab?1.1:1.04)*(k<1?.35+.65*ease(k)+.22*Math.sin(Math.PI*k):1),al=Math.min(1,k*1.6),m=d.sab?12:Math.round(Math.min(11,Math.max(0,d.m+(rnd(d.i)-.5)*2.4))),v=(rnd(d.i+.4)*3)|0,z=236+24*rnd(d.i+.8),o=(260-z)/2;x.save();x.globalAlpha=al;
+ const R2=s*(d.sab?2.2:1.45),g0=x.createRadialGradient(d.x,d.y,s*.8,d.x,d.y,R2);g0.addColorStop(0,d.sab?'rgba(255,186,36,.70)':'rgba(255,255,250,.75)');g0.addColorStop(1,d.sab?'rgba(255,206,90,0)':'rgba(255,255,250,0)');x.fillStyle=g0;x.beginPath();x.arc(d.x,d.y,R2,0,7);x.fill();
+ x.beginPath();x.arc(d.x,d.y,s,0,7);x.clip();x.imageSmoothingQuality='high';x.drawImage(T,m*260+o,v*260+o,z,z,d.x-s,d.y-s,s*2,s*2);x.restore()}
+let T,SK,WM;
+const SUN=[1357,2954],K=.52;      // where the sun is in the sky photo, and page px per photo px
+window.draw=t=>{x.setTransform(R,0,0,R,0,0);x.fillStyle='#FFFDF8';x.fillRect(0,0,1080,PH);const yr=Math.min(1,t/.72),rise=ease((t-.66)/.2),txt=ease((t-.84)/.1);
+ x.drawImage(SK,CX-SUN[0]*K,CY-SUN[1]*K,SK.width*K,SK.height*K);x.fillStyle=`rgba(255,253,248,${.18+.0*rise})`;x.fillRect(0,0,1080,PH);
+ const gl=x.createRadialGradient(CX,CY,0,CX,CY,R0*1.9);gl.addColorStop(0,`rgba(255,255,246,${rise})`);gl.addColorStop(.16,`rgba(255,250,222,${.85*rise})`);gl.addColorStop(.45,`rgba(255,226,140,${.42*rise})`);gl.addColorStop(1,'rgba(255,240,200,0)');x.fillStyle=gl;x.fillRect(0,0,1080,CY+400);
+ const mistLow=(a,b,m)=>{const f=x.createLinearGradient(0,a,0,b);for(let i=0;i<=8;i++)f.addColorStop(i/8,`rgba(255,253,248,${m*ease(i/8)})`);x.fillStyle=f;x.fillRect(0,a,1080,PH)};mistLow(CY-20,CY+205,1);
+ for(const d of days){const k=(yr*(365+22)-d.i)/22;if(k>0)sun(d,Math.min(1,k))}
+ const o=WM,ox=(640-420)*WK,oy=(150-90)*WK;{const c=window._w||(window._w=document.createElement('canvas'));c.width=o.width;c.height=o.height;const g=c.getContext('2d');g.drawImage(o,0,0);g.globalCompositeOperation='destination-out';const f=g.createLinearGradient(0,o.height*.40,0,o.height*.625);for(let i=0;i<=8;i++)f.addColorStop(i/8,`rgba(0,0,0,${ease(i/8)})`);g.fillStyle=f;g.fillRect(0,0,o.width,o.height);x.imageSmoothingQuality='high';x.drawImage(c,CX-ox,CY-oy,o.width*WK,o.height*WK)}
+ const mo=document.getElementById('mon'),di=Math.min(364,Math.max(0,Math.floor(yr*387)-8));mo.style.opacity=t<1?ease(t/.02)*(1-ease((t-.74)/.08)):0;mo.lastChild.textContent=['January','February','March','April','May','June','July','August','September','October','November','December'][days[di].m];
+ for(const e of document.querySelectorAll('.words,.foot'))e.style.opacity=txt};
+const L=s=>new Promise((a,b)=>{const i=new Image;i.onload=()=>a(i);i.onerror=b;i.src=s});
+window.ready=Promise.all([L('assets/private-mornings-tex.jpg'),L('assets/private-mornings-sky.jpg'),L('assets/private-mornings-thanks.png'),...[...document.images].map(i=>i.decode()),...['650 90px Fraunces','500 30px Outfit','600 30px Outfit','700 30px Outfit'].map(f=>document.fonts.load(f))]).then(([a,b,c])=>{T=a;SK=b;WM=c;draw(+(q.get('t')||1));return count});
+</script></body></html>

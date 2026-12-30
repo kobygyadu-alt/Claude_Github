@@ -176,3 +176,6 @@ The weekday comes from the date, the headline finds its own size and line breaks
 
 ## Happy New Year (thanksgiving)
 `python3 new-year-thanks.py church.jpg people.jpg cutouts-folder font.ttf [wreath-4x.png]` makes two bright pictures that melt into white: `crown` (the harvest wreath is the zero of 2027, Psalm 65:11) and `praise` (handkerchiefs and doves, Psalm 100:4). Then `node new-year-thanks.mjs [hd]`. Measurements fit the two supplied pictures. Add `--only=crown` to redo just the empty church.
+
+## Happy New Year (365 mornings)
+One small sunrise for every morning of the year that is ending: twelve arcs (January outside), Sabbaths in gold. `python3 new-year-mornings.py sunrise.jpg [cutouts-folder]`, then `node new-year-mornings.mjs [hd]`. For another year change `YEAR` in `new-year-mornings.html`; leap years and Sabbaths work themselves out (also change the words). Video: `node new-year-mornings.mjs frames <folder> 0 361`, then join with ffmpeg at 30 frames a second and hold the last frame.

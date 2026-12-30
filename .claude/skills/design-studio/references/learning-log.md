@@ -2,6 +2,13 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2026-12-30: New Year, 365 mornings
+- **Make the meaning countable.** 365 real suns and 52 gold Sabbaths say "every morning" better than any symbol, and people look for their own birthday.
+- **An idea needs a person.** The pattern alone was clever; one joyful woman lifting her handkerchief made it gratitude.
+- **Put the centre of the light on the hand, not the head,** so it never reads as a halo.
+- **Draw small things from a real photo.** Drawn suns looked like light bulbs, then beads; crops of a real sunrise worked at once.
+- If a picture builds up piece by piece, offer it as a short status video too.
+
 ## 2026-12-30: New Year, thanksgiving
 - **Look inside the supplied picture for the idea.** The client's wreath became the zero of 2027, which shows "Thou crownest the year" without explaining it.
 - **Avoid shiny 3D gold numbers:** they looked like party balloons. Flat gold lettering beside one real object looked far better.
