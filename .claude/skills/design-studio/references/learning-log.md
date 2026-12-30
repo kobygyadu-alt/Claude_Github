@@ -6,6 +6,7 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - **Look inside the supplied picture for the idea.** The client's wreath became the zero of 2027, which shows "Thou crownest the year" without explaining it.
 - **Avoid shiny 3D gold numbers:** they looked like party balloons. Flat gold lettering beside one real object looked far better.
 - **White designs need one dark, one warm:** navy words and gold wheat keep a white page strong on a phone.
+- **Client feedback: a short fade reads as a line.** Melt a picture into white over about 620px, with a smooth curve, an uneven misty edge, and the picture itself brightening on the way down.
 - **Size loops need a floor and a real width.** A heading set to full width never measures smaller, so the loop hung.
 
 ## 2026-12-30: New Year, the open door (set aside)

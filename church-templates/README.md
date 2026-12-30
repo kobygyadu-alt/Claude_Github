@@ -175,4 +175,4 @@ The weekday comes from the date, the headline finds its own size and line breaks
 `python3 new-year.py photo.jpg 2027 Outfit-Bold.ttf` relights a photo of the aisle and open doors, and lays the year on the floor as sunlight; then `node new-year.mjs [hd]`. Measurements in the script fit one photo. The client set this design aside as not thankful or uplifting enough.
 
 ## Happy New Year (thanksgiving)
-`python3 new-year-thanks.py church.jpg people.jpg cutouts-folder font.ttf [wreath-4x.png]` makes two bright pictures that melt into white: `crown` (the harvest wreath is the zero of 2027, Psalm 65:11) and `praise` (handkerchiefs and doves, Psalm 100:4). Then `node new-year-thanks.mjs [hd]`. Measurements fit the two supplied pictures.
+`python3 new-year-thanks.py church.jpg people.jpg cutouts-folder font.ttf [wreath-4x.png]` makes two bright pictures that melt into white: `crown` (the harvest wreath is the zero of 2027, Psalm 65:11) and `praise` (handkerchiefs and doves, Psalm 100:4). Then `node new-year-thanks.mjs [hd]`. Measurements fit the two supplied pictures. Add `--only=crown` to redo just the empty church.
