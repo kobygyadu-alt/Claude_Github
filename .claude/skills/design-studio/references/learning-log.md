@@ -2,6 +2,12 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2026-12-30: New Year, thanksgiving
+- **Look inside the supplied picture for the idea.** The client's wreath became the zero of 2027, which shows "Thou crownest the year" without explaining it.
+- **Avoid shiny 3D gold numbers:** they looked like party balloons. Flat gold lettering beside one real object looked far better.
+- **White designs need one dark, one warm:** navy words and gold wheat keep a white page strong on a phone.
+- **Size loops need a floor and a real width.** A heading set to full width never measures smaller, so the loop hung.
+
 ## 2026-12-30: New Year, the open door (set aside)
 - **Client feedback:** not uplifting enough, does not speak gratitude; wants a white, heavenly, thanksgiving feel.
 - **Ask for the feeling before the idea.** A critic gave it 8/10, but the mood was wrong for the occasion. Agree on one word (thankful, hopeful, solemn) first.

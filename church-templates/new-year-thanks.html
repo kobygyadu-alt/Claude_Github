@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Happy New Year: thanksgiving</title>
+<!-- Two white, thankful New Year designs. Pictures: new-year-thanks.py. Render: node new-year-thanks.mjs [hd]. ?design=crown|praise&size=feed|status -->
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/pairs/FrauncesFull.woff2);font-weight:100 900}
+@font-face{font-family:Outfit;src:url(fonts/pairs/Outfit.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Outfit;color:#12305A;background:#FFFDF8;text-align:center}
+.pic{position:absolute;inset:0;width:100%;height:100%}
+.words{position:absolute;left:60px;right:60px;bottom:158px}
+.eye{font-weight:700;font-size:40px;line-height:1.1;color:#8F5F0C}
+h1{font-family:Fraunces;font-weight:650;line-height:1;letter-spacing:-.022em;white-space:nowrap;font-variation-settings:'opsz' 144;margin:8px 0 22px;width:max-content;position:relative;left:50%;transform:translateX(-50%)}
+p{font-size:37px;line-height:1.28;font-weight:500;text-wrap:balance}p b{font-weight:700;color:#8F5F0C;white-space:nowrap}
+.year{display:none}.crown .year{position:absolute;left:0;right:0;top:506px;height:350px;display:flex;justify-content:center;align-items:center;font-family:Fraunces;font-weight:600;font-size:388px;line-height:1;font-variation-settings:'opsz' 144;letter-spacing:-.02em}
+.year b{font-weight:600;color:transparent;background:linear-gradient(#D9A33A 22%,#A56F12 78%);-webkit-background-clip:text;background-clip:text;padding:0 .02em}.year img{height:352px;margin:14px -24px 0 -14px;filter:drop-shadow(0 12px 14px #7a551033)}
+.crown h1{margin-bottom:20px}.status.crown .year{top:846px;height:360px;font-size:392px}.status .year img{height:356px}
+.foot{position:absolute;left:74px;right:74px;bottom:36px;display:flex;justify-content:space-between;align-items:center;font-size:33px;font-weight:600}.foot img{width:390px;aspect-ratio:778.49/253.57;margin:-14px 0 -14px -28px}
+.status{height:1920px}.status .words{bottom:344px}.status .foot{bottom:202px}.status .eye{font-size:44px}.status p{font-size:41px}
+</style><body><img class="pic" id="pic" alt=""><div class="year" aria-label="2027"><b>2</b><img id="w" alt=""><b>27</b></div><div class="words"><div class="eye" id="eye"></div><h1 id="h"></h1><p id="v"></p></div>
+<div class="foot"><img src="assets/logo/legon-sda-primary--denim.svg" alt="Legon Seventh-day Adventist Church"><span>@LegonSDA</span></div>
+<script>
+const D={crown:{alt:'The white church with its doors open to the light, and the year 2027 with a harvest wreath as its zero',eye:'Happy New Year',h:'Thank You, Lord',v:'“Thou crownest the year with thy goodness.”',r:'Psalm 65:11 (KJV)'},praise:{alt:'A congregation in white waving handkerchiefs as doves rise into the light',eye:'Happy New Year 2027',h:'With Grateful Hearts',v:'“Enter into his gates with thanksgiving.”',r:'Psalm 100:4 (KJV)'}};
+const q=new URLSearchParams(location.search),k=q.get('design')||'crown',z=q.get('size')==='status'?'status':'feed',d=D[k],$=i=>document.getElementById(i);document.body.className=z+' '+k;$('eye').textContent=d.eye;$('h').textContent=d.h;$('v').innerHTML=`${d.v} <b>${d.r}</b>`;$('pic').alt=d.alt;if(k==='crown')$('w').src='assets/private-ny-wreath.png';else document.querySelector('.year').remove();$('pic').src=`assets/private-ny-${k}-${z}.jpg`;
+window.ready=Promise.all([...[...document.images].map(i=>i.decode()),document.fonts.load('650 100px Fraunces'),document.fonts.load('500 30px Outfit'),document.fonts.load('700 30px Outfit'),document.fonts.load('600 30px Outfit')]).then(()=>{let s=150;do $('h').style.fontSize=(s-=1)+'px';while(s>60&&$('h').offsetWidth>940);return s});
+</script></body></html>
