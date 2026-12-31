@@ -22,6 +22,13 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - **Admired work still fails on contrast:** key words measured 1.7 to 2.8:1. Measure text against the picture directly behind it.
 - **Now:** generated pictures and real type are separate steps, run by the `concept-poster` skill. All twelve prompts produced usable pictures first time.
 
+## 2026-12-31: Concept posters, second round (client: "make them better")
+- **The first round scored about 7 because every headline sat top left on a finished photograph.** The second gave each poster its own typographic idea: letters behind the food, stitched into the jacket, cast as a shadow, painted on the wall, out of focus.
+- **Look at actual pixels before delivery.** At normal size the first round looked clean. Close up, removed garment labels were blurry boxes and a chef's hat had turned green.
+- **Recolour only what the cut-out says is background.** Colour rules alone catch dark clothes too.
+- **Two words can beat a slogan.** "Mmm." above five empty plates replaced "The only review we need".
+- **Shared fine grain** over type and picture makes them look photographed together.
+
 ## 2026-12-31: Thirteen concept posters made
 - **Ask for the brand guide before writing prompts.** Two Irie's pictures came back on red; the brand is deep green. The table was recoloured by keeping its light and shadow and changing only its colour.
 - **Leave a plain grey area for a real photograph.** It let a real portrait sit behind the falling confetti.

@@ -20,6 +20,12 @@ Read first: `references/clients.md` for the client, and `references/new-year-stu
 6. **Compose.** Copy `scripts/example.mjs` beside the pictures, lay out feed and status separately, then run:
    `NODE_PATH=$(npm root -g) node .claude/skills/concept-poster/scripts/compose.mjs <posters.mjs>`
    It warns when text is too faint, too small, outside the safe area or touching a logo. It cannot see text or logos crossing an object in the picture, so look for that yourself.
+   **Make the words part of the picture.** Type on top of a photograph is only a 7. Give each poster one of these:
+   - **Behind:** letters stand behind the subject (`studio.py cutout`, layered with `html` in the posters file). Keep every word readable; hide feet of letters, not faces.
+   - **Made of it:** letters take the material, such as `studio.py stitch` for cloth, or a shadow, or safelight.
+   - **Behaves like it:** blurred for out of focus, stepped tones for a test strip, rising with `studio.py steam`.
+   - **On a surface:** set in the perspective of a wall, page or lens ring with `matrix3d` or `textPath`.
+   Then `studio.py upscale` the picture first, export with `dpr: 4` for a 4320 px file, and inspect crops at actual pixels: hands, sleeves, labels, cut-out edges.
 7. **Judge.** Look at each file at full size and as a thumbnail. Reach 8 or stop after three rounds and say what is weak.
 8. **Learn.** Add the working prompt to `clients.md` and one or two lines to `design-studio/references/learning-log.md`.
 
