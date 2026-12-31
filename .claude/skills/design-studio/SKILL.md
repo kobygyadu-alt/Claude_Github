@@ -13,7 +13,7 @@ A small design team with a written memory. The memory is what makes it improve: 
 1. `references/principles.md`: the rules we work by
 2. `references/reference-study.md`: what the client's favourite designs do, measured
 3. `references/learning-log.md`: newest lessons, including our own mistakes
-4. For the church: `references/legon-colours.md` (the client's colour guide: pick the palette by the type of event), `/DESIGN-BRIEF.md` and `church-templates/README.md`
+4. For the church, first: `references/legon-design-guide.md`, the client's own guide. **It wins wherever older church rules below or elsewhere differ.** Then: `references/legon-colours.md` (the client's colour guide: pick the palette by the type of event), `/DESIGN-BRIEF.md` and `church-templates/README.md`
 
 ## One church, one look (client's rule)
 Every Legon SDA flyer follows the Bible Study design in `church-templates/edition.mjs`: linen page, church logo top left, event mark top right, thin rule, large headline with the gold tab, stitched ribbon, panel, then date, time and venue. Between events, change only the palette, the event mark, the words and the backdrop picture. A picture goes **very faintly into the paper**, as texture (`fade.py`), with all the information laid over it.
