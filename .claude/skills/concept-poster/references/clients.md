@@ -7,7 +7,7 @@ Paste a prompt whole. Generate four versions, choose one, then repair it. Attach
 ## Irie's Cuisine
 
 - **Known:** Brand guidelines, December 2026. Write **Irie's Cuisine**, always with the apostrophe. Ghanaian food; never "fusion". Ask for the brand kit for logos, fonts and contact lines.
-- **Look:** Night Green `#0B1C15`, Forest Green `#184E22`, Butter Yellow `#FFD35A` for headlines, Butter Cream `#FBE7B1` for text. Cormorant Garamond Bold Italic for script lines, Montserrat for everything else. Yellow logo on dark, green on light. **The prompts below ask for pepper red, which is not a brand ground: change those words to deep forest green `#184E22`.** Older kits with #114E43, gold and Playfair Display are retired.
+- **Look:** Night Green `#0B1C15`, Forest Green `#184E22`, Butter Yellow `#FFD35A` for headlines, Butter Cream `#FBE7B1` for text. Cormorant Garamond Bold Italic for script lines, Montserrat for everything else. Yellow logo on dark, green on light. The prompts below now use the brand greens. Older kits with #114E43, gold and Playfair Display are retired.
 - **Rule:** Food people can order must be your real food. Give the generator a photograph of your dish as image 1, or use your photograph as the hero.
 
 ### Something good is cooking
@@ -26,9 +26,9 @@ The digits are grooves, not objects. Each stroke is as wide as the spoon and sho
 
 The stew is rich and real: flecks of pepper, soft onion, beads of red oil catching the light, one bay leaf at the edge, a dry splash on the rim.
 
-The pot fills the lower two thirds of the frame and is cropped by the right edge. The top third is an empty deep pepper-red tabletop, smooth and evenly lit, kept clear for a headline.
+The pot fills the lower two thirds of the frame and is cropped by the right edge. The top third is an empty deep forest-green tabletop, colour #184E22, smooth and evenly lit, kept clear for a headline.
 
-One large soft window light from the upper left gives long highlights on the ridges and gentle shadows falling to the lower right. Thin steam rises from the far side of the pot only. 70 mm lens feel, everything on the stew surface in focus. Colours: pepper red, charcoal and one warm golden highlight.
+One large soft window light from the upper left gives long highlights on the ridges and gentle shadows falling to the lower right. Thin steam rises from the far side of the pot only. 70 mm lens feel, everything on the stew surface in focus. Colours: forest green table, red stew, black pot and one butter-yellow highlight.
 
 Photorealistic commercial still-life photograph with a medium-format look, true-to-life scale, small natural flaws and fine grain. Vertical 4:5, highest quality. The digits described above are the only characters in the picture. No logos, labels, captions, watermark or other lettering.
 ```
@@ -47,9 +47,9 @@ A straight overhead photograph of exactly five round cream plates in one neat ho
 
 Every plate is scraped almost clean and each is different: curved streaks of red sauce left by a spoon, three grains of rice, a squeezed lime wedge, a clean bone, a finger-swipe through the last of the gravy. A used spoon lies across the fifth plate. A crumpled cream napkin sits just below it.
 
-The row crosses the frame slightly below the middle with a small margin at both sides. The upper 40% is empty deep pepper-red tabletop with a very fine matt texture, kept clear for a headline. The lower strip is also quiet.
+The row crosses the frame slightly below the middle with a small margin at both sides. The upper 40% is empty deep forest-green tabletop, colour #184E22, with a very fine matt texture, kept clear for a headline. The lower strip is also quiet.
 
-One soft light from the upper left. Each plate casts a short, soft shadow to the lower right, and the wet sauce holds small bright highlights. Sharp focus throughout. Colours: pepper red field, cream plates, one small touch of lime green.
+One soft light from the upper left. Each plate casts a short, soft shadow to the lower right, and the wet sauce holds small bright highlights. Sharp focus throughout. Colours: forest green field, cream plates, one small touch of lime green.
 
 Photorealistic commercial still-life photograph with a medium-format look, true-to-life scale, small natural flaws and fine grain. Vertical 4:5, highest quality. No logos, labels, captions, watermark or other lettering.
 ```
@@ -70,9 +70,9 @@ Seven miniature kitchen workers in white jackets and black aprons, each about as
 
 They look like finely made real people in a tilt-shift photograph, with natural West African features, working and unaware of the camera. Every foot touches a surface and casts its own small shadow.
 
-The dish fills the lower 60% of the frame, slightly right of centre. The background is a plain, smooth charcoal wall, empty in the upper 35% for a headline.
+The dish fills the lower 60% of the frame, slightly right of centre. The background is a plain, smooth night-green wall, colour #0B1C15, empty in the upper 35% for a headline.
 
-Warm key light from the upper left, faint steam behind the food, shallow but generous depth of field so that the dish and every worker are sharp. Colours: charcoal field, the natural colours of the food, one plantain-gold accent.
+Warm key light from the upper left, faint steam behind the food, shallow but generous depth of field so that the dish and every worker are sharp. Colours: night green field, the natural colours of the food, one butter-yellow accent.
 
 Photorealistic commercial still-life photograph with a medium-format look, true-to-life scale, small natural flaws and fine grain. Vertical 4:5, highest quality. No logos, labels, captions, watermark or other lettering.
 ```
