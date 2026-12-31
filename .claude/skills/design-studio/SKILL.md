@@ -7,7 +7,7 @@ description: Design flyers, posters, social posts, quote cards and event graphic
 
 A small design team with a written memory. The memory is what makes it improve: nothing is learned unless it is written into `references/`.
 
-**For a normal weekly Bible Study flyer, stop here and use the `legon-flyer` skill.** This one is for new designs.
+**For a normal weekly Bible Study flyer, stop here and use the `legon-flyer` skill.** This one is for new designs. **For a photographic poster built on one visual idea, or when AI-generated images are involved, use `concept-poster`.**
 
 ## Before designing, read
 1. `references/principles.md`: the rules we work by

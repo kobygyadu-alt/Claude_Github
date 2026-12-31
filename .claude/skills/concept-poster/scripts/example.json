@@ -1,0 +1,16 @@
+{
+  "image": "private-developing.png",
+  "imageStatus": "",
+  "focus": "50% 60%",
+  "field": "#5a0d0c",
+  "ink": "#fff3ea",
+  "accent": "#ffc9a6",
+  "type": "wide",
+  "place": "top left",
+  "headline": ["2027 is", "*still developing.*"],
+  "size": 74,
+  "sub": "Happy New Year from Koy Lens.",
+  "details": "",
+  "logo": "private-koy-lens-white.png",
+  "logoPlace": "bottom right"
+}
