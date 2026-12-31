@@ -1,13 +1,13 @@
 # Client concepts and image prompts
 
-Twelve original concepts, three per client. **Status: written, not yet generated.** Update an entry when it has been tried: what came back, what was changed, and the wording that worked.
+Twelve original concepts, three per client. **Status: all twelve generated and designed on 31 December 2026; the prompts work as written.** Update an entry when it has been tried: what came back, what was changed, and the wording that worked.
 
 Paste a prompt whole. Generate four versions, choose one, then repair it. Attach the client's real photographs wherever the prompt asks for them. Text in [square brackets] needs a real fact or file.
 
-## Iries Cuisine
+## Irie's Cuisine
 
-- **Known:** Menu, logo and brand colours not supplied yet. Dishes and colours are proposals.
-- **Look:** Deep pepper red `#7A1712`, charcoal `#1E1512`, cream `#FFF1DC`, one accent of ripe plantain `#F4B233`. Friendly heavy sans (`friendly`).
+- **Known:** Brand guidelines, December 2026. Write **Irie's Cuisine**, always with the apostrophe. Ghanaian food; never "fusion". Ask for the brand kit for logos, fonts and contact lines.
+- **Look:** Night Green `#0B1C15`, Forest Green `#184E22`, Butter Yellow `#FFD35A` for headlines, Butter Cream `#FBE7B1` for text. Cormorant Garamond Bold Italic for script lines, Montserrat for everything else. Yellow logo on dark, green on light. **The prompts below ask for pepper red, which is not a brand ground: change those words to deep forest green `#184E22`.** Older kits with #114E43, gold and Playfair Display are retired.
 - **Rule:** Food people can order must be your real food. Give the generator a photograph of your dish as image 1, or use your photograph as the hero.
 
 ### Something good is cooking
@@ -15,7 +15,7 @@ Paste a prompt whole. Generate four versions, choose one, then repair it. Attach
 The year is stirred into the pot, so 2027 is already on the fire.
 
 - **Use for:** New Year
-- **Words to set later:** **Something good is cooking.** / Happy New Year from Iries Cuisine.
+- **Words to set later:** **Something good is cooking.** / Happy New Year from Irie’s.
 - **Text position:** top left, small
 - **Check for:** Digits filling back in; the spoon floating above the stew; a 7 that reads as 1.
 
@@ -148,7 +148,7 @@ Photorealistic commercial still-life photograph with a medium-format look, true-
 
 ## Koy Apparel
 
-- **Known:** Logo, products and brand colours not supplied yet. Colours and words are proposals.
+- **Known:** Logo supplied: heavy "koy" with a coat hanger over the o. Near-black; ivory version used on dark pictures. Brand colours and real products not supplied yet.
 - **Look:** One strong cloth colour per campaign. Start with ink blue `#14213D`, bone `#F3EEE6` and one accent of marigold `#F2A71B`. Wide, confident sans (`wide`).
 - **Rule:** Clothes for sale must be your real garments. Attach clear front and back photographs and ask for them to be kept exactly.
 

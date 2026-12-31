@@ -20,7 +20,14 @@ Newest first. Keep each entry short: what was studied, what we now do differentl
 - **Studied:** `concept-poster/references/new-year-study.md`. The strongest ideas use the client's own material, caught halfway through its own action.
 - **Refines our type rule:** when the picture holds the number, the headline goes small (capitals 3 to 6% of the width). "Five times the details" is for posters led by type.
 - **Admired work still fails on contrast:** key words measured 1.7 to 2.8:1. Measure text against the picture directly behind it.
-- **Now:** generated pictures and real type are separate steps, run by the `concept-poster` skill. Its prompts are not yet tested in a generator.
+- **Now:** generated pictures and real type are separate steps, run by the `concept-poster` skill. All twelve prompts produced usable pictures first time.
+
+## 2026-12-31: Thirteen concept posters made
+- **Ask for the brand guide before writing prompts.** Two Irie's pictures came back on red; the brand is deep green. The table was recoloured by keeping its light and shadow and changing only its colour.
+- **Leave a plain grey area for a real photograph.** It let a real portrait sit behind the falling confetti.
+- **Check small labels.** The clothing picture had nonsense words on its neck labels.
+- **Tall versions:** extending a plain background upwards works for walls and studio colour. Outdoor and full-cloth pictures need a tighter crop instead.
+- **Logos hit objects more often than words do.** Place the logo for each size separately.
 
 ## 2026-12-28: The topic as one block (client correction)
 - Loose letters and a wide gap beside one line threw the whole layout off balance. Tighten the letters first, then let both lines share one width.
