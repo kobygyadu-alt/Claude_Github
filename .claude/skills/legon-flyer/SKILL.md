@@ -5,7 +5,9 @@ description: Make a finished Bible Study or Prayer Meeting flyer and WhatsApp st
 
 # Legon flyer
 
-One command makes everything. The design is already approved, so do not redesign, critique or read the source files.
+> **Check first:** this tool still makes the earlier linen design. The client has since sent a newer guide (`design-studio/references/legon-design-guide.md`): picture on top, service colour below, Fraunces and Outfit. Tell the user, and ask which they want, until this tool is rebuilt.
+
+One command makes everything. Do not redesign, critique or read the source files.
 
 1. Write `church-templates/briefs/private-<yyyy-mm-dd>.json` (copy the shape of `briefs/example.json`):
 

@@ -79,8 +79,8 @@ Photorealistic commercial still-life photograph with a medium-format look, true-
 
 ## Legon SDA Church
 
-- **Known:** Approved colours and one approved layout. These images join that layout, faded into the paper. For a one-off campaign, agree a full-picture poster first.
-- **Look:** Use the approved palettes: Olive & honey for prayer, Clay & linen for fellowship, Midnight for evening studies. Manrope, set by the existing flyer tool.
+- **Known:** Follow `design-studio/references/legon-design-guide.md`. The picture fills the top 40 to 55% with no words on it and melts into the service colour. Special events may be freer.
+- **Look:** Service colours, Fraunces SemiBold topic, Outfit details, white logo bottom left.
 - **Rule:** No jewellery, no glowing Bible, no invented members. Scripture is quoted from the KJV and checked before printing.
 
 ### All things new

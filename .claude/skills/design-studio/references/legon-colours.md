@@ -1,5 +1,7 @@
 # Legon SDA colour guide
 
+> **Superseded for service flyers** by `legon-design-guide.md` (client, version 1). Kept for older work.
+
 The client's own guide (December 2026). Use it for every church design. Choose the palette by the purpose of the event, use the exact codes, and do not mix palettes.
 
 | Palette | Use for | Background | Headline | Accent | Panel | Body text |
