@@ -2,6 +2,11 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2027-01-01: 10 Days of Prayer, details and pastor
+- **A speaker beside a picture, never over it.** Slide the picture left, keep the person right, and let the palette's own glow tie them together.
+- A time range needs its own large line; date on the left, time, place and speaker on the right.
+- The reviewer's note on the New Year flyer (church name too small) applies everywhere: the logo is now larger here too.
+
 ## 2026-12-31: Church name too small (reviewer)
 - **The church is the sender, so its name must read on a phone.** A corner logo about a third of the page wide was too small. For greetings, centre it at about half the width, in the headline navy.
 - **Never bold or redraw the official logo.** Make it stronger with size, colour contrast and empty space. Its file already includes the clear space: keep other things out of that box.
