@@ -2,6 +2,13 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2027-01-02: Back to the Altar, year backdrop
+- **Let the pictures improve the idea.** Everyone in the kneeling photo faced one way, so they now kneel towards the altar.
+- **Do not build fake stones.** Modelled stones looked like burnt frames; church photos set into the faces of a real photographed altar looked right at once.
+- **Deep sky behind light words, pale wall behind dark words.** Yellow text on a sunrise disappears.
+- **One sun per picture.** Check for doubles whenever photos are joined.
+- On a stage the lower part is hidden by the pulpit and people, so the theme goes in the top half.
+
 ## 2027-01-02: auditorium slides
 - **Design for the back row:** one thought per slide, text at least 50 px on a 1920 slide, and words above people's heads.
 - One prayer point per slide, so people can pray with their eyes on one line. End each night with tomorrow's theme.

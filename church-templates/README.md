@@ -186,3 +186,6 @@ One small sunrise for every morning of the year that is ending: twelve arcs (Jan
 **10 Days invitation and video:** `node table.mjs briefs/private-ten-all.json invite` and `node ten-video.mjs briefs/private-ten-all.json output/private-tv 3`, then join `output/private-tv/f/%04d.jpg` with ffmpeg at 30 frames a second. `"instead"` in a service adds a line under the speaker, such as "In place of Prayer Meeting".
 
 **10 Days auditorium slides:** `node ten-slides.mjs <folder> [day…]`, then `python3 ten-slides-pptx.py <folder> output/private-ten-slides`. One PowerPoint per night (0 is the announcement, 11 the Sabbath Celebration). Slides are pictures, with the words in the notes.
+
+## Year theme backdrop (19 x 10 feet)
+`python3 backdrop.py <photo folder> <cutouts folder> stones|path|kneel [pixels per foot]` makes the picture, then `node backdrop.mjs [pixels per foot] [design…]` adds the words. 200 pixels a foot is for approval; render larger for print. Measurements fit the 2027 pictures.

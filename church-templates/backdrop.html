@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Year theme backdrop, 19 x 10 feet</title>
+<!-- 3800 x 2000 units: 200 to a foot. Pictures: backdrop.py. Render: node backdrop.mjs [pixels per foot]. ?design=stones|path|kneel -->
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/pairs/FrauncesFull.woff2);font-weight:100 900}@font-face{font-family:Outfit;src:url(fonts/pairs/Outfit.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{position:relative;width:3800px;height:2000px;overflow:hidden;font-family:Outfit;color:#FFF6E4;background:#111}
+.pic{position:absolute;inset:0;width:100%;height:100%}.w{position:absolute}.w img{display:block;width:860px;margin-left:-49px}
+h1{font-family:Fraunces;font-weight:700;font-size:392px;line-height:1;letter-spacing:-.022em;white-space:nowrap;font-variation-settings:'opsz' 96;margin-left:-12px}
+p{font-weight:600;font-size:134px;line-height:1.1;letter-spacing:-.012em;white-space:nowrap;margin-top:34px;color:#FFD071}
+.stones .w{left:150px;top:96px}.stones h1{font-size:452px;line-height:.9;margin-top:10px}.stones p{font-size:146px;margin-top:74px;line-height:1.14}.stones .w img{width:940px;margin-left:-53px}.stones h1,.path h1{text-shadow:0 4px 40px #0a142866}
+.path .w{left:0;right:0;top:52px;text-align:center}.path .w img{margin:0 auto}.path h1{margin:-40px 0 0}.path p{margin-top:0;color:#FFDC94}
+.kneel{color:#12305A}.kneel .w{left:150px;top:96px}.kneel h1{font-size:404px}.kneel p{color:#9A3D06}
+</style><body><script>
+const d=new URLSearchParams(location.search).get('design');document.body.className=d;document.body.innerHTML=`<img class="pic" src="assets/private-backdrop-${d}.jpg" alt=""><div class="w"><img src="assets/logo/legon-sda-primary--${d==='kneel'?'navy':'white'}.svg" alt="Legon Seventh-day Adventist Church"><h1>Back to ${d==='stones'?'<br>':''}the Altar</h1><p>Building Spiritual ${d==='stones'?'<br>':''}Foundation for Mission</p></div>`;
+window.ready=Promise.all([...[...document.images].map(i=>i.decode()),document.fonts.load('700 300px Fraunces'),document.fonts.load('600 100px Outfit')]).then(()=>[...document.querySelectorAll('.w img,h1,p')].map(e=>{const g=document.createRange();g.selectNodeContents(e);const r=(e.tagName==='IMG'?e:g).getBoundingClientRect();return [e.tagName,...[r.left,r.top,r.right,r.bottom].map(Math.round)].join(' ')}));
+</script></body></html>
