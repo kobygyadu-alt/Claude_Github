@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KOY rebrand proposal</title>
+<meta name="claude:search" content="A brand identity proposal for KOY, moving it from an apparel logo to a luxury menswear label. Reviews the current logo with marked strengths and weaknesses, then shows a new wordmark, a K symbol, the tagline Still, colours, typeface, a woven label, tag and box, and the steps to launch. Dark flannel, chalk and deep red lining colours.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Ysabeau:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{background:#1f1a17;scroll-behavior:smooth}
+body{--ink:#1f1a17;--chalk:#efedeb;--flannel:#6f6a66;--lining:#521222;margin:0;color-scheme:light;background:#fff;color:var(--ink);font:400 18px/1.5 Ysabeau,Optima,Candara,"Gill Sans",sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:300;line-height:1.05;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(40px,5.4vw,64px)}h2{font-size:clamp(34px,4.2vw,52px)}
+h3{font-size:21px;font-weight:600;line-height:1.25}
+p{max-width:62ch}a{color:inherit;text-underline-offset:3px}
+img,svg{display:block;max-width:100%;height:auto}.mark{fill:currentColor;width:100%;height:auto}
+section,.intro{padding:clamp(44px,6.5vw,96px) max(5vw,18px)}
+.in{max-width:1240px;margin:auto}
+.two{display:grid;gap:28px clamp(32px,6vw,88px);grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero{height:min(58vh,620px);min-height:300px;overflow:hidden;background:#2a2725}
+.hero img{width:100%;height:100%;object-fit:cover}
+.intro{background:var(--chalk);padding-block:clamp(32px,4.4vw,64px)}
+.lead{font-size:clamp(20px,1.8vw,23px);line-height:1.42}
+.alert{margin-top:20px;padding-top:16px;border-top:1px solid #1f1a1740}
+/* review */
+.logo i,.pts b,.launch li::before{font-style:normal!important;font-variant-numeric:lining-nums!important}
+.review{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;margin-top:40px}
+.logo{position:relative}.logo i{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;display:grid;place-items:center;font:600 16px/1 Ysabeau,sans-serif;background:var(--lining);color:#fff;border:2px solid #fff}
+.logo i.k{background:#fff;color:var(--ink);border-color:var(--ink)}
+.pts li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:9px 0}
+.pts b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:600;line-height:1;background:var(--lining);color:#fff}
+.pts.k b{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.pts strong{font-weight:600}.pts+h3{margin-top:26px}
+.sizes{display:grid;grid-template-columns:auto repeat(4,auto);justify-content:space-between;align-items:center;gap:30px 18px;margin-top:28px}
+.sizes>*{justify-self:center}.sizes>span{justify-self:start}.sizes small{font-size:15px;color:#5d5854}
+/* new mark */
+.reveal{background:var(--ink);color:var(--chalk);padding-block:clamp(72px,11vw,168px)}
+.reveal .mark{max-width:860px;margin:auto}
+.turn{background:var(--chalk)}.turn .two{align-items:center;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+#piece{transform:translate(2456px,0) rotate(0deg);transition:transform 1.5s cubic-bezier(.65,0,.2,1)}
+#piece.on{transform:translate(668px,500px) rotate(90deg)}
+button{font:500 17px/1 Ysabeau,sans-serif;min-height:46px;padding:0 24px;margin-top:22px;border:0;border-radius:23px;background:var(--lining);color:#fff;cursor:pointer}
+button:hover{background:#6b1629}button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:3px}button:focus-visible{outline-color:var(--ink)}
+.stack>*+*{margin-top:16px}
+/* still */
+.cloth{background:#3a0d19}.cloth img{width:100%;height:min(66vh,680px);object-fit:cover;object-position:64% 50%}
+.still{background:#3a0d19;color:#f3e9e6}.still a{color:#fff}
+.still .two+.two{margin-top:36px}.still dt{font-size:30px;font-weight:300;line-height:1.1;margin-bottom:8px}
+.lines p{font-size:clamp(24px,2.5vw,32px);font-weight:300;line-height:1.25}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(28px,4vw,56px);margin-top:40px}
+.rules p{margin-top:8px}
+/* system */
+.pair{display:grid;grid-template-columns:1fr 1fr}.pair img{width:100%;aspect-ratio:1;object-fit:cover}
+.sys{background:#fff}.rule3{background:var(--chalk)}
+.cols{display:flex;height:210px;margin-top:36px}.cols div{padding:16px;display:flex;flex-direction:column;justify-content:flex-end;line-height:1.3;font-size:17px}.cols b{font-weight:600}
+.forms{display:grid;grid-template-columns:2fr 1.5fr 1fr 2fr;gap:20px clamp(24px,4vw,56px);margin-top:56px;align-items:start}
+.forms .box>*{max-width:100%}.forms .box{height:170px;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;justify-items:start}.forms p{margin-top:12px;font-size:17px;line-height:1.4}.forms h3{font-size:19px}
+.launch{background:#4a4643;color:#fff}.launch ol{margin-top:32px;counter-reset:n}
+.launch ol li{counter-increment:n;display:grid;grid-template-columns:54px minmax(0,1fr) minmax(0,1.9fr);gap:8px 20px;padding:18px 0;border-top:1px solid #ffffff40}
+.launch ol li::before{content:counter(n);font-size:34px;font-weight:300;line-height:.9}
+.warn{background:var(--lining);color:#fff}
+@media(max-width:860px){.two,.review,.turn .two,.rules{grid-template-columns:minmax(0,1fr)}.forms{grid-template-columns:1fr 1fr;gap:34px 24px}.forms .box>*{max-width:100%}.forms .box{height:130px}.hero{height:46vh}.launch ol li{grid-template-columns:40px minmax(0,1fr)}.launch ol li p{grid-column:2}}
+@media(max-width:560px){body{font-size:17px}.hero{height:38vh}.pair{grid-template-columns:1fr}.cols{display:grid;height:auto}.cols div{min-height:84px;width:auto!important}.forms .box{height:110px}.sizes{gap:22px 8px;grid-template-columns:repeat(4,auto)}.sizes>span{grid-column:1/-1;margin-bottom:-10px}.sizes .s1{width:112px!important}.cloth img{height:46vh;object-position:62% 50%}.logo i{width:26px;height:26px;margin:-13px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#piece{transition:none}}
+</style></head><body>
+
+<div class="hero"><img src="img/label.jpg" alt="The new KOY wordmark woven into a chalk label, stitched to grey herringbone flannel" width="2400" height="1200"></div>
+<div class="intro"><div class="in two">
+<h1>A quieter KOY</h1>
+<div><p class="lead">Your current logo has one idea worth keeping: the K runs on and becomes the Y. I propose keeping that idea, removing the hanger and the word Apparel, and giving the brand a one-word tagline: Still.</p>
+<p class="alert">Before you spend money on this, <a href="#name">settle the name</a>. At least two other menswear labels use the name KOY.</p></div>
+</div></div>
+
+<section id="review"><div class="in">
+<h2>The current logo has a strong idea and too many parts</h2>
+<div class="two review">
+<div class="logo"><img src="img/current-logo.png" alt="Current koy apparel logo: lowercase letters, with a hanger above the o and the word Apparel inside it" width="1000" height="968">
+<i class="k" style="left:37%;top:83%">A</i><i class="k" style="left:42%;top:57%">B</i><i class="k" style="left:4%;top:30%">C</i>
+<i style="left:43%;top:-1%">1</i><i style="left:42%;top:45.5%">2</i><i style="left:94%;top:18%">3</i><i style="left:81%;top:74%">4</i><i style="left:17.5%;top:40%">5</i></div>
+<div>
+<h3>What works</h3>
+<ul class="pts k">
+<li><b>A</b><span><strong>K and Y are one stroke.</strong> The leg of the K sweeps under the O and rises into the Y. That is the memorable part, and no typeface gives it to you.</span></li>
+<li><b>B</b><span><strong>The O is a calm centre.</strong> A true circle holds the other two letters in place.</span></li>
+<li><b>C</b><span><strong>It lives in one colour.</strong> The warm near-black needs no gradient or effect, so it can be stamped, woven or stitched.</span></li></ul>
+<h3>What holds it back</h3>
+<ul class="pts">
+<li><b>1</b><span><strong>The hanger says shop, not house.</strong> It names the category, which any clothing seller could do. Luxury labels let the clothes say it.</span></li>
+<li><b>2</b><span><strong>“Apparel” disappears.</strong> It is about 3% as tall as the logo is wide. On a 30 mm neck label the letters are 1 mm high.</span></li>
+<li><b>3</b><span><strong>The letters disagree.</strong> The K is cut square, the Y is rounded and soft, and the hanger is calligraphic.</span></li>
+<li><b>4</b><span><strong>The best stroke is not finished.</strong> Where the sweep meets the Y there is a bump on the inside and a corner on the outside.</span></li>
+<li><b>5</b><span><strong>Small gaps will close.</strong> The slivers between K and O fill in when embroidered. The heavy lowercase also reads as young and casual.</span></li></ul>
+</div></div>
+<h3 style="margin-top:64px">Shrunk to the sizes people actually meet</h3>
+<div class="sizes" id="sizes">
+<span>Current</span><img class="s1" src="img/current-logo.png" alt="Current logo at 160 pixels" style="width:160px"><img src="img/current-logo.png" alt="at 64 pixels" style="width:64px"><img src="img/current-logo.png" alt="at 32 pixels" style="width:32px"><img src="img/current-logo.png" alt="at 16 pixels" style="width:16px">
+<span>Proposed</span><div class="s1" style="width:160px"><svg class="mark" viewBox="0 -14 2956 1028" role="img" aria-label="KOY wordmark"><path d="M0 0H116Q78 500 116 1000H0Q38 500 0 0ZM668 0L668 160Q432.4 312.5 223.4 500Q432.4 687.5 668 840L668 1000Q422.5 753 147.8 539Q50 539 46.4 539L46.4 461Q50 461 147.8 461Q422.5 247 668 0Z"/><path d="M833 500A514 514 0 1 1 1861 500A514 514 0 1 1 833 500ZM925 500A422 448 0 1 0 1769 500A422 448 0 1 0 925 500Z"/><path d="M1956 0L2116 0Q2268.5 235.6 2456 444.6Q2643.5 235.6 2796 0L2956 0Q2709 245.5 2495 520.2Q2495 845 2514 1000L2398 1000Q2417 845 2417 520.2Q2203 245.5 1956 0Z"/></svg></div><div style="width:64px"><svg class="mark" viewBox="0 -14 3048 1028" role="img" aria-label="KOY small-size wordmark"><path d="M0 0H154Q112 500 154 1000H0Q42 500 0 0ZM710 0L710 214.3Q485 336.2 288.3 500Q485 663.8 710 785.7L710 1000Q459.3 758.6 176.3 556Q76 556 61.6 556L61.6 444Q76 444 176.3 444Q459.3 241.4 710 0Z"/><path d="M900 500A514 514 0 1 1 1928 500A514 514 0 1 1 900 500ZM1028 500A386 414 0 1 0 1800 500A386 414 0 1 0 1028 500Z"/><path d="M2048 0L2262.3 0Q2384.2 225 2548 421.7Q2711.8 225 2833.7 0L3048 0Q2806.6 250.7 2604 533.7Q2604 845 2625 1000L2471 1000Q2492 845 2492 533.7Q2289.4 250.7 2048 0Z"/></svg></div><div style="width:25px"><svg class="mark" viewBox="-80 -14 870 1028" role="img" aria-label="K symbol, small size"><path d="M0 0H154Q112 500 154 1000H0Q42 500 0 0ZM710 0L710 214.3Q485 336.2 288.3 500Q485 663.8 710 785.7L710 1000Q459.3 758.6 176.3 556Q76 556 61.6 556L61.6 444Q76 444 176.3 444Q459.3 241.4 710 0Z"/></svg></div><div style="width:13px"><svg class="mark" viewBox="-80 -14 870 1028" role="img" aria-label="K symbol, small size"><path d="M0 0H154Q112 500 154 1000H0Q42 500 0 0ZM710 0L710 214.3Q485 336.2 288.3 500Q485 663.8 710 785.7L710 1000Q459.3 758.6 176.3 556Q76 556 61.6 556L61.6 444Q76 444 176.3 444Q459.3 241.4 710 0Z"/></svg></div>
+<span></span><small>Website</small><small>Email</small><small>App</small><small>Tab</small>
+</div></div></section>
+
+<section class="reveal"><div class="in"><svg class="mark" viewBox="0 -14 2956 1028" role="img" aria-label="KOY wordmark"><path d="M0 0H116Q78 500 116 1000H0Q38 500 0 0ZM668 0L668 160Q432.4 312.5 223.4 500Q432.4 687.5 668 840L668 1000Q422.5 753 147.8 539Q50 539 46.4 539L46.4 461Q50 461 147.8 461Q422.5 247 668 0Z"/><path d="M833 500A514 514 0 1 1 1861 500A514 514 0 1 1 833 500ZM925 500A422 448 0 1 0 1769 500A422 448 0 1 0 925 500Z"/><path d="M1956 0L2116 0Q2268.5 235.6 2456 444.6Q2643.5 235.6 2796 0L2956 0Q2709 245.5 2495 520.2Q2495 845 2514 1000L2398 1000Q2417 845 2417 520.2Q2203 245.5 1956 0Z"/></svg></div></section>
+
+<section class="turn"><div class="in two">
+<div><svg id="turn" viewBox="-20 -30 2996 1060" role="img" aria-label="The fork of the Y turns a quarter and becomes the arms of the K"><g fill="#1f1a17"><path d="M833 500A514 514 0 1 1 1861 500A514 514 0 1 1 833 500ZM925 500A422 448 0 1 0 1769 500A422 448 0 1 0 925 500Z"/><path d="M1956 0L2116 0Q2268.5 235.6 2456 444.6Q2643.5 235.6 2796 0L2956 0Q2709 245.5 2495 520.2Q2495 845 2514 1000L2398 1000Q2417 845 2417 520.2Q2203 245.5 1956 0Z"/></g><g fill="#a9a39e"><path transform="translate(2456 0)" d="M-500 0L-340 0Q-187.5 235.6 0 444.6Q187.5 235.6 340 0L500 0Q253 245.5 39 520.2Q39 587 39 570L-39 570Q-39 587 -39 520.2Q-253 245.5 -500 0Z"/><path transform="translate(668 500) rotate(90)" d="M-500 0L-340 0Q-187.5 235.6 0 444.6Q187.5 235.6 340 0L500 0Q253 245.5 39 520.2Q39 587 39 570L-39 570Q-39 587 -39 520.2Q-253 245.5 -500 0Z"/></g><path d="M0 0H116Q78 500 116 1000H0Q38 500 0 0Z" fill="#1f1a17"/><path id="piece" d="M-500 0L-340 0Q-187.5 235.6 0 444.6Q187.5 235.6 340 0L500 0Q253 245.5 39 520.2Q39 587 39 570L-39 570Q-39 587 -39 520.2Q-253 245.5 -500 0Z" fill="#6b1629"/></svg><button id="go" aria-pressed="false">Turn the Y into the K</button></div>
+<div class="stack"><h2>K and Y are still one piece</h2>
+<p>In the old logo a long stroke joined the K to the Y. In the new one they share a shape. Take the fork of the Y, turn it a quarter, set it against an upright, and you have the K. It works like one pattern piece, cut twice.</p>
+<p>The O stays a full circle at the centre. Each stroke narrows at the waist and widens at the ends, like letters cut by hand in stone. The capitals are drawn for KOY and are not a font.</p></div>
+</div></section>
+
+<div class="cloth"><img src="img/lining.jpg" alt="The word Still embroidered inside a jacket, on deep red lining" width="2400" height="1300"></div>
+<section class="still" id="still"><div class="in">
+<div class="two"><h2>The tagline is one word with two meanings</h2>
+<p class="lead">It is simple enough to embroider and has enough in it to build a brand on. It also comes from the name itself.</p></div>
+<dl class="two"><div><dt>Still, as in calm</dt><dd><p>At rest. A man who does not need the room to look at him, in clothes that do not ask it to.</p></dd></div>
+<div><dt>Still, as in lasting</dt><dd><p>Still worn, still right, still his. It is a promise about cloth and cut that gets truer every year he keeps the coat.</p></dd></div></dl>
+<div class="two"><div class="stack"><h3>Where it comes from</h3><p>KOY sounds like the English word “coy”, which comes from the Old French <em>coi</em>, meaning quiet or still, and before that the Latin <em>quietus</em>, at rest (<a href="https://www.etymonline.com/word/COY">Etymonline</a>, <a href="https://en.wiktionary.org/wiki/coi">Wiktionary</a>). Tell that story through “quiet” and “still”. Today “coy” on its own suggests flirting, so don’t lead with it.</p></div>
+<div class="stack"><h3>What I set aside</h3><p>“Made to remain” is clear and lasting, but says only one thing. “Nothing to prove” has the right attitude, but it is a common phrase and talks about the man more than the clothes. Either is a sound fallback.</p></div></div>
+<h3 style="margin-top:56px">How it could sound in use</h3><div class="two lines" style="margin-top:12px"><p>Ten winters. Still.</p><p>Worn, mended, worn. Still.</p></div>
+</div></section>
+
+<section class="rule3"><div class="in">
+<h2>A logo cannot make KOY a luxury brand. These three rules can.</h2>
+<p class="lead" style="margin-top:20px">KOY makes menswear for men who have stopped dressing to be noticed.</p>
+<div class="rules">
+<div><h3>Make fewer things</h3><p>One core wardrobe: a coat, a jacket, a trouser, a shirt, a knit. Add to it slowly. Improve a piece before you replace it, and skip seasonal discounts.</p></div>
+<div><h3>Keep the name inside</h3><p>No logo on the outside of a garment. The label, the red lining and the word Still are for the person wearing it, who finds them each time he opens the jacket.</p></div>
+<div><h3>Look after what you sell</h3><p>Offer repair and alteration for the life of the piece. Put a spare button and a length of matching thread in every box. “Still” is only true if you do this.</p></div>
+</div></div></section>
+
+<div class="pair"><img src="img/tag.jpg" alt="Deep red swing tag with a chalk K on a twisted cord" width="1000" height="1000"><img src="img/box.jpg" alt="Chalk box lid with the K pressed into the paper, no ink" width="1000" height="1000"></div>
+
+<section class="sys"><div class="in">
+<h2>Four colours, one typeface, one mark</h2>
+<div class="cols">
+<div style="width:40%;background:#1f1a17;color:#fff"><b>Ink</b>#1F1A17, kept from your current logo</div>
+<div style="width:27%;background:#6f6a66;color:#fff"><b>Flannel</b>#6F6A66</div>
+<div style="width:22%;background:#efedeb"><b>Chalk</b>#EFEDEB</div>
+<div style="width:11%;background:#521222;color:#fff"><b>Lining</b>#521222</div></div>
+<p style="margin-top:16px">Use them roughly in this order of quantity, ink most and lining least. Lining appears only where something opens, or hangs from it: a jacket, a box, a tag.</p>
+<div class="forms">
+<div><div class="box"><svg class="mark" viewBox="0 -14 2956 1028" role="img" aria-label="KOY wordmark"><path d="M0 0H116Q78 500 116 1000H0Q38 500 0 0ZM668 0L668 160Q432.4 312.5 223.4 500Q432.4 687.5 668 840L668 1000Q422.5 753 147.8 539Q50 539 46.4 539L46.4 461Q50 461 147.8 461Q422.5 247 668 0Z"/><path d="M833 500A514 514 0 1 1 1861 500A514 514 0 1 1 833 500ZM925 500A422 448 0 1 0 1769 500A422 448 0 1 0 925 500Z"/><path d="M1956 0L2116 0Q2268.5 235.6 2456 444.6Q2643.5 235.6 2796 0L2956 0Q2709 245.5 2495 520.2Q2495 845 2514 1000L2398 1000Q2417 845 2417 520.2Q2203 245.5 1956 0Z"/></svg></div><h3>Wordmark</h3><p>From 30 mm or 120 px wide.</p></div>
+<div><div class="box"><div style="width:72px"><svg class="mark" viewBox="0 -14 3048 1028" role="img" aria-label="KOY small-size wordmark"><path d="M0 0H154Q112 500 154 1000H0Q42 500 0 0ZM710 0L710 214.3Q485 336.2 288.3 500Q485 663.8 710 785.7L710 1000Q459.3 758.6 176.3 556Q76 556 61.6 556L61.6 444Q76 444 176.3 444Q459.3 241.4 710 0Z"/><path d="M900 500A514 514 0 1 1 1928 500A514 514 0 1 1 900 500ZM1028 500A386 414 0 1 0 1800 500A386 414 0 1 0 1028 500Z"/><path d="M2048 0L2262.3 0Q2384.2 225 2548 421.7Q2711.8 225 2833.7 0L3048 0Q2806.6 250.7 2604 533.7Q2604 845 2625 1000L2471 1000Q2492 845 2492 533.7Q2289.4 250.7 2048 0Z"/></svg></div></div><h3>Small wordmark</h3><p>Thicker strokes for 12 to 30 mm, or 48 to 120 px.</p></div>
+<div><div class="box"><div style="width:72px"><svg class="mark" viewBox="0 -14 668 1028" role="img" aria-label="K symbol"><path d="M0 0H116Q78 500 116 1000H0Q38 500 0 0ZM668 0L668 160Q432.4 312.5 223.4 500Q432.4 687.5 668 840L668 1000Q422.5 753 147.8 539Q50 539 46.4 539L46.4 461Q50 461 147.8 461Q422.5 247 668 0Z"/></svg></div></div><h3>Symbol</h3><p>Seals, stamps and icons.</p></div>
+<div><div class="box"><div style="width:190px"><svg class="mark" role="img" aria-label="KOY with the tagline Still" xmlns="http://www.w3.org/2000/svg" viewBox="0 -14 2956 1688"><g fill="currentColor"><path d="M0 0H116Q78 500 116 1000H0Q38 500 0 0ZM668 0L668 160Q432.4 312.5 223.4 500Q432.4 687.5 668 840L668 1000Q422.5 753 147.8 539Q50 539 46.4 539L46.4 461Q50 461 147.8 461Q422.5 247 668 0Z"/><path d="M833 500A514 514 0 1 1 1861 500A514 514 0 1 1 833 500ZM925 500A422 448 0 1 0 1769 500A422 448 0 1 0 925 500Z"/><path d="M1956 0L2116 0Q2268.5 235.6 2456 444.6Q2643.5 235.6 2796 0L2956 0Q2709 245.5 2495 520.2Q2495 845 2514 1000L2398 1000Q2417 845 2417 520.2Q2203 245.5 1956 0Z"/><path d="M1261 1576.4Q1261 1561.6 1254.2 1551.2Q1247.4 1540.8 1235.8 1533.2Q1224.2 1525.6 1210.4 1519.2Q1196.6 1512.8 1182.8 1506.2Q1169 1499.6 1157.4 1491.2Q1145.8 1482.8 1139 1471Q1132.2 1459.2 1132.2 1442.4Q1132.2 1421.2 1142.2 1405.8Q1152.2 1390.4 1170.2 1382Q1188.2 1373.6 1211.8 1373.6Q1229 1373.6 1246.4 1377.8Q1263.8 1382 1277 1390.8L1267.8 1413.6Q1255.8 1403.6 1239.6 1398Q1223.4 1392.4 1207.4 1392.4Q1190.2 1392.4 1178.6 1398.6Q1167 1404.8 1161.2 1414.8Q1155.4 1424.8 1155.4 1436.8Q1155.4 1449.6 1162.6 1459Q1169.8 1468.4 1181.2 1475.4Q1192.6 1482.4 1206.6 1488.6Q1220.6 1494.8 1234.4 1501.8Q1248.2 1508.8 1259.6 1518Q1271 1527.2 1278.2 1540Q1285.4 1552.8 1285.4 1570.4Q1285.4 1593.6 1274.6 1610Q1263.8 1626.4 1244.8 1635.2Q1225.8 1644 1201 1644Q1176.2 1644 1155 1636.4Q1133.8 1628.8 1119.8 1616L1132.6 1595.2Q1147 1608.8 1166.2 1616.4Q1185.4 1624 1205.4 1624Q1232.2 1624 1246.6 1611Q1261 1598 1261 1576.4ZM1401.8 1642.8Q1387.8 1642.8 1376.6 1637Q1365.4 1631.2 1359.2 1620Q1353 1608.8 1353 1592.8V1483.2L1360.6 1440L1376.6 1436.8V1588.8Q1376.6 1606.8 1385 1616Q1393.4 1625.2 1408.2 1625.2Q1417 1625.2 1426 1621.8Q1435 1618.4 1443.8 1611.2L1451 1622.8Q1439.8 1633.2 1427 1638Q1414.2 1642.8 1401.8 1642.8ZM1442.6 1496H1318.6L1320.2 1479.6L1443.4 1478ZM1499.8 1640V1476.8L1523.4 1472.8V1640ZM1511.8 1423.6Q1503.8 1423.6 1499 1418.8Q1494.2 1414 1494.2 1406.8Q1494.2 1399.2 1499 1394.4Q1503.8 1389.6 1511.8 1389.6Q1519.4 1389.6 1524.2 1394.4Q1529 1399.2 1529 1406.8Q1529 1414 1524.2 1418.8Q1519.4 1423.6 1511.8 1423.6ZM1599.4 1640V1357.6L1622.6 1353.6V1640ZM1695.4 1640V1357.6L1718.6 1353.6V1640ZM1805.8 1642Q1797.8 1642 1792.6 1637Q1787.4 1632 1787.4 1624Q1787.4 1615.6 1792.6 1610.6Q1797.8 1605.6 1805.8 1605.6Q1814.2 1605.6 1819.2 1610.6Q1824.2 1615.6 1824.2 1624Q1824.2 1632 1819.2 1637Q1814.2 1642 1805.8 1642Z"/></g></svg></div></div><h3>With tagline</h3><p>Lining, box and campaign. Never on the outside of a garment.</p></div>
+</div>
+<div class="two" style="margin-top:56px;align-items:center"><p style="font-size:clamp(44px,6vw,76px);font-weight:300;line-height:1">Ysabeau</p><p>The typeface for everything that is not the logo, including this page. It has old-style proportions without serifs, so it sits quietly beside the wordmark. It is free to use under an open licence. Set it light and large, or regular and small, in sentence case.</p></div>
+</div></section>
+
+<section class="warn" id="name"><div class="in two">
+<h2>Settle the name first</h2>
+<div class="stack"><p class="lead">This is the biggest risk in the proposal, and design cannot fix it.</p>
+<p><a href="https://www.wolfandbadger.com/eu/designers/koy-clothing/">KOY Clothing</a> sells tailored menswear made with Kenyan kikoy cloth. <a href="https://torontomu.ca/zone-learning/startup-marketplace/koy-gear">KOY Gear</a>, from Toronto, sells technical travel clothes. The first is close to where you want to go. I found both with a basic web search, which is not a legal check, and I have not confirmed how active each one is today.</p>
+<p>Ask a trademark lawyer to search clothing (class 25) in each country where you sell. If KOY alone is blocked, add a second word, such as your surname or city, under the same wordmark. Ask about “Still” too: a single common word is hard to protect alone.</p>
+<p>You also wrote “Koi”, while the logo reads KOY. I kept KOY. Koi would bring the fish to mind and lose the link between K and Y.</p></div>
+</div></section>
+
+<section class="launch"><div class="in">
+<h2>Then change it from the inside out</h2>
+<ol>
+<li><h3>Clear the name</h3><p>Trademark search, web address and social handles. Nothing public until this is done.</p></li>
+<li><h3>Test it in cloth</h3><p>Weave the label at 30 mm and press the K into box card. Adjust the stroke weight from the real samples, not from the screen.</p></li>
+<li><h3>Make the first pieces</h3><p>Put the label, red lining and tag on the next production run. Start with one jacket or coat done properly.</p></li>
+<li><h3>Switch in one day</h3><p>Change the website, social profiles and packaging together, with a single line of copy: KOY. Still.</p></li>
+<li><h3>Retire the hanger</h3><p>Sell through old-label stock separately, so the two identities never sit on the same rail.</p></li>
+</ol></div></section>
+
+<script>{const b=document.getElementById('go'),p=document.getElementById('piece');b.addEventListener('click',()=>{const on=p.classList.toggle('on');b.setAttribute('aria-pressed',on);b.textContent=on?'Turn it back':'Turn the Y into the K'})}</script>
+</body></html>

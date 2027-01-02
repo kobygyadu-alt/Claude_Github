@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KOY rebrand proposal</title>
+<meta name="claude:search" content="A brand identity proposal for KOY, moving it from an apparel logo to a luxury menswear label. Reviews the current logo with marked strengths and weaknesses, then shows a new wordmark, a K symbol, the tagline Still, colours, typeface, a woven label, tag and box, and the steps to launch. Dark flannel, chalk and deep red lining colours.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Ysabeau:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{background:#1f1a17;scroll-behavior:smooth}
+body{--ink:#1f1a17;--chalk:#efedeb;--flannel:#6f6a66;--lining:#521222;margin:0;color-scheme:light;background:#fff;color:var(--ink);font:400 18px/1.5 Ysabeau,Optima,Candara,"Gill Sans",sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:300;line-height:1.05;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(40px,5.4vw,64px)}h2{font-size:clamp(34px,4.2vw,52px)}
+h3{font-size:21px;font-weight:600;line-height:1.25}
+p{max-width:62ch}a{color:inherit;text-underline-offset:3px}
+img,svg{display:block;max-width:100%;height:auto}.mark{fill:currentColor;width:100%;height:auto}
+section,.intro{padding:clamp(44px,6.5vw,96px) max(5vw,18px)}
+.in{max-width:1240px;margin:auto}
+.two{display:grid;gap:28px clamp(32px,6vw,88px);grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero{height:min(58vh,620px);min-height:300px;overflow:hidden;background:#2a2725}
+.hero img{width:100%;height:100%;object-fit:cover}
+.intro{background:var(--chalk);padding-block:clamp(32px,4.4vw,64px)}
+.lead{font-size:clamp(20px,1.8vw,23px);line-height:1.42}
+.alert{margin-top:20px;padding-top:16px;border-top:1px solid #1f1a1740}
+/* review */
+.logo i,.pts b,.launch li::before{font-style:normal!important;font-variant-numeric:lining-nums!important}
+.review{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;margin-top:40px}
+.logo{position:relative}.logo i{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;display:grid;place-items:center;font:600 16px/1 Ysabeau,sans-serif;background:var(--lining);color:#fff;border:2px solid #fff}
+.logo i.k{background:#fff;color:var(--ink);border-color:var(--ink)}
+.pts li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:9px 0}
+.pts b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:600;line-height:1;background:var(--lining);color:#fff}
+.pts.k b{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.pts strong{font-weight:600}.pts+h3{margin-top:26px}
+.sizes{display:grid;grid-template-columns:auto repeat(4,auto);justify-content:space-between;align-items:center;gap:30px 18px;margin-top:28px}
+.sizes>*{justify-self:center}.sizes>span{justify-self:start}.sizes small{font-size:15px;color:#5d5854}
+/* new mark */
+.reveal{background:var(--ink);color:var(--chalk);padding-block:clamp(72px,11vw,168px)}
+.reveal .mark{max-width:860px;margin:auto}
+.turn{background:var(--chalk)}.turn .two{align-items:center;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+#piece{transform:translate({{YX}}px,0) rotate(0deg);transition:transform 1.5s cubic-bezier(.65,0,.2,1)}
+#piece.on{transform:translate({{KX}}px,500px) rotate(90deg)}
+button{font:500 17px/1 Ysabeau,sans-serif;min-height:46px;padding:0 24px;margin-top:22px;border:0;border-radius:23px;background:var(--lining);color:#fff;cursor:pointer}
+button:hover{background:#6b1629}button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:3px}button:focus-visible{outline-color:var(--ink)}
+.stack>*+*{margin-top:16px}
+/* still */
+.cloth{background:#3a0d19}.cloth img{width:100%;height:min(66vh,680px);object-fit:cover;object-position:64% 50%}
+.still{background:#3a0d19;color:#f3e9e6}.still a{color:#fff}
+.still .two+.two{margin-top:36px}.still dt{font-size:30px;font-weight:300;line-height:1.1;margin-bottom:8px}
+.lines p{font-size:clamp(24px,2.5vw,32px);font-weight:300;line-height:1.25}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(28px,4vw,56px);margin-top:40px}
+.rules p{margin-top:8px}
+/* system */
+.pair{display:grid;grid-template-columns:1fr 1fr}.pair img{width:100%;aspect-ratio:1;object-fit:cover}
+.sys{background:#fff}.rule3{background:var(--chalk)}
+.cols{display:flex;height:210px;margin-top:36px}.cols div{padding:16px;display:flex;flex-direction:column;justify-content:flex-end;line-height:1.3;font-size:17px}.cols b{font-weight:600}
+.forms{display:grid;grid-template-columns:2fr 1.5fr 1fr 2fr;gap:20px clamp(24px,4vw,56px);margin-top:56px;align-items:start}
+.forms .box>*{max-width:100%}.forms .box{height:170px;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;justify-items:start}.forms p{margin-top:12px;font-size:17px;line-height:1.4}.forms h3{font-size:19px}
+.launch{background:#4a4643;color:#fff}.launch ol{margin-top:32px;counter-reset:n}
+.launch ol li{counter-increment:n;display:grid;grid-template-columns:54px minmax(0,1fr) minmax(0,1.9fr);gap:8px 20px;padding:18px 0;border-top:1px solid #ffffff40}
+.launch ol li::before{content:counter(n);font-size:34px;font-weight:300;line-height:.9}
+.warn{background:var(--lining);color:#fff}
+@media(max-width:860px){.two,.review,.turn .two,.rules{grid-template-columns:minmax(0,1fr)}.forms{grid-template-columns:1fr 1fr;gap:34px 24px}.forms .box>*{max-width:100%}.forms .box{height:130px}.hero{height:46vh}.launch ol li{grid-template-columns:40px minmax(0,1fr)}.launch ol li p{grid-column:2}}
+@media(max-width:560px){body{font-size:17px}.hero{height:38vh}.pair{grid-template-columns:1fr}.cols{display:grid;height:auto}.cols div{min-height:84px;width:auto!important}.forms .box{height:110px}.sizes{gap:22px 8px;grid-template-columns:repeat(4,auto)}.sizes>span{grid-column:1/-1;margin-bottom:-10px}.sizes .s1{width:112px!important}.cloth img{height:46vh;object-position:62% 50%}.logo i{width:26px;height:26px;margin:-13px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#piece{transition:none}}
+</style></head><body>
+
+<div class="hero"><img src="img/label.jpg" alt="The new KOY wordmark woven into a chalk label, stitched to grey herringbone flannel" width="2400" height="1200"></div>
+<div class="intro"><div class="in two">
+<h1>A quieter KOY</h1>
+<div><p class="lead">Your current logo has one idea worth keeping: the K runs on and becomes the Y. I propose keeping that idea, removing the hanger and the word Apparel, and giving the brand a one-word tagline: Still.</p>
+<p class="alert">Before you spend money on this, <a href="#name">settle the name</a>. At least two other menswear labels use the name KOY.</p></div>
+</div></div>
+
+<section id="review"><div class="in">
+<h2>The current logo has a strong idea and too many parts</h2>
+<div class="two review">
+<div class="logo"><img src="img/current-logo.png" alt="Current koy apparel logo: lowercase letters, with a hanger above the o and the word Apparel inside it" width="1000" height="968">
+<i class="k" style="left:37%;top:83%">A</i><i class="k" style="left:42%;top:57%">B</i><i class="k" style="left:4%;top:30%">C</i>
+<i style="left:43%;top:-1%">1</i><i style="left:42%;top:45.5%">2</i><i style="left:94%;top:18%">3</i><i style="left:81%;top:74%">4</i><i style="left:17.5%;top:40%">5</i></div>
+<div>
+<h3>What works</h3>
+<ul class="pts k">
+<li><b>A</b><span><strong>K and Y are one stroke.</strong> The leg of the K sweeps under the O and rises into the Y. That is the memorable part, and no typeface gives it to you.</span></li>
+<li><b>B</b><span><strong>The O is a calm centre.</strong> A true circle holds the other two letters in place.</span></li>
+<li><b>C</b><span><strong>It lives in one colour.</strong> The warm near-black needs no gradient or effect, so it can be stamped, woven or stitched.</span></li></ul>
+<h3>What holds it back</h3>
+<ul class="pts">
+<li><b>1</b><span><strong>The hanger says shop, not house.</strong> It names the category, which any clothing seller could do. Luxury labels let the clothes say it.</span></li>
+<li><b>2</b><span><strong>“Apparel” disappears.</strong> It is about 3% as tall as the logo is wide. On a 30 mm neck label the letters are 1 mm high.</span></li>
+<li><b>3</b><span><strong>The letters disagree.</strong> The K is cut square, the Y is rounded and soft, and the hanger is calligraphic.</span></li>
+<li><b>4</b><span><strong>The best stroke is not finished.</strong> Where the sweep meets the Y there is a bump on the inside and a corner on the outside.</span></li>
+<li><b>5</b><span><strong>Small gaps will close.</strong> The slivers between K and O fill in when embroidered. The heavy lowercase also reads as young and casual.</span></li></ul>
+</div></div>
+<h3 style="margin-top:64px">Shrunk to the sizes people actually meet</h3>
+<div class="sizes" id="sizes">
+<span>Current</span><img class="s1" src="img/current-logo.png" alt="Current logo at 160 pixels" style="width:160px"><img src="img/current-logo.png" alt="at 64 pixels" style="width:64px"><img src="img/current-logo.png" alt="at 32 pixels" style="width:32px"><img src="img/current-logo.png" alt="at 16 pixels" style="width:16px">
+<span>Proposed</span><div class="s1" style="width:160px">{{WORD}}</div><div style="width:64px">{{SMALL}}</div><div style="width:25px">{{KSMALL}}</div><div style="width:13px">{{KSMALL}}</div>
+<span></span><small>Website</small><small>Email</small><small>App</small><small>Tab</small>
+</div></div></section>
+
+<section class="reveal"><div class="in">{{WORD}}</div></section>
+
+<section class="turn"><div class="in two">
+<div>{{TURN}}<button id="go" aria-pressed="false">Turn the Y into the K</button></div>
+<div class="stack"><h2>K and Y are still one piece</h2>
+<p>In the old logo a long stroke joined the K to the Y. In the new one they share a shape. Take the fork of the Y, turn it a quarter, set it against an upright, and you have the K. It works like one pattern piece, cut twice.</p>
+<p>The O stays a full circle at the centre. Each stroke narrows at the waist and widens at the ends, like letters cut by hand in stone. The capitals are drawn for KOY and are not a font.</p></div>
+</div></section>
+
+<div class="cloth"><img src="img/lining.jpg" alt="The word Still embroidered inside a jacket, on deep red lining" width="2400" height="1300"></div>
+<section class="still" id="still"><div class="in">
+<div class="two"><h2>The tagline is one word with two meanings</h2>
+<p class="lead">It is simple enough to embroider and has enough in it to build a brand on. It also comes from the name itself.</p></div>
+<dl class="two"><div><dt>Still, as in calm</dt><dd><p>At rest. A man who does not need the room to look at him, in clothes that do not ask it to.</p></dd></div>
+<div><dt>Still, as in lasting</dt><dd><p>Still worn, still right, still his. It is a promise about cloth and cut that gets truer every year he keeps the coat.</p></dd></div></dl>
+<div class="two"><div class="stack"><h3>Where it comes from</h3><p>KOY sounds like the English word “coy”, which comes from the Old French <em>coi</em>, meaning quiet or still, and before that the Latin <em>quietus</em>, at rest (<a href="https://www.etymonline.com/word/COY">Etymonline</a>, <a href="https://en.wiktionary.org/wiki/coi">Wiktionary</a>). Tell that story through “quiet” and “still”. Today “coy” on its own suggests flirting, so don’t lead with it.</p></div>
+<div class="stack"><h3>What I set aside</h3><p>“Made to remain” is clear and lasting, but says only one thing. “Nothing to prove” has the right attitude, but it is a common phrase and talks about the man more than the clothes. Either is a sound fallback.</p></div></div>
+<h3 style="margin-top:56px">How it could sound in use</h3><div class="two lines" style="margin-top:12px"><p>Ten winters. Still.</p><p>Worn, mended, worn. Still.</p></div>
+</div></section>
+
+<section class="rule3"><div class="in">
+<h2>A logo cannot make KOY a luxury brand. These three rules can.</h2>
+<p class="lead" style="margin-top:20px">KOY makes menswear for men who have stopped dressing to be noticed.</p>
+<div class="rules">
+<div><h3>Make fewer things</h3><p>One core wardrobe: a coat, a jacket, a trouser, a shirt, a knit. Add to it slowly. Improve a piece before you replace it, and skip seasonal discounts.</p></div>
+<div><h3>Keep the name inside</h3><p>No logo on the outside of a garment. The label, the red lining and the word Still are for the person wearing it, who finds them each time he opens the jacket.</p></div>
+<div><h3>Look after what you sell</h3><p>Offer repair and alteration for the life of the piece. Put a spare button and a length of matching thread in every box. “Still” is only true if you do this.</p></div>
+</div></div></section>
+
+<div class="pair"><img src="img/tag.jpg" alt="Deep red swing tag with a chalk K on a twisted cord" width="1000" height="1000"><img src="img/box.jpg" alt="Chalk box lid with the K pressed into the paper, no ink" width="1000" height="1000"></div>
+
+<section class="sys"><div class="in">
+<h2>Four colours, one typeface, one mark</h2>
+<div class="cols">
+<div style="width:40%;background:#1f1a17;color:#fff"><b>Ink</b>#1F1A17, kept from your current logo</div>
+<div style="width:27%;background:#6f6a66;color:#fff"><b>Flannel</b>#6F6A66</div>
+<div style="width:22%;background:#efedeb"><b>Chalk</b>#EFEDEB</div>
+<div style="width:11%;background:#521222;color:#fff"><b>Lining</b>#521222</div></div>
+<p style="margin-top:16px">Use them roughly in this order of quantity, ink most and lining least. Lining appears only where something opens, or hangs from it: a jacket, a box, a tag.</p>
+<div class="forms">
+<div><div class="box">{{WORD}}</div><h3>Wordmark</h3><p>From 30 mm or 120 px wide.</p></div>
+<div><div class="box"><div style="width:72px">{{SMALL}}</div></div><h3>Small wordmark</h3><p>Thicker strokes for 12 to 30 mm, or 48 to 120 px.</p></div>
+<div><div class="box"><div style="width:72px">{{KSYM}}</div></div><h3>Symbol</h3><p>Seals, stamps and icons.</p></div>
+<div><div class="box"><div style="width:190px">{{LOCK}}</div></div><h3>With tagline</h3><p>Lining, box and campaign. Never on the outside of a garment.</p></div>
+</div>
+<div class="two" style="margin-top:56px;align-items:center"><p style="font-size:clamp(44px,6vw,76px);font-weight:300;line-height:1">Ysabeau</p><p>The typeface for everything that is not the logo, including this page. It has old-style proportions without serifs, so it sits quietly beside the wordmark. It is free to use under an open licence. Set it light and large, or regular and small, in sentence case.</p></div>
+</div></section>
+
+<section class="warn" id="name"><div class="in two">
+<h2>Settle the name first</h2>
+<div class="stack"><p class="lead">This is the biggest risk in the proposal, and design cannot fix it.</p>
+<p><a href="https://www.wolfandbadger.com/eu/designers/koy-clothing/">KOY Clothing</a> sells tailored menswear made with Kenyan kikoy cloth. <a href="https://torontomu.ca/zone-learning/startup-marketplace/koy-gear">KOY Gear</a>, from Toronto, sells technical travel clothes. The first is close to where you want to go. I found both with a basic web search, which is not a legal check, and I have not confirmed how active each one is today.</p>
+<p>Ask a trademark lawyer to search clothing (class 25) in each country where you sell. If KOY alone is blocked, add a second word, such as your surname or city, under the same wordmark. Ask about “Still” too: a single common word is hard to protect alone.</p>
+<p>You also wrote “Koi”, while the logo reads KOY. I kept KOY. Koi would bring the fish to mind and lose the link between K and Y.</p></div>
+</div></section>
+
+<section class="launch"><div class="in">
+<h2>Then change it from the inside out</h2>
+<ol>
+<li><h3>Clear the name</h3><p>Trademark search, web address and social handles. Nothing public until this is done.</p></li>
+<li><h3>Test it in cloth</h3><p>Weave the label at 30 mm and press the K into box card. Adjust the stroke weight from the real samples, not from the screen.</p></li>
+<li><h3>Make the first pieces</h3><p>Put the label, red lining and tag on the next production run. Start with one jacket or coat done properly.</p></li>
+<li><h3>Switch in one day</h3><p>Change the website, social profiles and packaging together, with a single line of copy: KOY. Still.</p></li>
+<li><h3>Retire the hanger</h3><p>Sell through old-label stock separately, so the two identities never sit on the same rail.</p></li>
+</ol></div></section>
+
+<script>{const b=document.getElementById('go'),p=document.getElementById('piece');b.addEventListener('click',()=>{const on=p.classList.toggle('on');b.setAttribute('aria-pressed',on);b.textContent=on?'Turn it back':'Turn the Y into the K'})}</script>
+</body></html>
