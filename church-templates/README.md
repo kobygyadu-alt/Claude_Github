@@ -182,3 +182,5 @@ One small sunrise for every morning of the year that is ending: twelve arcs (Jan
 **Church name placement (thanksgiving design):** `node new-year-thanks.mjs only=crown brand=sign hd` with `sign` (centred signature, recommended), `top` (nameboard) or `band` (navy foot). Leave `brand` out for the old corner logo.
 
 **Time range and speaker on the 10 Days flyers:** in the brief use `"hours": "6:30–8:00", "hoursSmall": "pm"`, `venue` and `speaker`. To show the speaker beside the picture, add `"speakers": [{"name": "…", "photo": "name"}], "speakerStyle": "beside"` after preparing the photo with `speaker.py`.
+
+**10 Days invitation and video:** `node table.mjs briefs/private-ten-all.json invite` and `node ten-video.mjs briefs/private-ten-all.json output/private-tv 3`, then join `output/private-tv/f/%04d.jpg` with ffmpeg at 30 frames a second. `"instead"` in a service adds a line under the speaker, such as "In place of Prayer Meeting".

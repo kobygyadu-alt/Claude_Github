@@ -2,6 +2,11 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2027-01-02: 10 Days invitation and video
+- **Every campaign needs one plain "come" flyer.** A countdown and daily themes speak to people who already know.
+- **Let the series lead somewhere:** 5, 4, 3, 2, 1 with the Bible closed, then it opens and the number becomes 10.
+- **Name the event in the first second of a video,** and end on the flyer itself so the details can be read.
+
 ## 2027-01-02: 10 Days of Prayer, no photo
 - **Client chose the flyers without the speaker's photo**: the daily picture leads; "With Pastor ..." in the details is enough.
 - **In a series, the event's own name must read at chat size.** The theme of the day was huge and the event tiny, so a newcomer could not tell what it was for.

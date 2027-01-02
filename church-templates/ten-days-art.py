@@ -77,4 +77,10 @@ def count(n):
     im=Image.new('L',(W,H)); f=ImageFont.truetype(T+'../kitfonts/FrauncesLegon-SemiBold.ttf',760); ImageDraw.Draw(im).text((1200,470+UP),str(n),font=f,fill=255,anchor='mm'); g=np.array(im).astype(np.float32)/255
     o=o*(1-.45*np.clip(blur(g,40)*1.3,0,1))[...,None]; o=scr(o,(blur(g,46)*.75)[...,None]*np.array([1,.42,.66])); grad=np.clip((yy-200)/540,0,1)[...,None]; face=np.array([1,.95,.88])*(1-grad)+np.array([1,.70,.55])*grad; o=o*(1-g[...,None])+face*g[...,None]
     return o
-for k in sys.argv[1:]: save(arc(day(10),10) if k=="d10" else day(int(k[1:])),'day'+k[1:]) if k[0]=='d' else save(count(int(k[1:])),'count'+k[1:])
+def ten(n):      # the invitation: a glowing 10 rises from the open Bible, n stars lit
+    im=Image.new('L',(W,H)); f=ImageFont.truetype(T+'../kitfonts/FrauncesLegon-SemiBold.ttf',840); ImageDraw.Draw(im).text((1200,560+UP),'10',font=f,fill=255,anchor='mm'); g=np.array(im).astype(np.float32)/255
+    bg=arc(neb,n); bg=bg*(1-.60*np.clip(blur(g,50)*1.3,0,1))[...,None]; bg=scr(bg,(blur(g,60)*.85)[...,None]*np.array([1,.40,.66])); bg=scr(bg,(blur(g,18)*.35)[...,None]*np.array([1,.55,.6]))
+    t=np.clip((yy-240)/640,0,1)[...,None]; face=np.array([1,.965,.90])*(1-t)+np.array([1,.68,.54])*t; o=bg*(1-g[...,None])+face*g[...,None]; fr=(np.clip((yy-690)/300,0,1)*.9)[...,None]; return o*(1-fr)+np.maximum(o*.45,neb)*fr
+for k in [a for a in sys.argv[1:] if a=='open']: save(arc(neb,0),'ten00')
+for k in [a for a in sys.argv[1:] if a[0]=='t']: save(ten(int(k[1:])),'ten'+('' if k=='t10' else k[1:]))
+for k in [a for a in sys.argv[1:] if a[0] not in 'to']: save(arc(day(10),10) if k=="d10" else day(int(k[1:])),'day'+k[1:]) if k[0]=='d' else save(count(int(k[1:])),'count'+k[1:])
