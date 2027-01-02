@@ -2,6 +2,10 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2027-01-02: 10 Days of Prayer, no photo
+- **Client chose the flyers without the speaker's photo**: the daily picture leads; "With Pastor ..." in the details is enough.
+- **In a series, the event's own name must read at chat size.** The theme of the day was huge and the event tiny, so a newcomer could not tell what it was for.
+
 ## 2027-01-01: 10 Days of Prayer, details and pastor
 - **A speaker beside a picture, never over it.** Slide the picture left, keep the person right, and let the palette's own glow tie them together.
 - A time range needs its own large line; date on the left, time, place and speaker on the right.
