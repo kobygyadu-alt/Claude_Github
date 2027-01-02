@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Year theme backdrop, poster style</title>
+<!-- 3800 x 2000 units: 200 to a foot. Picture and title: backdrop-poster.py. Render: node backdrop.mjs [pixels per foot] story aisle -->
+<style>
+@font-face{font-family:Outfit;src:url(fonts/pairs/Outfit.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{position:relative;width:3800px;height:2000px;overflow:hidden;font-family:Outfit;color:#F8EBD0;background:#111}body>*{position:absolute;white-space:nowrap}.pic{inset:0;width:100%;height:100%}
+.story .logo{left:165px;top:8px;width:820px}.story p{right:215px;top:96px;font-weight:600;font-size:88px;line-height:1.1;letter-spacing:-.005em}
+.aisle .logo{left:193px;top:20px;width:860px}.aisle p{left:250px;top:1728px;font-weight:600;font-size:94px;line-height:1.1;letter-spacing:-.006em}
+</style><body><script>
+const d=new URLSearchParams(location.search).get('design');document.body.className=d;
+document.body.innerHTML=`<img class="pic" src="assets/private-backdrop-${d}.jpg" alt="Back to the Altar"><img class="logo" src="assets/logo/legon-sda-primary--white.svg" alt="Legon Seventh-day Adventist Church"><p>Building Spiritual Foundation for Mission</p>`;
+window.ready=Promise.all([...[...document.images].map(i=>i.decode()),document.fonts.load('600 100px Outfit')]).then(()=>[...document.querySelectorAll('.logo,p')].map(e=>{const g=document.createRange();g.selectNodeContents(e);const r=(e.tagName==='IMG'?e:g).getBoundingClientRect();return [e.className||e.tagName,...[r.left,r.top,r.right,r.bottom].map(Math.round)].join(' ')}));
+</script></body></html>

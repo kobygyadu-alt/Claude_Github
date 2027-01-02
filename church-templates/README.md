@@ -204,3 +204,4 @@ One small sunrise for every morning of the year that is ending: twelve arcs (Jan
 
 **Finished year backdrops:** `backdrop-final.py <photos> <cutouts> legon|through [pixels per foot]`, then `node backdrop.mjs [pixels per foot] legon through`. Cut-outs needed: `family.png`, `altar12.png`.
 **Fused year backdrop (single ink):** `backdrop-fused.py <photos> <cutouts> fused|fused-earth [pixels per foot]`, then `node backdrop.mjs [pixels per foot] fused fused-earth`.
+**Poster backdrops (from the client's references):** `backdrop-poster.py <photos> <cutouts> story|aisle [pixels per foot]`, then `node backdrop.mjs [pixels per foot] story aisle`. The title is drawn as outlines from Anton, so it can be bent or stacked.

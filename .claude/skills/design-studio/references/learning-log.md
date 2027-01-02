@@ -2,6 +2,12 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2027-01-02: backdrop, round 11 (client sent nine references: study these for stage pieces)
+- **What the references share:** the title is the hero (very heavy, condensed, bent or stacked into one block, a third to half of the height); a person stands in front of the letters; one warm colour world with a single lit focus; story panels behind in one tone; small supporting text at the edges; dust and grain over everything.
+- **Elegant serif is for flyers; a stage needs weight.** Anton, shaped as outlines, held at thumbnail size when Fraunces did not.
+- **Make it ours with our own content:** the church's own aisle and doors, the twelve stones, Legon in the last panel.
+- Place faces in side panels below the letters, never behind them. Ground every object with a dark contact line.
+
 ## 2027-01-02: backdrop, round 10 (client: "AI slop... images could be fused or blended")
 - **Do not build a believable scene from AI pictures.** Golden sunsets, perfect light and cut-out families read as AI at once, however clean the edges.
 - **Reduce everything to one ink first.** Without the AI colour, pictures from different sources become one photograph. Add print grain, no glow.
