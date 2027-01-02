@@ -201,3 +201,5 @@ One small sunrise for every morning of the year that is ending: twelve arcs (Jan
 **Quiet backdrops (the standard for this theme):** `backdrop-quiet.py <photos> <cutouts> hands|hands-light|knees [pixels per foot]`, then `node backdrop.mjs [pixels per foot] hands hands-light knees`. One photograph, one colour, one serif. No effects.
 
 **Backdrops from the 31st Night designs (client's chosen direction):** `backdrop-stones.py <photos> <cutouts> fire|circle|morning|slate|city [pixels per foot]`, then `node backdrop.mjs [pixels per foot] <design…>`. `slate` and `city` are the developed versions of `fire` and `morning`, with real backgrounds.
+
+**Finished year backdrops:** `backdrop-final.py <photos> <cutouts> legon|through [pixels per foot]`, then `node backdrop.mjs [pixels per foot] legon through`. Cut-outs needed: `family.png`, `altar12.png`.

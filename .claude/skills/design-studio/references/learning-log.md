@@ -2,6 +2,12 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2027-01-02: backdrop, round 9 (finished scenes)
+- **Ask for pictures made for the scene.** An altar shot from the side, a family facing one way and real red earth did more than any amount of retouching.
+- **Use the weather as layout:** gold sky behind the picture, storm cloud behind the words. The text needs no panel.
+- **Place the landmark beside the words** so the design passes the swap test.
+- One sun only: check the top edge for mirrored light. Never mirror a photo that has a clear object in it.
+
 ## 2027-01-02: backdrop, round 8 (giving the background character)
 - **"More character" means a place, not more effects.** The same slate from the loved flyer became a wall and floor; the fire lights both. Objects stopped floating at once.
 - **One light source touches everything:** wall, ground, stones, people.
