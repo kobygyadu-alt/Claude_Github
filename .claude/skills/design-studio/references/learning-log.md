@@ -2,6 +2,12 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2027-01-02: backdrop, round 4
+- **Leave something missing.** A gap shaped like a person at prayer asks a question that only the viewer can answer.
+- **A year-long piece can change through the year:** twelve stones, one laid each month, gives people a reason to keep looking.
+- Put a second scene inside a figure only below the neck. Keep the real face and hands, untinted.
+- Check borrowed photos for carvings and emblems before using them large (the cornerstone photo has one).
+
 ## 2027-01-02: backdrop, round 3 (free hand)
 - **Look for the idea inside the word.** The T in ALTAR is already an altar table, so the fire sits on it; the letters are the praying people.
 - **Show what is hidden.** "Foundation" became a cut through the earth: the city above, prayer below, roots of light between.

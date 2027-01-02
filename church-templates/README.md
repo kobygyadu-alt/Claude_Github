@@ -193,3 +193,5 @@ One small sunrise for every morning of the year that is ending: twelve arcs (Jan
 **Message-first backdrops (client's preference):** `backdrop-tone.py <photos> <cutouts> ember|dawn|emerald [pixels per foot]`, then `node backdrop.mjs [pixels per foot] ember dawn emerald`.
 
 **Idea-led backdrops:** `backdrop-idea.py <photos> <cutouts> people|roots [pixels per foot]`, then `node backdrop.mjs [pixels per foot] people roots`. Needs `Outfit-Black.ttf` (weight 900) in the cut-outs folder.
+
+**More idea-led backdrops:** `backdrop-more.py <photos> <cutouts> gap|inside|twelve [pixels per foot] [stones laid, 1 to 12]`, then `node backdrop.mjs [pixels per foot] gap inside twelve twelve-3`.

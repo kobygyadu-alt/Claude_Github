@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Year theme backdrop, more ideas</title>
+<!-- 3800 x 2000 units: 200 to a foot. Pictures: backdrop-more.py. Render: node backdrop.mjs [pixels per foot] gap inside twelve twelve-3 -->
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/pairs/FrauncesFull.woff2);font-weight:100 900}@font-face{font-family:Outfit;src:url(fonts/pairs/Outfit.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{position:relative;width:3800px;height:2000px;overflow:hidden;font-family:Outfit;color:#FFF5E2;background:#111}body>*{position:absolute;white-space:nowrap}.pic{inset:0;width:100%;height:100%}
+.logo{left:92px;top:40px;width:900px}.e{left:158px;top:392px;font-weight:600;font-size:88px;line-height:1;color:#FFC772}p{left:158px;font-weight:600;font-size:134px;line-height:1.12;letter-spacing:-.012em;color:#FFC772}
+.gap h1{left:132px;top:540px;font-weight:900;font-size:430px;line-height:.88;letter-spacing:-.032em;text-shadow:0 8px 50px #0009}.gap p{top:1420px}
+.inside{color:#12305A}.inside h1{left:136px;top:530px;font-family:Fraunces;font-weight:750;font-size:486px;line-height:.9;letter-spacing:-.028em;font-variation-settings:'opsz' 72}.inside .e,.inside p{color:#9A3D06}.inside p{top:1466px}
+.twelve h1{left:136px;top:530px;font-family:Fraunces;font-weight:750;font-size:430px;line-height:.9;letter-spacing:-.028em;font-variation-settings:'opsz' 72}.twelve p{top:1360px;font-size:124px}
+</style><body><script>
+const d=new URLSearchParams(location.search).get('design'),k=d.split('-')[0];document.body.className=k;
+document.body.innerHTML=`<img class="pic" src="assets/private-backdrop-${d}.jpg" alt=""><img class="logo" src="assets/logo/legon-sda-primary--${k==='inside'?'navy':'white'}.svg" alt="Legon Seventh-day Adventist Church"><div class="e">Theme for the Year 2027</div><h1>${k==='gap'?'BACK TO<br>THE ALTAR':'Back to<br>the Altar'}</h1><p>Building Spiritual<br>Foundation for Mission</p>`;
+window.ready=Promise.all([...[...document.images].map(i=>i.decode()),document.fonts.load('750 300px Fraunces'),document.fonts.load('900 300px Outfit'),document.fonts.load('600 100px Outfit')]).then(()=>[...document.querySelectorAll('.logo,.e,h1,p')].map(e=>{const g=document.createRange();g.selectNodeContents(e);const r=(e.tagName==='IMG'?e:g).getBoundingClientRect();return [e.className||e.tagName,...[r.left,r.top,r.right,r.bottom].map(Math.round)].join(' ')}));
+</script></body></html>
