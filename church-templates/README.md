@@ -184,3 +184,5 @@ One small sunrise for every morning of the year that is ending: twelve arcs (Jan
 **Time range and speaker on the 10 Days flyers:** in the brief use `"hours": "6:30–8:00", "hoursSmall": "pm"`, `venue` and `speaker`. To show the speaker beside the picture, add `"speakers": [{"name": "…", "photo": "name"}], "speakerStyle": "beside"` after preparing the photo with `speaker.py`.
 
 **10 Days invitation and video:** `node table.mjs briefs/private-ten-all.json invite` and `node ten-video.mjs briefs/private-ten-all.json output/private-tv 3`, then join `output/private-tv/f/%04d.jpg` with ffmpeg at 30 frames a second. `"instead"` in a service adds a line under the speaker, such as "In place of Prayer Meeting".
+
+**10 Days auditorium slides:** `node ten-slides.mjs <folder> [day…]`, then `python3 ten-slides-pptx.py <folder> output/private-ten-slides`. One PowerPoint per night (0 is the announcement, 11 the Sabbath Celebration). Slides are pictures, with the words in the notes.

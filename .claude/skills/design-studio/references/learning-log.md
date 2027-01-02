@@ -2,6 +2,11 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2027-01-02: auditorium slides
+- **Design for the back row:** one thought per slide, text at least 50 px on a 1920 slide, and words above people's heads.
+- One prayer point per slide, so people can pray with their eyes on one line. End each night with tomorrow's theme.
+- Full-picture slides look the same on any church computer; missing fonts cannot spoil them.
+
 ## 2027-01-02: 10 Days invitation and video
 - **Every campaign needs one plain "come" flyer.** A countdown and daily themes speak to people who already know.
 - **Let the series lead somewhere:** 5, 4, 3, 2, 1 with the Bible closed, then it opens and the number becomes 10.
