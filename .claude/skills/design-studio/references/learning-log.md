@@ -2,6 +2,12 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2027-01-02: backdrop, round 7 (client sent the 31st Night flyers back)
+- **Client asked for the two loved flyers to lead the backdrop,** with the quiet round behind them. Keep the altar of months, the slate circle, the real flame and the same serif.
+- **Small people make the altar feel great.** Three figures kneeling beside the stones gave scale that a full row did not.
+- **Let one thing stand for another:** the sun sits where the fire would be.
+- Dissolve a group towards the text, never through it. Mask off the outer frame of every cut-out; a stray edge prints as a hairline.
+
 ## 2027-01-02: backdrop, rounds 5 and 6 (READ THIS FIRST)
 - **Client on round 5:** "not classy, not top tier, not really thoughtful, and that is not the principles we adhere to." Cracked gold letters, a flame made of text, and sunburst block lettering were all rejected.
 - **Why it failed:** effects and novelty stood in for an idea. "Be ambitious" was heard as "add more". It broke our own rules on quiet space, one idea and too many effects.

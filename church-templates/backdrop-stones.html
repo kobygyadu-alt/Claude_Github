@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Year theme backdrop, from the 31st Night designs</title>
+<!-- 3800 x 2000 units: 200 to a foot. Pictures: backdrop-stones.py. Render: node backdrop.mjs [pixels per foot] fire circle morning -->
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/pairs/FrauncesFull.woff2);font-weight:100 900}@font-face{font-family:Outfit;src:url(fonts/pairs/Outfit.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{position:relative;width:3800px;height:2000px;overflow:hidden;font-family:Outfit;color:#F8F3E6;background:#0b1726}body>*{position:absolute;white-space:nowrap}.pic{inset:0;width:100%;height:100%}
+h1{font-family:Fraunces;font-weight:600;line-height:.93;letter-spacing:-.026em;word-spacing:.04em;font-variation-settings:'opsz' 110}p{font-weight:400;letter-spacing:-.006em;line-height:1.2}
+.logo{left:222px;top:96px;width:900px}.fire h1,.morning h1{left:268px;top:440px;font-size:446px}.fire p,.morning p{left:290px;top:1318px;font-size:102px}
+.circle .logo{left:60px;top:22px;width:800px}.circle h1{left:0;right:0;top:568px;text-align:center;font-size:410px;line-height:.92;-webkit-mask:url(assets/private-backdrop-chalk.png) 0 -568px/3800px 2000px;mask:url(assets/private-backdrop-chalk.png) 0 -568px/3800px 2000px;mask-mode:luminance}.circle p{left:0;right:0;top:1352px;text-align:center;font-size:100px}
+</style><body><script>
+const d=new URLSearchParams(location.search).get('design');document.body.className=d;
+document.body.innerHTML=`<img class="pic" src="assets/private-backdrop-${d}.jpg" alt=""><img class="logo" src="assets/logo/legon-sda-primary--white.svg" alt="Legon Seventh-day Adventist Church"><h1>Back to<br>the Altar</h1><p>${d==='circle'?'Building Spiritual Foundation for Mission':'Building Spiritual<br>Foundation for Mission'}</p>`;
+window.ready=Promise.all([...[...document.images].map(i=>i.decode()),document.fonts.load('600 300px Fraunces'),document.fonts.load('400 100px Outfit')]).then(()=>new Promise(r=>setTimeout(r,400))).then(()=>[...document.querySelectorAll('.logo,h1,p')].map(e=>{const g=document.createRange();g.selectNodeContents(e);const r=(e.tagName==='IMG'?e:g).getBoundingClientRect();return [e.className||e.tagName,...[r.left,r.top,r.right,r.bottom].map(Math.round)].join(' ')}));
+</script></body></html>
