@@ -2,6 +2,12 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2027-01-02: backdrop, round 8 (giving the background character)
+- **"More character" means a place, not more effects.** The same slate from the loved flyer became a wall and floor; the fire lights both. Objects stopped floating at once.
+- **One light source touches everything:** wall, ground, stones, people.
+- **Put the missing half of the theme in the scene.** Mission is the city beyond the altar.
+- **Never wash light over faces.** Keep the photo's own skin colour, lower the overall exposure, and use only a thin rim of light.
+
 ## 2027-01-02: backdrop, round 7 (client sent the 31st Night flyers back)
 - **Client asked for the two loved flyers to lead the backdrop,** with the quiet round behind them. Keep the altar of months, the slate circle, the real flame and the same serif.
 - **Small people make the altar feel great.** Three figures kneeling beside the stones gave scale that a full row did not.
