@@ -2,6 +2,13 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2027-01-02: backdrop, round 5 (lettering from Scripture)
+- **Find the verse first, then let it shape the letters.** "Repaired" became cracked stone mended with gold; "never go out" became a flame built from verses; "the place of the altar" became words stacked as an altar.
+- **Draw the alphabet when the idea needs it.** Block letters with thin cuts pack together like stones; no ready font did this.
+- **Text pictures need a real photo underneath.** A flame drawn by formula looked like fingers; sampling a real one worked at once.
+- Flat linocut inks turn AI photos into artwork, and remove the "who is that?" problem.
+- Keep cracks and effects out of the logo's clear space and away from small text. Check every verse against a Bible text by script.
+
 ## 2027-01-02: backdrop, round 4
 - **Leave something missing.** A gap shaped like a person at prayer asks a question that only the viewer can answer.
 - **A year-long piece can change through the year:** twelve stones, one laid each month, gives people a reason to keep looking.
