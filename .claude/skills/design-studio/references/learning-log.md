@@ -2,6 +2,13 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2027-01-02: backdrop, round 10 (client: "AI slop... images could be fused or blended")
+- **Do not build a believable scene from AI pictures.** Golden sunsets, perfect light and cut-out families read as AI at once, however clean the edges.
+- **Reduce everything to one ink first.** Without the AI colour, pictures from different sources become one photograph. Add print grain, no glow.
+- **Fuse by meaning:** stones (foundation) become people (prayer), and the city (mission) is exposed inside their clothes. If a layer has no meaning, leave it out.
+- White clothes are the perfect screen for a double exposure. Keep faces and hands clear of it.
+- When a mask keeps failing, move the picture underneath instead of retouching.
+
 ## 2027-01-02: backdrop, round 9 (finished scenes)
 - **Ask for pictures made for the scene.** An altar shot from the side, a family facing one way and real red earth did more than any amount of retouching.
 - **Use the weather as layout:** gold sky behind the picture, storm cloud behind the words. The text needs no panel.
