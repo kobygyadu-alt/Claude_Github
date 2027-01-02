@@ -197,3 +197,5 @@ One small sunrise for every morning of the year that is ending: twelve arcs (Jan
 **More idea-led backdrops:** `backdrop-more.py <photos> <cutouts> gap|inside|twelve [pixels per foot] [stones laid, 1 to 12]`, then `node backdrop.mjs [pixels per foot] gap inside twelve twelve-3`.
 
 **Scripture-led lettering:** `backdrop-word.py <photos> <cutouts> repaired|place [pixels per foot]`, then `node backdrop.mjs [pixels per foot] repaired never place`. `place` uses an alphabet drawn in the script (`glyph`); `never` builds its flame from `briefs/altar-verses.json`. Needs `Cinzel-900.ttf` in the cut-outs folder. Fonts in `fonts/backdrop` are open licence.
+
+**Quiet backdrops (the standard for this theme):** `backdrop-quiet.py <photos> <cutouts> hands|hands-light|knees [pixels per foot]`, then `node backdrop.mjs [pixels per foot] hands hands-light knees`. One photograph, one colour, one serif. No effects.

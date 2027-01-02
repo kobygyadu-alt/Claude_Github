@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Year theme backdrop, quiet family</title>
+<!-- 3800 x 2000 units: 200 to a foot. Pictures: backdrop-quiet.py. Render: node backdrop.mjs [pixels per foot] hands hands-light knees -->
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/pairs/FrauncesFull.woff2);font-weight:100 900}@font-face{font-family:Outfit;src:url(fonts/pairs/Outfit.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{position:relative;width:3800px;height:2000px;overflow:hidden;font-family:Outfit;color:#F6EFE0;background:#0d262c}body>*{position:absolute;white-space:nowrap}.pic{inset:0;width:100%;height:100%}
+h1{font-family:Fraunces;font-weight:560;line-height:.93;letter-spacing:-.026em;word-spacing:.05em;font-variation-settings:'opsz' 92}p{font-weight:400;letter-spacing:-.006em;line-height:1.2}
+.logo{left:272px;top:128px;width:900px}.hands h1{left:318px;top:560px;font-size:474px}.hands p{left:340px;top:1548px;font-size:112px}
+.light{color:#1E2A2C;background:#ddd}
+.knees h1{left:0;right:0;text-align:center;top:322px;font-size:438px}.knees p{left:0;right:0;text-align:center;top:800px;font-size:112px}.knees .logo{left:1450px;top:52px}
+</style><body><script>
+const d=new URLSearchParams(location.search).get('design'),L=d.endsWith('light');document.body.className=d.split('-')[0]+(L?' light':'');
+document.body.innerHTML=`<img class="pic" src="assets/private-backdrop-${d}.jpg" alt=""><img class="logo" src="assets/logo/legon-sda-primary--${L?'black':'white'}.svg" alt="Legon Seventh-day Adventist Church"><h1>${d==='knees'?'Back to the Altar':'Back to<br>the Altar'}</h1><p>${d==='knees'?'Building Spiritual Foundation for Mission':'Building Spiritual<br>Foundation for Mission'}</p>`;
+window.ready=Promise.all([...[...document.images].map(i=>i.decode()),document.fonts.load('560 300px Fraunces'),document.fonts.load('400 100px Outfit')]).then(()=>[...document.querySelectorAll('.logo,h1,p')].map(e=>{const g=document.createRange();g.selectNodeContents(e);const r=(e.tagName==='IMG'?e:g).getBoundingClientRect();return [e.className||e.tagName,...[r.left,r.top,r.right,r.bottom].map(Math.round)].join(' ')}));
+</script></body></html>

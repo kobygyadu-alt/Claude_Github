@@ -2,6 +2,14 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2027-01-02: backdrop, rounds 5 and 6 (READ THIS FIRST)
+- **Client on round 5:** "not classy, not top tier, not really thoughtful, and that is not the principles we adhere to." Cracked gold letters, a flame made of text, and sunburst block lettering were all rejected.
+- **Why it failed:** effects and novelty stood in for an idea. "Be ambitious" was heard as "add more". It broke our own rules on quiet space, one idea and too many effects.
+- **Ambition means restraint done perfectly.** One honest photograph, one deep colour, one refined serif, wide margins, 50% or more quiet space. No glow, fire, rays, cracks or text tricks.
+- **Return to what the client has already loved.** "I love this" was said of real hands and real stones on a real surface. Start every Back to the Altar piece from that world.
+- Reread principles.md before each round, not only before the first.
+- Turning a photo's table into a deep colour (multiply by its own light) keeps every real shadow, so nothing looks pasted.
+
 ## 2027-01-02: backdrop, round 5 (lettering from Scripture)
 - **Find the verse first, then let it shape the letters.** "Repaired" became cracked stone mended with gold; "never go out" became a flame built from verses; "the place of the altar" became words stacked as an altar.
 - **Draw the alphabet when the idea needs it.** Block letters with thin cuts pack together like stones; no ready font did this.
