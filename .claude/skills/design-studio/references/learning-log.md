@@ -2,6 +2,12 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2027-01-02: backdrop, round 3 (free hand)
+- **Look for the idea inside the word.** The T in ALTAR is already an altar table, so the fire sits on it; the letters are the praying people.
+- **Show what is hidden.** "Foundation" became a cut through the earth: the city above, prayer below, roots of light between.
+- **Photos inside letters:** keep faces whole. Let the computer search for the position with the most uncut faces, and show the same people faintly between the letters.
+- Roots need one trunk, different leaving depths, and uneven branches; parallel strands look like cables.
+
 ## 2027-01-02: backdrop, round 2 (client's direction)
 - **A church backdrop is a message, not a photo.** Words first and centred behind the pulpit; photos tinted into one deep colour at the sides and in the background.
 - **Ask for last year's piece at the start.** Two old backdrops explained in seconds what a long brief did not.
