@@ -189,3 +189,5 @@ One small sunrise for every morning of the year that is ending: twelve arcs (Jan
 
 ## Year theme backdrop (19 x 10 feet)
 `python3 backdrop.py <photo folder> <cutouts folder> stones|path|kneel [pixels per foot]` makes the picture, then `node backdrop.mjs [pixels per foot] [design…]` adds the words. 200 pixels a foot is for approval; render larger for print. Measurements fit the 2027 pictures.
+
+**Message-first backdrops (client's preference):** `backdrop-tone.py <photos> <cutouts> ember|dawn|emerald [pixels per foot]`, then `node backdrop.mjs [pixels per foot] ember dawn emerald`.

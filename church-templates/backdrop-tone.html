@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Year theme backdrop, message first</title>
+<!-- 3800 x 2000 units: 200 to a foot. Pictures: backdrop-tone.py. Render: node backdrop.mjs [pixels per foot] ember dawn emerald -->
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/pairs/FrauncesFull.woff2);font-weight:100 900}@font-face{font-family:Outfit;src:url(fonts/pairs/Outfit.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{position:relative;width:3800px;height:2000px;overflow:hidden;font-family:Outfit;color:#FFF8EA;background:#111;text-align:center}
+.pic{position:absolute;inset:0;width:100%;height:100%}.w{position:absolute;left:0;right:0;top:60px}.w img{display:block;width:1000px;margin:0 auto}
+.e{font-weight:600;font-size:92px;line-height:1;color:#FFC64D}h1{white-space:nowrap;text-shadow:0 6px 50px #0007}p{font-weight:600;letter-spacing:-.012em;line-height:1.1;white-space:nowrap;color:#FFC64D}
+.ember .e{margin-top:34px;color:#FFC07A}.ember h1{font-weight:800;font-size:420px;line-height:.9;letter-spacing:-.028em;margin-top:34px}.ember p{font-size:114px;margin-top:54px;color:#FFC07A}
+.dawn .w{top:34px}.dawn .w img{width:880px}.dawn .e{margin-top:-8px}.dawn h1{font-family:Fraunces;font-weight:750;font-size:438px;line-height:1;letter-spacing:-.024em;font-variation-settings:'opsz' 72;margin-top:-20px}.dawn p{font-size:140px;margin-top:-8px}
+.emerald .e{margin-top:30px}.emerald h1{font-weight:800;letter-spacing:-.03em}.emerald h1 span{display:block;font-size:286px;line-height:.95;margin-top:34px;letter-spacing:-.02em}.emerald h1 b{display:block;font-weight:800;font-size:640px;line-height:.80;letter-spacing:-.035em}.emerald p{font-size:134px;margin-top:84px}
+</style><body><script>
+const d=new URLSearchParams(location.search).get('design'),T={ember:'BACK TO<br>THE ALTAR',dawn:'Back to the Altar',emerald:'<span>BACK TO THE</span><b>ALTAR</b>'};document.body.className=d;
+document.body.innerHTML=`<img class="pic" src="assets/private-backdrop-${d}.jpg" alt=""><div class="w"><img src="assets/logo/legon-sda-primary--white.svg" alt="Legon Seventh-day Adventist Church"><div class="e">Theme for the Year 2027</div><h1>${T[d]}</h1><p>Building Spiritual Foundation for Mission</p></div>`;
+window.ready=Promise.all([...[...document.images].map(i=>i.decode()),document.fonts.load('750 300px Fraunces'),document.fonts.load('800 300px Outfit'),document.fonts.load('600 100px Outfit')]).then(()=>[...document.querySelectorAll('.w img,.e,h1,p')].map(e=>{const g=document.createRange();g.selectNodeContents(e);const r=(e.tagName==='IMG'?e:g).getBoundingClientRect();return [e.tagName,...[r.left,r.top,r.right,r.bottom].map(Math.round)].join(' ')}));
+</script></body></html>

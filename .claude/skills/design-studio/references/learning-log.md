@@ -2,6 +2,11 @@
 
 Newest first. Keep each entry short: what was studied, what we now do differently, and the source. When a lesson has proved itself twice, move it into `principles.md` and delete it here.
 
+## 2027-01-02: backdrop, round 2 (client's direction)
+- **A church backdrop is a message, not a photo.** Words first and centred behind the pulpit; photos tinted into one deep colour at the sides and in the background.
+- **Ask for last year's piece at the start.** Two old backdrops explained in seconds what a long brief did not.
+- **Tint photos into one colour world** and let only the fire keep its own colour: the eye goes to the words, then the altar.
+
 ## 2027-01-02: Back to the Altar, year backdrop
 - **Let the pictures improve the idea.** Everyone in the kneeling photo faced one way, so they now kneel towards the altar.
 - **Do not build fake stones.** Modelled stones looked like burnt frames; church photos set into the faces of a real photographed altar looked right at once.
